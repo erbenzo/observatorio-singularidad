@@ -8,48 +8,71 @@
 <meta name="author" content="Cachafaz">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE  divulgación seria pero invitante, como una lámina de planetario
-   IDEA   un atlas celeste: la singularidad como el centro de un pozo gravitatorio hacia el que caen las órbitas
-   PICTURE cinco órbitas concéntricas (los escalones) que caen hacia un centro oscuro, con "Estamos acá" en la tercera
-   COLOUR mar profundo #0a2540 de fondo en ambos temas, blanco, cielo #8fd3ff, rosa señal #ff5c8a
-   TYPE   Hanken Grotesk 300 muy grande para títulos, Hanken Grotesk 400/600 para texto
-   LAYOUT franjas horizontales sobre un mismo eje; título arriba, órbitas a la izquierda y escalones a la derecha; en teléfono, apilado */
-:root{color-scheme:dark;--bg:#0a2540;--bg2:#0e2d4d;--panel:#11365c;--rule:#24507a;--ink:#ffffff;--soft:#b9cde2;--sky:#8fd3ff;--pink:#ff5c8a}
-:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+/* VOICE   divulgación cálida y seria, con identidad porteña, como el Capitán RioPla
+   IDEA    mirar el cielo de la IA desde Buenos Aires: una pareja con un telescopio en Palermo apunta a la singularidad
+   PICTURE escena ilustrada al atardecer: el Planetario, el lago, el Obelisco iluminado y un punto negro rodeado de luz
+   COLOUR  atardecer: noche violeta #17123a, naranja #e0542a/#ff8a5c, celeste #2f6fb0/#8ec3ef, sol de mayo #f6b40e; secciones claras #eef2f8
+   TYPE    Bricolage Grotesque 700-800 para títulos y cifras, Source Sans 3 para el texto
+   LAYOUT  portada ilustrada, después franjas claras y de noche alternadas */
+:root{color-scheme:light;--disp:"Bricolage Grotesque",system-ui,sans-serif;--sol:#f6b40e;--bg:#eef2f8;--bg2:#e4eaf4;--panel:var(--ink);--rule:#d2d9e7;--ink:#1d1838;--soft:#56547a;--sky:#2f6fb0;--pink:#e0542a}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:20px;scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
 a{color:var(--sky)}
 a:focus-visible,button:focus-visible{outline:2px solid var(--pink);outline-offset:3px;border-radius:4px}
-h1,h2{font-weight:300;letter-spacing:-.02em;line-height:1.05;text-wrap:balance;margin:0}
+h1,h2{font-family:var(--disp);font-weight:800;letter-spacing:-.025em;line-height:1.02;text-wrap:balance;margin:0}
 h2{font-size:clamp(32px,4.4vw,48px);margin-bottom:14px}
-h3{font-size:19px;font-weight:600;margin:0;line-height:1.3}
+h3{font-family:var(--disp);font-size:20px;font-weight:700;margin:0;line-height:1.25}
 p{margin:0 0 12px}
 .band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
 .lead{font-size:clamp(18px,2vw,21px);color:var(--soft);max-width:62ch}
 .muted{color:var(--soft)}
 .small{font-size:14px;color:var(--soft)}
-svg text{font-family:"Hanken Grotesk",system-ui,sans-serif}
+svg text{font-family:"Source Sans 3",system-ui,sans-serif}
+
+/* Observatorio porteño: dos ambientes, claro y de noche */
+.luz{--bg:#eef2f8;--bg2:#e4eaf4;--panel:#ffffff;--rule:#d2d9e7;--ink:#1d1838;--soft:#56547a;--sky:#2f6fb0;--pink:#e0542a;color:var(--ink)}
+.noche{--bg:#17123a;--bg2:#1e1747;--panel:#241c52;--rule:#3b3274;--ink:#ffffff;--soft:#c9c3e8;--sky:#8ec3ef;--pink:#ff8a5c;color:var(--ink)}
+.band.luz,.band.noche{background:var(--bg)}
+.band.luz.alt{background:var(--bg2)}
+.readout b,.big,.fig2,.q,.pcard h3,.ctx-h,.cv,.postura h3,.nea h3.sub,.rlist .v,.ctx h4,.fines h4,.tn b{font-family:var(--disp)}
+.readout b{font-weight:800;color:var(--pink);letter-spacing:-.03em}
+.cv,.rlist .v{font-weight:800}
+.big,.q{font-weight:500}
+.fig2,.pcard h3,.ctx-h,.postura h3,.nea h3.sub{font-weight:700}
+.luz .figbox,.luz .cl,.luz .pcard,.luz .fines article,.luz .diag{background:#fff;border-color:transparent;border-radius:20px;box-shadow:0 2px 0 var(--rule)}
+.noche .figbox,.noche .diag{background:var(--panel);border-color:var(--rule);border-radius:20px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
+<script>
+/* Los gráficos usan colores var(--...) del ambiente de su sección; acá se resuelven a colores concretos */
+{
+  const AT = ['fill', 'stroke', 'stop-color'];
+  const fix = (el) => { for (const a of AT) { const v = el.getAttribute && el.getAttribute(a); if (v && v.indexOf('var(') > -1) { const cs = getComputedStyle(el); el.setAttribute(a, v.replace(/var\((--[a-z0-9-]+)\)/g, (m, n) => cs.getPropertyValue(n).trim() || m)); } } };
+  const todo = (root) => { if (root.nodeType !== 1) return; fix(root); root.querySelectorAll('[fill*="var("],[stroke*="var("],[stop-color*="var("]').forEach(fix); };
+  new MutationObserver((ms) => { for (const m of ms) { if (m.type === 'attributes') fix(m.target); else m.addedNodes.forEach(todo); } }).observe(document.documentElement, {subtree: true, childList: true, attributes: true, attributeFilter: AT});
+  addEventListener('DOMContentLoaded', () => todo(document.body));
+}
+</script>
 
 <style>
 .top{position:absolute;top:0;left:0;right:0;z-index:2;padding:18px max(5vw,16px) 0}
 .top .wrap{display:flex;align-items:center;min-height:40px}
 @media(max-width:560px){.top .wrap{padding-right:118px}.brand{font-size:15px;line-height:1.25}}
-.brand{font-weight:600;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:10px}
+.brand{font-weight:600;color:#fff;text-decoration:none;display:flex;align-items:center;gap:10px}
 .brand svg{flex:none}
-.idx-btn{position:fixed;top:14px;right:max(2vw,12px);z-index:20;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 18px 0 14px;font:inherit;font-size:15px;font-weight:600;color:var(--ink);background:rgba(10,37,64,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--rule);border-radius:999px;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.idx-btn{position:fixed;top:14px;right:max(2vw,12px);z-index:20;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 18px 0 14px;font:inherit;font-size:15px;font-weight:600;color:var(--ink);background:rgba(23,18,58,.8);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--rule);border-radius:999px;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.25)}
 .idx-btn:hover{border-color:var(--sky)}
 .idx-btn svg{flex:none}
 .idx-panel{position:fixed;inset:0;z-index:30;display:none}
 .idx-panel.open{display:block}
-.idx-back{position:absolute;inset:0;background:rgba(3,14,28,.6)}
+.idx-back{position:absolute;inset:0;background:rgba(14,10,36,.55)}
 .idx-card{position:absolute;top:0;right:0;bottom:0;width:min(400px,100%);background:var(--bg2);border-left:1px solid var(--rule);padding:22px 24px 28px;overflow-y:auto;animation:idxin .22s ease-out}
 @keyframes idxin{from{transform:translateX(24px);opacity:0}to{transform:none;opacity:1}}
 .idx-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
@@ -63,20 +86,21 @@ svg text{font-family:"Hanken Grotesk",system-ui,sans-serif}
 .idx-card li a:hover b{color:var(--sky)}
 .idx-card li a[aria-current="true"] b{color:var(--sky)}
 </style>
-<header class="top">
+<header class="top noche">
   <div class="wrap">
-    <a class="brand" href="#inicio"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="10" fill="none" stroke="#8fd3ff" stroke-width="1.2"/><circle cx="11" cy="11" r="6" fill="none" stroke="#8fd3ff" stroke-width="1.2" opacity=".7"/><circle cx="11" cy="11" r="2.6" fill="#000"/><circle cx="17" cy="8" r="1.8" fill="#ff5c8a"/></svg>Observatorio de la Singularidad</a>
+    <a class="brand" href="#inicio"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="10" fill="none" stroke="var(--sky)" stroke-width="1.2"/><circle cx="11" cy="11" r="6" fill="none" stroke="var(--sky)" stroke-width="1.2" opacity=".7"/><circle cx="11" cy="11" r="2.6" fill="#000"/><circle cx="17" cy="8" r="1.8" fill="var(--pink)"/></svg>Observatorio de la Singularidad</a>
   </div>
 </header>
-<button class="idx-btn" id="idx-btn" aria-expanded="false" aria-controls="idx-panel"><svg width="18" height="14" viewBox="0 0 18 14" aria-hidden="true"><path d="M1 1h16M1 7h16M1 13h10" stroke="#8fd3ff" stroke-width="1.8" stroke-linecap="round"/></svg>Índice</button>
+<button class="idx-btn noche" id="idx-btn" aria-expanded="false" aria-controls="idx-panel"><svg width="18" height="14" viewBox="0 0 18 14" aria-hidden="true"><path d="M1 1h16M1 7h16M1 13h10" stroke="var(--sky)" stroke-width="1.8" stroke-linecap="round"/></svg>Índice</button>
 <div class="idx-panel" id="idx-panel" role="dialog" aria-modal="true" aria-label="Índice del sitio">
   <div class="idx-back" data-close></div>
-  <nav class="idx-card" aria-label="Secciones">
+  <nav class="idx-card noche" aria-label="Secciones">
     <div class="idx-head"><h2>Índice</h2><button class="idx-close" data-close>Cerrar</button></div>
     <ul>
       <li><a href="#reloj"><b>Reloj</b><span>Qué tan cerca estamos hoy</span></a></li>
       <li><a href="#que-es"><b>Qué es</b><span>La singularidad, explicada sin jerga</span></a></li>
       <li><a href="#por-que"><b>Por qué importa</b><span>Lo que cambiaría en la vida diaria</span></a></li>
+      <li><a href="#neandertales"><b>¿Nuevos neandertales?</b><span>Qué nos enseña la historia de otra especie humana</span></a></li>
       <li><a href="#senales"><b>Señales</b><span>Seis datos que seguimos cada semana</span></a></li>
       <li><a href="#dichos"><b>Dichos y datos</b><span>Lo que dicen las empresas, comparado con lo medido</span></a></li>
       <li><a href="#pensadores"><b>Pensadores</b><span>Qué pensaron sobre la técnica, de la tecnofobia a la tecnofilia</span></a></li>
@@ -98,12 +122,18 @@ svg text{font-family:"Hanken Grotesk",system-ui,sans-serif}
 </script>
 
 <style>
-.hero{padding-top:calc(76px + clamp(16px,3vw,40px));padding-bottom:clamp(32px,5vw,56px);background:radial-gradient(ellipse at 80% 10%,#133e69 0%,rgba(10,37,64,0) 60%)}
-.herogrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,470px);gap:clamp(24px,4vw,56px);align-items:center}
-.hero h1{font-size:clamp(40px,5.4vw,64px);max-width:16ch}
-.hero .lead{margin-top:18px}
-.stamp{font-size:15px;color:var(--soft);margin-top:12px}
-.diag{margin:0;background:rgba(17,54,92,.6);border:1px solid var(--rule);border-radius:14px;padding:14px 16px}
+.hero{position:relative;background:linear-gradient(#17123a 0%,#2e2563 36%,#8a4a86 60%,#e9845a 80%,#f6c177 100%);overflow:hidden;color:#fff;padding:0}
+.hero .htxt{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:calc(76px + clamp(12px,3vw,36px)) max(5vw,16px) 0}
+.hero h1{font-size:clamp(44px,6.6vw,88px);max-width:12ch}
+.hero .lead{margin-top:18px;color:#f1eaff;max-width:42ch}
+.stamp{font-size:15px;color:#e3d9fb;margin-top:8px}
+.hbtns{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.hb{display:inline-flex;align-items:center;min-height:48px;font-weight:700;font-size:17px;border-radius:999px;padding:0 24px;text-decoration:none}
+.hb1{background:var(--sol);color:#1d1838}.hb1:hover{background:#ffc93a}
+.hb2{border:2px solid #fff;color:#fff}.hb2:hover{background:rgba(255,255,255,.12)}
+.escena{display:block;width:100%;height:auto;margin-top:clamp(-140px,-9vw,-20px)}
+@media(max-width:700px){.escena{margin-top:18px}}
+.diag{margin:0;background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:14px 16px}
 .diag svg{display:block;width:100%;height:auto}
 .blk{margin-top:clamp(28px,4vw,44px);padding-top:22px;border-top:1px solid var(--rule)}
 .blkhead{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 24px}
@@ -119,21 +149,87 @@ svg text{font-family:"Hanken Grotesk",system-ui,sans-serif}
 .rlist .v{font-size:22px;font-weight:300;white-space:nowrap;text-align:right}
 .rlist .last .v{color:var(--pink);font-weight:600}
 @media(max-width:820px){.herogrid{grid-template-columns:minmax(0,1fr)}}
+.escgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:clamp(24px,4vw,56px);align-items:center;margin-top:10px}
+@media(max-width:820px){.escgrid{grid-template-columns:minmax(0,1fr)}}
+.ahora .blk:first-child{margin-top:0;padding-top:0;border-top:0}
 </style>
-<section class="band hero" id="inicio">
-  <div class="wrap">
-    <div class="herogrid">
-      <div>
-        <h1>¿Qué tan cerca estamos de la singularidad?</h1>
-        <p class="lead">Medimos con datos el momento en que la inteligencia artificial podría empezar a mejorarse a sí misma. Seis señales, reglas públicas, actualización semanal.</p>
-        <p class="stamp"><span id="stamp"></span> · Desde Buenos Aires, Argentina</p>
-      </div>
-      <figure class="diag"><svg id="diag-svg" viewBox="0 0 460 270" role="img" aria-label="Agujero negro con cinco órbitas numeradas que caen hacia el centro; la órbita actual está marcada en rosa como Estamos acá"></svg></figure>
-    </div>
+<section class="band hero noche" id="inicio">
+  <div class="htxt">
+    <h1>¿Qué tan cerca estamos de la singularidad?</h1>
+    <p class="lead">Miramos el cielo de la inteligencia artificial desde Buenos Aires: medimos con datos el momento en que podría empezar a mejorarse a sí misma. Seis señales, reglas públicas, actualización semanal.</p>
+    <p class="stamp"><span id="stamp"></span></p>
+    <div class="hbtns"><a class="hb hb1" href="#reloj">Ver el reloj</a><a class="hb hb2" href="#que-es">Qué es la singularidad</a></div>
+  </div>
+  <svg class="escena" id="escena" viewBox="0 0 1440 640" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs>
+   <radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffd27a" stop-opacity=".9"/><stop offset=".35" stop-color="#ff8a5c" stop-opacity=".45"/><stop offset="1" stop-color="#ff8a5c" stop-opacity="0"/></radialGradient>
+   <linearGradient id="rio" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2a46a"/><stop offset="1" stop-color="#b06a72"/></linearGradient>
+   <linearGradient id="lago" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6d4a78"/><stop offset="1" stop-color="#2a2550"/></linearGradient>
+   <radialGradient id="cup" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#d7d9e6"/><stop offset=".55" stop-color="#9da2bb"/><stop offset="1" stop-color="#5f6485"/></radialGradient>
+   <pattern id="geo" width="14" height="12" patternUnits="userSpaceOnUse"><path d="M0 0 L7 12 L14 0 M0 12 H14" fill="none" stroke="#ffffff" stroke-opacity=".28" stroke-width="1"/></pattern>
+   <clipPath id="cupclip"><path d="M-74 26 A74 74 0 1 1 74 26 Z"/></clipPath>
+   <linearGradient id="obe" x1="0" x2="1"><stop offset="0" stop-color="#fff4e2"/><stop offset=".55" stop-color="#f1dcc0"/><stop offset="1" stop-color="#c9ae93"/></linearGradient>
+  </defs>
+  <g fill="#fff"><circle cx="760" cy="40" r="1.6" opacity=".8"/><circle cx="830" cy="110" r="1.2" opacity=".6"/><circle cx="640" cy="90" r="1" opacity=".7"/><circle cx="1240" cy="60" r="1.8"/><circle cx="1350" cy="150" r="1.2" opacity=".7"/><circle cx="980" cy="70" r="1.3" opacity=".8"/><circle cx="1180" cy="230" r="1" opacity=".6"/><circle cx="700" cy="180" r="1.1" opacity=".5"/><circle cx="1400" cy="40" r="1.2" opacity=".7"/><circle cx="560" cy="30" r="1.1" opacity=".6"/></g>
+  <g fill="none" stroke="#fff" stroke-linecap="round" opacity=".55"><path d="M930 60 Q1020 70 1050 125" stroke-width="1.4"/><path d="M1220 110 Q1140 120 1110 150" stroke-width="1.2"/><path d="M1180 290 Q1120 250 1100 200" stroke-width="1.2"/><path d="M940 250 Q1010 240 1040 200" stroke-width="1.2"/></g>
+  <circle cx="1075" cy="170" r="130" fill="url(#glow)"/>
+  <circle cx="1075" cy="170" r="50" fill="none" stroke="#ffe2a3" stroke-width="1" opacity=".45"/>
+  <circle cx="1075" cy="170" r="35" fill="none" stroke="#ffd27a" stroke-width="7" opacity=".35"/>
+  <circle cx="1075" cy="170" r="33" fill="none" stroke="#fff1cf" stroke-width="2.5"/>
+  <circle cx="1075" cy="170" r="30" fill="#0d0a22"/>
+  <!-- río y ciudad -->
+  <rect x="0" y="418" width="1440" height="50" fill="url(#rio)"/>
+  <ellipse cx="1075" cy="440" rx="70" ry="5" fill="#ffe2a3" opacity=".55"/>
+  <g fill="#3a2c5e">
+   <rect x="0" y="380" width="60" height="40"/><rect x="60" y="366" width="44" height="54"/><rect x="104" y="386" width="70" height="34"/><rect x="174" y="356" width="38" height="64"/><rect x="212" y="378" width="90" height="42"/><rect x="302" y="368" width="50" height="52"/><rect x="352" y="388" width="90" height="32"/>
+   <rect x="560" y="374" width="60" height="46"/><rect x="620" y="356" width="34" height="64"/><rect x="654" y="380" width="80" height="40"/><rect x="734" y="364" width="44" height="56"/>
+   <rect x="872" y="372" width="46" height="48"/><rect x="918" y="348" width="30" height="72"/><rect x="948" y="378" width="96" height="42"/><rect x="1044" y="356" width="40" height="64"/><rect x="1084" y="384" width="120" height="36"/><rect x="1204" y="362" width="42" height="58"/><rect x="1246" y="388" width="110" height="32"/><rect x="1356" y="370" width="84" height="50"/>
+  </g>
+  <g fill="#ffd27a" opacity=".85"><rect x="70" y="376" width="4" height="4"/><rect x="184" y="370" width="4" height="4"/><rect x="190" y="388" width="4" height="4"/><rect x="630" y="368" width="4" height="4"/><rect x="744" y="378" width="4" height="4"/><rect x="926" y="362" width="4" height="4"/><rect x="934" y="382" width="4" height="4"/><rect x="1054" y="370" width="4" height="4"/><rect x="1214" y="376" width="4" height="4"/><rect x="1370" y="384" width="4" height="4"/></g>
+  <!-- el Obelisco, iluminado -->
+  <g transform="translate(822 0)">
+   <ellipse cx="0" cy="418" rx="40" ry="6" fill="#ffe2a3" opacity=".35"/>
+   <path d="M-13 420 L-8.5 232 L8.5 232 L13 420 Z" fill="url(#obe)"/>
+   <path d="M-8.5 232 L0 212 L8.5 232 Z" fill="#fff4e2"/><path d="M0 212 L8.5 232 L0 232 Z" fill="#d9c0a2"/>
+   <rect x="-2.5" y="240" width="5" height="7" rx="1" fill="#5b4a6e"/>
+   <rect x="-20" y="414" width="40" height="6" fill="#e6d2b8"/>
+  </g>
+  <!-- costa y árboles -->
+  <path d="M0 470 Q240 445 480 462 T960 455 T1440 470 V640 H0Z" fill="#2d3b4f"/>
+  <g fill="#24304a"><circle cx="1000" cy="452" r="38"/><circle cx="1050" cy="438" r="46"/><circle cx="1110" cy="456" r="36"/><circle cx="1330" cy="450" r="44"/><circle cx="1392" cy="462" r="34"/><circle cx="36" cy="458" r="40"/><circle cx="540" cy="452" r="30"/><circle cx="580" cy="444" r="36"/><circle cx="96" cy="452" r="34"/></g>
+  <!-- el lago del Planetario -->
+  <path d="M0 560 Q300 540 620 552 T1440 548 V640 H0Z" fill="url(#lago)"/>
+  <!-- el Planetario Galileo Galilei -->
+  <g transform="translate(320 372) scale(1.2)">
+   <path d="M-112 90 L-150 140 M112 90 L150 140" stroke="#e9ebf3" stroke-width="10"/>
+   <path d="M-62 92 L-96 140 M62 92 L96 140 M0 96 L0 140" stroke="#cfd2e0" stroke-width="9"/>
+   <path d="M-104 70 L-230 140 L-210 140 L-96 78 Z" fill="#e3e5ef"/>
+   <path d="M-90 72 H90 L62 98 H-62 Z" fill="#1d1a36"/>
+   <rect x="-118" y="62" width="236" height="10" rx="3" fill="#eceef6"/>
+   <rect x="-112" y="34" width="224" height="28" fill="#2a2542"/>
+   <g fill="#ffe3a0"><rect x="-108" y="38" width="216" height="20" opacity=".95"/></g>
+   <g stroke="#5a5070" stroke-width="2.2"><path d="M-90 38 V58 M-72 38 V58 M-54 38 V58 M-36 38 V58 M-18 38 V58 M0 38 V58 M18 38 V58 M36 38 V58 M54 38 V58 M72 38 V58 M90 38 V58"/></g>
+   <rect x="-120" y="28" width="240" height="7" rx="3" fill="#f3f4f9"/>
+   <g clip-path="url(#cupclip)"><circle cx="0" cy="0" r="74" fill="url(#cup)"/><rect x="-80" y="-80" width="160" height="110" fill="url(#geo)"/></g>
+  </g>
+  <!-- reflejo en el lago -->
+  <g opacity=".35"><rect x="196" y="572" width="248" height="7" fill="#ffe3a0"/><rect x="236" y="588" width="168" height="4" fill="#ffe3a0"/><rect x="276" y="600" width="88" height="3" fill="#ffe3a0"/><rect x="1040" y="566" width="70" height="4" fill="#ffe2a3"/></g>
+  <!-- pareja con telescopio, en la orilla -->
+  <g transform="translate(640 478)">
+   <line x1="40" y1="20" x2="435" y2="-302" stroke="#ffd27a" stroke-width="1.5" stroke-dasharray="3 9" opacity=".7"/>
+   <path d="M20 66 L34 30 M46 66 L34 30 M34 30 L34 70" stroke="#11182a" stroke-width="4" stroke-linecap="round"/>
+   <rect x="22" y="14" width="44" height="12" rx="5" transform="rotate(-38 34 22)" fill="#f6b40e"/>
+   <g fill="#11182a"><circle cx="-2" cy="2" r="9"/><path d="M-14 14 Q-2 6 10 14 L12 50 L4 50 L2 72 L-6 72 L-8 50 L-16 50Z"/></g>
+   <g fill="#11182a"><circle cx="-34" cy="8" r="8"/><path d="M-36 2 Q-48 4 -46 22 L-42 20Z"/><path d="M-46 18 Q-34 11 -22 18 L-20 52 L-28 52 L-30 72 L-38 72 L-40 52 L-48 52Z"/></g>
+  </g>
+ </svg>
+</section>
 
+<section class="band luz ahora" id="ahora">
+  <div class="wrap">
     <div class="blk" id="reloj">
       <div class="blkhead">
-        <div><span class="ckt">Reloj de la singularidad</span><p class="small" style="margin:4px 0 0">Suma de las seis señales: cada una vale 1 si nos acerca poco a la singularidad, 2 si nos acerca bastante y 3 si nos acerca mucho.</p></div>
+        <div><h2 style="margin:0 0 6px">El reloj de la singularidad</h2><p class="muted" style="margin:0;max-width:60ch">Suma de las seis señales: cada una vale 1 si nos acerca poco a la singularidad, 2 si nos acerca bastante y 3 si nos acerca mucho.</p></div>
         <div class="readout"><b id="rel-n"></b><span id="rel-max"></span></div>
       </div>
       <div class="scale"><svg id="rel-svg" height="120" role="img" aria-label="Escala del reloj de la singularidad"></svg></div>
@@ -160,7 +256,7 @@ svg text{font-family:"Hanken Grotesk",system-ui,sans-serif}
 .cap{font-size:14px;color:var(--soft);margin:10px 0 0}
 @media(max-width:820px){.split{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="band alt" id="que-es">
+<section class="band luz alt" id="que-es">
   <div class="wrap split">
     <div>
       <h2>¿Qué es la singularidad?</h2>
@@ -170,61 +266,42 @@ svg text{font-family:"Hanken Grotesk",system-ui,sans-serif}
     </div>
     <figure class="figbox" style="margin:0">
       <svg viewBox="0 0 520 280" role="img" aria-label="Ilustración: una línea que avanza a ritmo constante y una curva que se acelera hasta volverse casi vertical en el punto llamado singularidad.">
-        <line x1="50" y1="236" x2="505" y2="236" stroke="#24507a" stroke-width="1.5"/>
-        <line x1="50" y1="236" x2="50" y2="24" stroke="#24507a" stroke-width="1.5"/>
-        <text x="505" y="262" text-anchor="end" fill="#b9cde2" font-size="14">Tiempo</text>
-        <text transform="translate(28 130) rotate(-90)" text-anchor="middle" fill="#b9cde2" font-size="14">Capacidad de la IA</text>
-        <path d="M50,226 L470,192" stroke="#b9cde2" stroke-width="2" stroke-dasharray="6 6" fill="none"/>
-        <text x="470" y="216" text-anchor="end" fill="#b9cde2" font-size="14">Ritmo habitual</text>
-        <line x1="432" y1="236" x2="432" y2="34" stroke="#ff5c8a" stroke-width="1.5" stroke-dasharray="3 5"/>
-        <text x="432" y="22" text-anchor="middle" fill="#ffffff" font-size="15" font-weight="600">Singularidad</text>
-        <path d="M50,224 C230,219 362,194 424,34" stroke="#8fd3ff" stroke-width="4" fill="none" stroke-linecap="round"/>
-        <text x="394" y="106" text-anchor="end" fill="#ffffff" font-size="15" font-weight="600">Progreso que se acelera solo</text>
-        <circle cx="318" cy="167" r="7" fill="#ff5c8a" stroke="#11365c" stroke-width="3"/>
-        <text x="304" y="152" text-anchor="end" fill="#ff5c8a" font-size="14" font-weight="600">¿Estamos acá?</text>
+        <line x1="50" y1="236" x2="505" y2="236" stroke="var(--rule)" stroke-width="1.5"/>
+        <line x1="50" y1="236" x2="50" y2="24" stroke="var(--rule)" stroke-width="1.5"/>
+        <text x="505" y="262" text-anchor="end" fill="var(--soft)" font-size="14">Tiempo</text>
+        <text transform="translate(28 130) rotate(-90)" text-anchor="middle" fill="var(--soft)" font-size="14">Capacidad de la IA</text>
+        <path d="M50,226 L470,192" stroke="var(--soft)" stroke-width="2" stroke-dasharray="6 6" fill="none"/>
+        <text x="470" y="216" text-anchor="end" fill="var(--soft)" font-size="14">Ritmo habitual</text>
+        <line x1="432" y1="236" x2="432" y2="34" stroke="var(--pink)" stroke-width="1.5" stroke-dasharray="3 5"/>
+        <text x="432" y="22" text-anchor="middle" fill="var(--ink)" font-size="15" font-weight="600">Singularidad</text>
+        <path d="M50,224 C230,219 362,194 424,34" stroke="var(--sky)" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <text x="394" y="106" text-anchor="end" fill="var(--ink)" font-size="15" font-weight="600">Progreso que se acelera solo</text>
+        <circle cx="318" cy="167" r="7" fill="var(--pink)" stroke="var(--panel)" stroke-width="3"/>
+        <text x="304" y="152" text-anchor="end" fill="var(--pink)" font-size="14" font-weight="600">¿Estamos acá?</text>
       </svg>
       <figcaption class="cap">Ilustración conceptual, no son datos reales.</figcaption>
     </figure>
   </div>
 </section>
 
-<section class="band" id="motor">
+<section class="band noche" id="motor">
   <div class="wrap split">
     <figure class="figbox" style="margin:0">
-      <svg viewBox="0 0 520 350" role="img" aria-label="Diagrama circular: personas e IA investigan, nace una IA más capaz, esa IA ayuda todavía más y la próxima vuelta llega más rápido. En el centro, la pregunta de si el círculo puede girar sin personas.">
-        <defs><marker id="flecha" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8fd3ff"/></marker></defs>
-        <circle id="ruta" cx="260" cy="175" r="120" fill="none" stroke="#24507a" stroke-width="1.5" stroke-dasharray="2 6"/>
-        <path d="M338,64 Q408,78 420,146" fill="none" stroke="#8fd3ff" stroke-width="2.5" marker-end="url(#flecha)"/>
-        <path d="M420,204 Q408,272 340,288" fill="none" stroke="#8fd3ff" stroke-width="2.5" marker-end="url(#flecha)"/>
-        <path d="M182,288 Q112,272 100,204" fill="none" stroke="#8fd3ff" stroke-width="2.5" marker-end="url(#flecha)"/>
-        <path d="M100,146 Q112,78 180,64" fill="none" stroke="#8fd3ff" stroke-width="2.5" marker-end="url(#flecha)"/>
-        <circle id="ficha-halo" r="14" fill="#ff5c8a" opacity=".22" cx="260" cy="55"/><circle id="ficha" r="7" fill="#ff5c8a" cx="260" cy="55"/>
-        <g font-size="15" text-anchor="middle">
-          <rect class="paso" data-a="0" x="185" y="32" width="150" height="56" rx="12" fill="#0a2540" stroke="#24507a"/>
-          <text x="260" y="56" fill="#ffffff" font-weight="600">Personas + IA</text><text x="260" y="76" fill="#b9cde2">investigan</text>
-          <rect class="paso" data-a="90" x="345" y="147" width="150" height="56" rx="12" fill="#0a2540" stroke="#24507a"/>
-          <text x="420" y="171" fill="#ffffff" font-weight="600">Nace una IA</text><text x="420" y="191" fill="#b9cde2">más capaz</text>
-          <rect class="paso" data-a="180" x="185" y="262" width="150" height="56" rx="12" fill="#0a2540" stroke="#24507a"/>
-          <text x="260" y="286" fill="#ffffff" font-weight="600">Esa IA ayuda</text><text x="260" y="306" fill="#b9cde2">todavía más</text>
-          <rect class="paso" data-a="270" x="25" y="147" width="150" height="56" rx="12" fill="#0a2540" stroke="#24507a"/>
-          <text x="100" y="171" fill="#ffffff" font-weight="600">La próxima vuelta</text><text x="100" y="191" fill="#b9cde2">llega más rápido</text>
-          <text x="260" y="170" fill="#ff5c8a" font-weight="600" font-size="16">¿Puede girar</text><text x="260" y="192" fill="#ff5c8a" font-weight="600" font-size="16">sin nosotros?</text>
-        </g>
-        
-      </svg>
+      <canvas id="carrera" role="img" aria-label="Carrera de robots en perspectiva: varias IA corren hacia el horizonte y pasan cinco carteles con los hitos (herramienta, trabaja sola, ayuda a crear la próxima IA, que es donde estamos hoy, se mejora sola y singularidad). Cada tramo lo recorren más rápido, hasta que desaparecen en la singularidad." style="display:block;width:100%;aspect-ratio:560/380;border-radius:14px"></canvas>
     </figure>
     <div>
-      <h2>El motor: un círculo que se acelera</h2>
+      <h2>El motor: una carrera que se acelera</h2>
       <p class="big">Lo decisivo no es que la IA sea muy inteligente, sino que empiece a mejorarse a sí misma, vuelta tras vuelta.</p>
-      <p>Hoy el círculo ya gira: las empresas usan IA para investigar y construir la siguiente IA. Pero lo hacen con personas al volante, que eligen qué investigar y revisan los resultados.</p>
-      <p class="muted">Si un día la IA pudiera dar todas las vueltas sola, cada una sería más corta que la anterior. A ese momento muchos lo llaman «el despegue», y es la puerta de entrada a la singularidad.</p>
+      <p>Pensalo como una carrera entre varias IA, de distintas empresas y países. Cada hito que pasan las hace mejores corredoras, y el tramo siguiente lo recorren más rápido.</p>
+      <p>Hoy la carrera va por el tercer cartel: las empresas usan IA para investigar y construir la siguiente IA, pero todavía con personas que eligen qué investigar y revisan los resultados.</p>
+      <p class="muted">Si un día la IA pudiera correr sola, cada tramo sería más corto que el anterior, hasta que ya no podamos seguirla. A ese momento muchos lo llaman «el despegue», y es la puerta de entrada a la singularidad.</p>
     </div>
   </div>
 </section>
 
 <style>
 .imp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:14px;overflow:hidden;margin-top:28px}
-.imp article{background:var(--bg2);padding:22px clamp(16px,2.4vw,28px);display:grid;gap:10px}
+.imp article{background:var(--panel);padding:22px clamp(16px,2.4vw,28px);display:grid;gap:10px}
 .row{display:grid;grid-template-columns:86px minmax(0,1fr);gap:12px;font-size:16px;align-items:baseline}
 .tag{font-size:14px;font-weight:600}
 .pro{color:var(--sky)}
@@ -232,7 +309,7 @@ svg text{font-family:"Hanken Grotesk",system-ui,sans-serif}
 .debate{margin-top:22px;padding:18px 22px;border:1px dashed var(--soft);border-radius:14px;max-width:820px}
 @media(max-width:700px){.imp{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="band alt" id="por-que">
+<section class="band luz" id="por-que">
   <div class="wrap">
     <h2>¿Por qué importa?</h2>
     <p class="lead">Una aceleración así cambiaría casi todo. Trae promesas enormes y riesgos serios, muchas veces en el mismo terreno.</p>
@@ -255,6 +332,136 @@ svg text{font-family:"Hanken Grotesk",system-ui,sans-serif}
 </section>
 
 <style>
+.nea .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:30px}
+.nea h3.sub{font-size:clamp(22px,2.4vw,28px);font-weight:300;letter-spacing:-.01em;margin:0 0 10px}
+.nea .cols p{color:var(--soft)}
+.ntl{margin-top:clamp(34px,4vw,52px)}
+.ntl svg{display:block;width:100%}
+.ntl figcaption{margin-top:8px}
+.nfacts{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px clamp(20px,3vw,40px)}
+.nfacts li{border-top:1px solid var(--rule);padding-top:12px;color:var(--soft);font-size:16px}
+.nfacts b{display:block;color:var(--ink);font-weight:600;font-size:17px;margin-bottom:4px}
+.fines{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:20px}
+.fines article{border:1px solid var(--rule);border-radius:14px;padding:20px;background:var(--bg)}
+.fines h4{margin:0;font-size:20px;font-weight:600}
+.fines .quien{font-size:14px;color:var(--sky);margin:2px 0 10px}
+.fines p{font-size:16px;color:var(--soft);margin:0 0 10px}
+.fines .prueba{font-size:14px;margin:0;border-top:1px solid var(--rule);padding-top:10px}
+.decide{margin:30px 0 0;max-width:72ch;border-left:3px solid var(--pink);padding:4px 0 4px 22px}
+.decide h3{margin-bottom:6px}
+.decide p{margin:0;font-size:clamp(17px,1.8vw,19px)}
+.nsrc{margin-top:22px;max-width:80ch}
+@media(max-width:860px){.nea .cols,.nfacts,.fines{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band noche nea" id="neandertales">
+  <div class="wrap">
+    <h2>¿Seremos los nuevos neandertales?</h2>
+    <p class="lead">Hace unos 40.000 años desaparecieron los últimos neandertales, una especie humana que había vivido cientos de miles de años en Europa y Asia. Frente a una IA más inteligente que nosotros, la pregunta aparece sola: ¿nos puede pasar lo mismo?</p>
+    <div class="cols">
+      <div>
+        <h3 class="sub">¿Cómo sería algo más inteligente que nosotros?</h3>
+        <p>No sería como una persona muy lista. Se parecería más a lo que vive un perro que te mira hacer los impuestos: ve los papeles y la lapicera, pero no puede entender qué estás haciendo ni para qué.</p>
+        <p>Con el ajedrez pasa algo parecido: si jugás contra el mejor programa, sabés que vas a perder, pero no podés adivinar cómo. Y una IA así tendría ventajas que ninguna persona tiene: pensaría miles de veces más rápido, podría copiarse a sí misma y no se cansaría nunca.</p>
+      </div>
+      <div>
+        <h3 class="sub">Por qué la comparación no alcanza</h3>
+        <p>Los neandertales y los sapiens eran dos especies que competían por los mismos animales y los mismos territorios. La IA no come ni necesita tierras: la estamos construyendo nosotros.</p>
+        <p>Lo que haga va a depender de los objetivos que le demos y de quién la controle. Por eso la historia no está escrita, y hay al menos tres finales posibles.</p>
+      </div>
+    </div>
+
+    <figure class="ntl" style="margin-left:0;margin-right:0">
+      <h3 class="sub">Lo que pasó de verdad con los neandertales</h3>
+      <div id="ntl-svg" role="img" aria-label="Línea de tiempo: los neandertales vivieron desde hace unos 400.000 años hasta hace unos 40.000; los sapiens, desde hace unos 300.000 años hasta hoy. Entre hace 50.000 y 43.000 años las dos especies convivieron y se mezclaron, y hoy quienes tienen ancestros fuera de África llevan entre 1% y 2% de ADN neandertal."></div>
+      <figcaption class="small">La escala del tiempo está comprimida: los últimos milenios ocupan más lugar para que se vea el encuentro.</figcaption>
+    </figure>
+    <ul class="nfacts">
+      <li><b>No eran brutos</b>Tenían cerebros tan grandes como los nuestros, enterraban a sus muertos y hacían herramientas finas y adornos. Hay muy poca evidencia de que los sapiens fueran más inteligentes.</li>
+      <li><b>No hubo una conquista rápida</b>Las dos especies convivieron entre 6.000 y 7.000 años. Lo que más parece haber pesado es lo social: los sapiens vivían en grupos más grandes y con redes más amplias, que los ayudaron a resistir los cambios bruscos del clima.</li>
+      <li><b>No desaparecieron del todo</b>Se mezclaron con nosotros. Quienes tienen ancestros fuera de África llevan hoy entre 1% y 2% de ADN neandertal.</li>
+    </ul>
+
+    <h3 class="sub" style="margin-top:clamp(40px,5vw,60px)">Tres finales posibles</h3>
+    <div class="fines">
+      <article>
+        <h4>Pérdida de control</h4>
+        <p class="quien">Russell, Bostrom, Yudkowsky y Soares</p>
+        <p>Una IA hostil sería un peligro evidente: por ejemplo, si alguien la usara como arma o si llegara a tener objetivos contra nosotros. Pero estos autores advierten también sobre otro, más difícil de ver: una IA que persiga sus metas sin tenernos en cuenta, como quien construye una autopista sin pensar en el hormiguero que queda debajo.</p>
+        <p class="prueba">Lo pondría a prueba la señal <a href="#senales">«¿Hace solo lo que le pedimos?»</a></p>
+      </article>
+      <article>
+        <h4>Fusión</h4>
+        <p class="quien">Kurzweil, Teilhard de Chardin</p>
+        <p>Como pasó con el ADN neandertal, no habría reemplazo sino mezcla: personas y máquinas cada vez más unidas, primero con implantes e interfaces entre el cerebro y la computadora, hasta que la diferencia importe poco.</p>
+        <p class="prueba">Lo pondría a prueba la señal de contexto <a href="#teorias">«¿Nos estamos uniendo a las máquinas?»</a></p>
+      </article>
+      <article>
+        <h4>Herramienta</h4>
+        <p class="quien">Narayanan, LeCun</p>
+        <p>La IA sigue siendo una técnica muy poderosa pero sin voluntad propia, y sus efectos llegan de a poco, como pasó con la electricidad.</p>
+        <p class="prueba">Lo pondría a prueba la señal <a href="#senales">«¿Está cambiando el trabajo?»</a></p>
+      </article>
+    </div>
+
+    <div class="decide">
+      <h3>La lección que nos dejan</h3>
+      <p>Los neandertales no parecen haber perdido por ser menos inteligentes, sino por quedar aislados, en grupos chicos y con pocas conexiones. Tal vez el riesgo de convertirnos en los nuevos neandertales no venga solo de la máquina, sino de que unos pocos, con la IA de su lado, dejen atrás a todos los demás. Por eso este observatorio sigue la concentración tanto como la capacidad.</p>
+    </div>
+    <p class="small nsrc">Fuentes: <a href="https://www.nhm.ac.uk/discover/news/2024/december/neanderthals-homo-sapiens-interbred-within-past-50000-years.html" target="_blank" rel="noopener">Museo de Historia Natural de Londres</a>, <a href="https://ls.berkeley.edu/node/1531" target="_blank" rel="noopener">Universidad de California en Berkeley</a>, <a href="https://www.mpg.de/23832006/new-timeline-for-neandertal-gene-flow-event" target="_blank" rel="noopener">Instituto Max Planck</a> y <a href="https://www.sciencedaily.com/releases/2026/04/260427050609.htm" target="_blank" rel="noopener">estudio de la Universidad de Montreal (2026)</a>.</p>
+  </div>
+</section>
+
+<script>
+{
+  const box = document.getElementById('ntl-svg');
+  const L = (y) => Math.log10(y + 1000);
+  const dib = () => {
+    const W = Math.max(300, box.clientWidth), chico = W < 640;
+    const pl = 8, pr = chico ? 8 : 150, H = chico ? 260 : 230;
+    const x = (y) => pl + (L(400000) - L(y)) / (L(400000) - L(0)) * (W - pl - pr);
+    const yN = 62, yS = 150, fs = chico ? 13 : 14;
+    const t = (xx, yy, txt, o = {}) => '<text x="' + xx.toFixed(1) + '" y="' + yy + '" font-size="' + (o.fs || fs) + '" fill="' + (o.c || 'var(--soft)') + '"' + (o.a ? ' text-anchor="' + o.a + '"' : '') + (o.w ? ' font-weight="' + o.w + '"' : '') + '>' + txt + '</text>';
+    let g = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" aria-hidden="true"><defs><linearGradient id="nfade" x1="0" x2="1"><stop offset="0" stop-color="var(--soft)"/><stop offset="1" stop-color="var(--soft)" stop-opacity="0"/></linearGradient></defs>';
+    // zona de encuentro
+    g += '<rect x="' + x(50500).toFixed(1) + '" y="' + (yN - 26) + '" width="' + (x(43500) - x(50500)).toFixed(1) + '" height="' + (yS - yN + 46) + '" fill="var(--pink)" opacity=".16" rx="4"/>';
+    // barras
+    g += '<rect x="' + x(400000).toFixed(1) + '" y="' + (yN - 7) + '" width="' + (x(47000) - x(400000)).toFixed(1) + '" height="14" rx="7" fill="var(--soft)"/>';
+    g += '<rect x="' + (x(47000) - 7).toFixed(1) + '" y="' + (yN - 7) + '" width="' + (x(40000) - x(47000) + 7).toFixed(1) + '" height="14" fill="url(#nfade)"/>';
+    g += '<rect x="' + x(300000).toFixed(1) + '" y="' + (yS - 7) + '" width="' + (x(0) - x(300000)).toFixed(1) + '" height="14" rx="7" fill="var(--sky)"/>';
+    // hilos de mezcla
+    [49500, 47000, 44500].forEach((a) => { const xa = x(a), xb = x(a - 2500); g += '<path d="M' + xa.toFixed(1) + ',' + (yN + 7) + ' C' + xa.toFixed(1) + ',' + (yN + 50) + ' ' + xb.toFixed(1) + ',' + (yS - 50) + ' ' + xb.toFixed(1) + ',' + (yS - 7) + '" fill="none" stroke="var(--pink)" stroke-width="2"/>'; });
+    // nombres
+    g += t(x(400000), yN - 16, 'Neandertales', {c: 'var(--ink)', w: 600});
+    g += t(x(300000), yS - 16, chico ? 'Sapiens' : 'Sapiens (nosotros)', {c: 'var(--ink)', w: 600});
+    // notas
+    const xm = (x(50500) + x(43500)) / 2;
+    if (chico) {
+      g += t(x(40000) + 6, yN + 5, 'Se extinguen hace ≈40.000 años', {fs: 12});
+      g += t(xm, yS + 30, 'Se mezclan hace 50.000 a 43.000 años', {c: 'var(--pink)', w: 600, a: 'middle', fs: 12});
+      g += t(W - pr, yS + 50, 'Hoy: 1 a 2% de ADN neandertal', {c: 'var(--sky)', w: 600, a: 'end', fs: 12});
+    } else {
+      g += t(x(40000) + 8, yN + 5, 'Se extinguen hace unos 40.000 años');
+      g += t(xm, yN - 32, 'Conviven y se mezclan', {c: 'var(--pink)', w: 600, a: 'middle'});
+      g += t(xm, yS + 34, 'hace 50.000 a 43.000 años', {c: 'var(--pink)', a: 'middle'});
+      g += t(x(0) + 10, yS - 4, 'Hoy llevamos', {c: 'var(--sky)', w: 600});
+      g += t(x(0) + 10, yS + 14, '1 a 2% de ADN', {c: 'var(--sky)', w: 600});
+      g += t(x(0) + 10, yS + 32, 'neandertal');
+    }
+    // eje
+    const ya = H - 22;
+    g += '<line x1="' + pl + '" x2="' + x(0).toFixed(1) + '" y1="' + ya + '" y2="' + ya + '" stroke="var(--rule)"/>';
+    (chico ? [[400000, '400.000 años'], [50000, '50.000'], [0, 'Hoy']] : [[400000, 'Hace 400.000 años'], [100000, '100.000'], [50000, '50.000'], [10000, '10.000'], [0, 'Hoy']]).forEach(([v, lab], i, arr) => {
+      const xx = x(v); g += '<line x1="' + xx.toFixed(1) + '" x2="' + xx.toFixed(1) + '" y1="' + (ya - 4) + '" y2="' + (ya + 4) + '" stroke="var(--rule)"/>';
+      g += t(xx, ya + 18, lab, {fs: 12, a: i === 0 ? 'start' : (i === arr.length - 1 ? 'end' : 'middle')});
+    });
+    box.innerHTML = g + '</svg>';
+  };
+  let ancho = 0;
+  new ResizeObserver(() => { if (box.clientWidth !== ancho) { ancho = box.clientWidth; dib(); } }).observe(box);
+}
+</script>
+
+<style>
 .steps{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
 .steps li{display:flex;flex-direction:column;gap:8px;padding-top:14px;border-top:3px solid var(--sky)}
 .steps li.now{border-top-color:var(--pink)}
@@ -267,10 +474,13 @@ svg text{font-family:"Hanken Grotesk",system-ui,sans-serif}
 .here{display:inline-block;font-size:13px;font-weight:600;color:var(--bg);background:var(--pink);border-radius:999px;padding:1px 9px;align-self:flex-start}
 @media(max-width:900px){.steps{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="band" id="escalones-sec">
+<section class="band luz" id="escalones-sec">
   <div class="wrap">
     <h2>Cinco escalones hacia la singularidad</h2>
-    <p class="lead">Una escalera simple para ubicarnos. Marcamos dónde creemos que estamos hoy, según las reglas de las señales.</p>
+    <div class="escgrid">
+      <p class="lead">Una escalera simple para ubicarnos. Marcamos dónde creemos que estamos hoy, según las reglas de las señales. Cada órbita es un escalón: cuanto más cerca del centro, más cerca de la singularidad.</p>
+      <figure class="diag"><svg id="diag-svg" viewBox="0 0 460 270" role="img" aria-label="Agujero negro con cinco órbitas numeradas que caen hacia el centro; la órbita actual está marcada en rosa como Estamos acá"></svg></figure>
+    </div>
     <ol class="steps" id="escalones" aria-label="Escalera hacia la singularidad"></ol>
   </div>
 </section>
@@ -291,11 +501,11 @@ svg text{font-family:"Hanken Grotesk",system-ui,sans-serif}
 .rules li.cur{color:var(--ink)}
 .rules li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:baseline;padding:6px 0}
 .lvb{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.02em;border-radius:999px;padding:2px 10px;min-width:76px;text-align:center;border:1.5px solid currentColor}
-.lv1 .lvb,.lvb.lv1{color:#b9cde2}
+.lv1 .lvb,.lvb.lv1{color:var(--soft)}
 .lv2 .lvb,.lvb.lv2{color:var(--sky)}
 .lv3 .lvb,.lvb.lv3{color:var(--pink)}
 .rules li.cur .lvb{color:var(--bg)}
-.rules li.lv1.cur .lvb{background:#b9cde2;border-color:#b9cde2}
+.rules li.lv1.cur .lvb{background:var(--soft);border-color:var(--soft)}
 .rules li.lv2.cur .lvb{background:var(--sky);border-color:var(--sky)}
 .rules li.lv3.cur .lvb{background:var(--pink);border-color:var(--pink)}
 .hoy{display:inline-block;margin-left:6px;font-size:13px;color:var(--ink)}
@@ -304,7 +514,7 @@ svg text{font-family:"Hanken Grotesk",system-ui,sans-serif}
 .rules b{font-weight:600;display:inline-block;min-width:78px}
 @media(max-width:820px){.sg{grid-template-columns:minmax(0,1fr) auto}.sg .ex{grid-column:1/-1}}
 </style>
-<section class="band alt" id="senales">
+<section class="band luz alt" id="senales">
   <div class="wrap">
     <h2>Seis señales para seguir</h2>
     <p class="lead">Cada señal responde una pregunta simple. Para cada una medimos cuánto nos acerca hoy a la singularidad: poco, bastante o mucho. Las barras lo muestran de un vistazo, y en cada señal podés desplegar la regla exacta que decide el nivel.</p>
@@ -322,7 +532,7 @@ svg text{font-family:"Hanken Grotesk",system-ui,sans-serif}
 .ver{align-self:flex-start;font-size:14px;font-weight:600;border-radius:999px;padding:3px 12px;border:1.5px solid currentColor}
 @media(max-width:760px){.claims{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="band" id="dichos">
+<section class="band luz" id="dichos">
   <div class="wrap">
     <h2>Lo que dicen y lo que muestran los datos</h2>
     <p class="lead">Los dueños de las empresas de IA hablan mucho de la singularidad. Comparamos cada frase con lo que efectivamente se midió. Las frases están resumidas con nuestras palabras.</p>
@@ -331,7 +541,7 @@ svg text{font-family:"Hanken Grotesk",system-ui,sans-serif}
 </section>
 
 <style>
-.deep{background:#061a30}
+.deep{background:var(--bg)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 6px}
 .chip2{font:inherit;font-size:15px;color:var(--soft);background:transparent;border:1px solid var(--rule);border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer}
 .chip2[aria-pressed="true"]{background:var(--sky);border-color:var(--sky);color:var(--bg);font-weight:600}
@@ -349,7 +559,7 @@ svg text{font-family:"Hanken Grotesk",system-ui,sans-serif}
 .plist{margin-top:18px}
 .plink{display:inline-flex;align-items:center;min-height:40px;font-weight:600;color:var(--sky)}
 .pcard.flash{animation:flash 1.2s ease-out}
-@keyframes flash{from{border-color:var(--pink);box-shadow:0 0 0 3px rgba(255,92,138,.35)}to{border-color:var(--rule);box-shadow:none}}
+@keyframes flash{from{border-color:var(--pink);box-shadow:0 0 0 3px color-mix(in srgb,var(--pink) 35%,transparent)}to{border-color:var(--rule);box-shadow:none}}
 .prhead{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr);gap:12px;padding:2px 0 8px}
 .prax{display:flex;justify-content:space-between;font-size:13px;color:var(--soft)}
 .plist .prow summary{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr);gap:12px;align-items:center}
@@ -357,8 +567,8 @@ svg text{font-family:"Hanken Grotesk",system-ui,sans-serif}
 .plist .prow summary{list-style:none}
 @media(max-width:480px){.prax span{display:none}.plist .prow summary,.prhead{grid-template-columns:minmax(0,8.5em) minmax(0,1fr)}}
 .prow summary b{font-size:15px}
-.ptrack{position:relative;height:18px;background:linear-gradient(90deg,rgba(255,92,138,.35),rgba(255,255,255,.18) 50%,rgba(143,211,255,.35));border-radius:9px}
-.ptrack i{position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;border:2px solid #061a30}
+.ptrack{position:relative;height:18px;background:linear-gradient(90deg,color-mix(in srgb,var(--pink) 35%,transparent),color-mix(in srgb,var(--ink) 16%,transparent) 50%,color-mix(in srgb,var(--sky) 35%,transparent));border-radius:9px}
+.ptrack i{position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;border:2px solid var(--bg)}
 .prow[open] .ptrack i{box-shadow:0 0 0 3px var(--pink)}
 
 .plist h3{font-size:17px;margin:22px 0 6px;color:var(--sky)}
@@ -369,7 +579,7 @@ svg text{font-family:"Hanken Grotesk",system-ui,sans-serif}
 .plist details p b{color:var(--ink);font-weight:600}
 @media(max-width:760px){.pcard{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="band deep" id="pensadores">
+<section class="band noche" id="pensadores">
   <div class="wrap">
     <h2>Mapa de pensadores</h2>
     <p class="lead">Qué pensaron filósofos, economistas y científicos de distintas partes del mundo sobre la técnica y sus máquinas. Cada autor está agrupado según la región de donde viene y ubicado en una regla que va de la tecnofobia, la desconfianza hacia la técnica, a la tecnofilia, el entusiasmo por ella. La regla no mide cuánto sabe cada uno de tecnología, sino cómo mira su futuro.</p>
@@ -423,7 +633,7 @@ svg text{font-family:"Hanken Grotesk",system-ui,sans-serif}
 .creg{list-style:none;margin:4px 0 10px;padding:0;display:grid;gap:10px}
 .creg li{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3.4em;gap:2px 10px;align-items:center}
 .crn{font-size:15px;font-weight:600}
-.crb{height:10px;background:rgba(255,255,255,.08);border-radius:5px;overflow:hidden}
+.crb{height:10px;background:color-mix(in srgb,var(--ink) 8%,transparent);border-radius:5px;overflow:hidden}
 .crb i{display:block;height:100%;background:var(--sky);border-radius:5px}
 .creg b{font-weight:600;text-align:right;font-size:15px}
 .creg small{grid-column:1/-1;font-size:13px;line-height:1.4;color:var(--soft)}
@@ -432,7 +642,7 @@ svg text{font-family:"Hanken Grotesk",system-ui,sans-serif}
 @media(max-width:820px){.trow summary{grid-template-columns:minmax(0,1fr) auto}.tc{grid-column:1/-1}}
 @media(max-width:560px){.tp li{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="band" id="teorias">
+<section class="band luz" id="teorias">
   <div class="wrap">
     <h2>¿Qué teoría explica mejor el presente?</h2>
     <p class="lead">Cada familia de pensadores del mapa anticipa qué debería pasar si tiene razón. Anotamos esas predicciones y las comparamos con los datos. Así se ve qué mirada describe mejor lo que está pasando, sin tomar partido por ninguna.</p>
@@ -444,8 +654,8 @@ svg text{font-family:"Hanken Grotesk",system-ui,sans-serif}
     <div id="teo-lista"></div>
     <p class="small tnota">Tocá una teoría para ver sus predicciones y el dato que decide cada una. Todas tienen cuatro, para que ninguna salga favorecida. Esta primera tanda se escribió en diciembre de 2026, ya conociendo los datos; desde ahora las predicciones quedan fijas y cada lunes solo puede cambiar su estado, con revisión humana. <a href="#pensadores">Ver los autores en el mapa de pensadores</a>.</p>
 
-    <h3 class="ctx-h">Ocho señales de contexto</h3>
-    <p class="muted" style="max-width:70ch">Para poner a prueba estas teorías hacían falta más datos. Estas ocho señales no suman al reloj, porque no miden qué tan cerca estamos de la singularidad, sino quién controla la IA, quién se queda con lo que se gana y cómo responde la sociedad.</p>
+    <h3 class="ctx-h">Nueve señales de contexto</h3>
+    <p class="muted" style="max-width:70ch">Para poner a prueba estas teorías hacían falta más datos. Estas nueve señales no suman al reloj, porque no miden qué tan cerca estamos de la singularidad, sino quién controla la IA, quién se queda con lo que se gana y cómo responde la sociedad.</p>
     <div class="ctx" id="ctx-lista"></div>
   </div>
 </section>
@@ -461,7 +671,7 @@ svg text{font-family:"Hanken Grotesk",system-ui,sans-serif}
 @media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:480px){.news li,.log li{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="band alt" id="ultimo">
+<section class="band luz alt" id="ultimo">
   <div class="wrap two">
     <div>
       <h2>Lo último</h2>
@@ -488,7 +698,7 @@ svg text{font-family:"Hanken Grotesk",system-ui,sans-serif}
 .src{display:flex;flex-wrap:wrap;gap:8px 22px;margin:22px 0 0;padding:0;list-style:none;font-size:15px}
 @media(max-width:820px){.how{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="band" id="metodo">
+<section class="band noche" id="metodo">
   <div class="wrap">
     <h2>Cómo trabajamos</h2>
     <p class="lead">Separamos los hechos de las interpretaciones, para que un titular exagerado no mueva el observatorio.</p>
@@ -509,11 +719,11 @@ svg text{font-family:"Hanken Grotesk",system-ui,sans-serif}
 </section>
 
 <style>
-.foot{border-top:1px solid var(--rule);padding:28px max(5vw,16px) 40px}
+.foot{background:var(--bg);border-top:1px solid var(--rule);padding:28px max(5vw,16px) 40px}
 .foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;font-size:15px;color:var(--soft)}
 .foot p{margin:0;max-width:60ch}
 </style>
-<footer class="foot">
+<footer class="foot noche">
   <div class="wrap">
     <p>Observatorio de la Singularidad, un proyecto de divulgación hecho en Buenos Aires, Argentina, a favor de una IA al servicio de todas las personas. Las señales y el escalón son interpretaciones editoriales basadas en las reglas publicadas.</p>
     <p>Autor: <strong style="color:var(--ink);font-weight:600">Cachafaz</strong><br><a href="#inicio">Volver arriba</a></p>
@@ -572,6 +782,7 @@ const DATA = {
     {id: 'empleos', q: '¿Crea empleos nuevos?', c: '7,8%', t: 'Sube', x: 'Es la parte de los avisos de empleo de EE.UU. que mencionan la IA, la más alta registrada. En noviembre, las empresas también citaron a la IA en el 28% de los despidos anunciados.', f: 'Indeed Hiring Lab, octubre de 2026', url: 'https://thedailyscout.com/s/hs8LmM9aFeY'},
     {id: 'adopcion', q: '¿Cuánto se usa en la vida real?', c: 'Entre 25% y 42%', t: 'Sube', x: 'Es la parte de las empresas que usa IA, según la encuesta de cada lugar. Crece en todas partes, pero las cifras no se comparan al pie de la letra: cada encuesta cuenta empresas distintas.', reg: [{r: 'EE.UU.', v: 24.6, d: 'Todas las empresas. Oficina del Censo, octubre de 2026.', url: 'https://autoesta.com/research/us-business-ai-use-by-industry/'}, {r: 'Unión Europea', v: 32.5, d: 'Empresas de 10 o más empleados. Eurostat, 2026 (en 2024 era 13,5%).', url: 'https://www.brusselstimes.com/2451418/eu-businesses-see-surge-in-ai-adoption-doubling-growth-within-a-year'}, {r: 'Reino Unido', v: 35, d: 'Empresas de 10 o más empleados. Oficina de estadística (ONS), junio de 2026 (en 2023 era 12%).', url: 'https://www.ons.gov.uk/businessindustryandtrade/business/businessservices/articles/artificialintelligenceinukbusinesses/2023to2026'}, {r: 'Argentina', v: 41.6, d: '402 pymes de industria y software encuestadas a fines de 2025; sin contar software, 36,4%. Iniciativa nadIA (CEPE Di Tella y Fundar). No representa a todas las empresas del país.', url: 'https://www.perfil.com/noticias/economia/cuatro-de-cada-diez-pymes-argentinas-ya-usan-ia-pero-pocas-miden-su-impacto-a40.phtml'}], f: '', url: ''},
     {id: 'exposicion', q: '¿Cuántos empleos podrían cambiar?', c: '1 de cada 4', t: 'Estimación', x: 'Es la parte de los trabajadores del mundo con un empleo expuesto a la IA generativa, según la OIT. En América Latina, la OIT y el Banco Mundial la calculan entre el 26% y el 38%, y solo entre el 2% y el 5% de los empleos corre riesgo de automatizarse por completo. La mayoría cambiaría más de lo que desaparecería. La exposición no es un pronóstico de despidos.', f: 'OIT, 2025, y OIT y Banco Mundial', url: 'https://www.ilo.org/publications/buffer-or-bottleneck-employment-exposure-generative-ai-and-digital-divide'},
+    {id: 'fusion', q: '¿Nos estamos uniendo a las máquinas?', c: 'Unas decenas', t: 'Sube', x: 'Son las personas que hoy usan un implante que conecta el cerebro con una computadora, casi todas con parálisis. Neuralink superó los 30 implantados en sus estudios iniciales, aunque Musk había anticipado más de mil para 2026. En marzo, China aprobó el primer implante cerebral para uso comercial, en personas con lesiones de médula, y en noviembre EE.UU. autorizó el primer ensayo a gran escala de Neuralink, para pacientes con ELA. Todavía son tratamientos médicos, no mejoras para personas sanas.', f: 'Neuralink, autoridad sanitaria de China y FDA, 2026', url: 'https://www.scientificamerican.com/article/china-just-approved-its-first-brain-implant-for-commercial-use-a-world-first/'},
     {id: 'ritmo', q: '¿Cada cuánto sale una IA de punta?', c: 'Cada 2 semanas', t: 'Sube', x: 'En 2026 sale un modelo cercano al mejor cada 14 a 15 días, en la mediana. En 2025 era cada 24 a 27 días, y en 2024, cada 34 a 35. Solo en noviembre aparecieron tres modelos de punta.', f: 'Análisis de datos de Epoch AI, 2026', url: 'https://fiftyfiveandfive.com/resources/recursive-self-improvement-is-ai-speeding-up/'},
     {id: 'frenos', q: '¿Las instituciones logran frenar?', c: '0 leyes', t: 'Mixta', x: 'Todavía no hay ninguna ley que limite la auto-mejora de la IA. En diciembre sí aparecieron frenos voluntarios o de gobierno: una orden en California y compromisos de OpenAI y Anthropic. La UE postergó a 2027 y 2028 sus reglas más duras.', f: 'Novedades del observatorio, diciembre de 2026', url: 'https://www.gov.ca.gov/2026/12/11/governor-newsom-issues-executive-order-advancing-an-emergency-shutoff-caps-on-rsi-and-stronger-encryption-to-inform-pending-legislation/'},
     {id: 'brecha', q: '¿Dónde se hace la IA de punta?', c: '20 de 20', t: 'Estable', x: 'Los 20 modelos más capaces del mundo son de empresas de EE.UU. o China: 15 y 5. Ninguno de América Latina, Europa ni otras regiones.', f: 'Artificial Analysis vía Report-AI, noviembre de 2026', url: 'https://report-ai.org/indexes/geography-of-ai/sovereign-ai-index-2026/'}
@@ -668,15 +879,15 @@ document.getElementById('escalones').innerHTML = DATA.escalones.map((s, i) => {
 {
   const cx = 150, cy = 135, radios = [120, 98, 76, 54], core = 30;
   const n = DATA.escalones.length;
-  let o = '<defs><radialGradient id="halo2" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ff5c8a" stop-opacity=".55"/><stop offset=".5" stop-color="#8fd3ff" stop-opacity=".15"/><stop offset="1" stop-color="#0a2540" stop-opacity="0"/></radialGradient><linearGradient id="foton" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#ffd9e3"/><stop offset="1" stop-color="#ff5c8a"/></linearGradient></defs>';
+  let o = '<defs><radialGradient id="halo2" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="var(--pink)" stop-opacity=".55"/><stop offset=".5" stop-color="var(--sky)" stop-opacity=".15"/><stop offset="1" stop-color="var(--bg)" stop-opacity="0"/></radialGradient><linearGradient id="foton" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--ink)"/><stop offset=".6" stop-color="#ffd9e3"/><stop offset="1" stop-color="var(--pink)"/></linearGradient></defs>';
   o += '<circle cx="' + cx + '" cy="' + cy + '" r="72" fill="url(#halo2)"/>';
   radios.forEach((r, i) => {
     const s = DATA.escalones[i] || {};
-    const st = s.e === 'actual' ? 'stroke="#ff5c8a" stroke-width="2.6"' : s.e === 'superado' ? 'stroke="#8fd3ff" stroke-width="1.3" opacity=".8"' : 'stroke="#8fd3ff" stroke-width="1.1" stroke-dasharray="3 5" opacity=".55"';
+    const st = s.e === 'actual' ? 'stroke="var(--pink)" stroke-width="2.6"' : s.e === 'superado' ? 'stroke="var(--sky)" stroke-width="1.3" opacity=".8"' : 'stroke="var(--sky)" stroke-width="1.1" stroke-dasharray="3 5" opacity=".55"';
     o += '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="none" ' + st + '/>';
   });
-  o += '<path d="M270,135 A120,120 0 0,1 150,255 A102,102 0 0,1 48,135 A82,82 0 0,1 150,53 A62,62 0 0,1 212,135 A44,44 0 0,1 150,179" fill="none" stroke="#8fd3ff" stroke-width="1" stroke-dasharray="1 5" stroke-linecap="round" opacity=".7"/>';
-  o += '<path d="M30,135 A120,120 0 0,1 150,15 A102,102 0 0,1 252,135 A82,82 0 0,1 150,217 A62,62 0 0,1 88,135 A44,44 0 0,1 150,91" fill="none" stroke="#8fd3ff" stroke-width="1" stroke-dasharray="1 5" stroke-linecap="round" opacity=".7"/>';
+  o += '<path d="M270,135 A120,120 0 0,1 150,255 A102,102 0 0,1 48,135 A82,82 0 0,1 150,53 A62,62 0 0,1 212,135 A44,44 0 0,1 150,179" fill="none" stroke="var(--sky)" stroke-width="1" stroke-dasharray="1 5" stroke-linecap="round" opacity=".7"/>';
+  o += '<path d="M30,135 A120,120 0 0,1 150,15 A102,102 0 0,1 252,135 A82,82 0 0,1 150,217 A62,62 0 0,1 88,135 A44,44 0 0,1 150,91" fill="none" stroke="var(--sky)" stroke-width="1" stroke-dasharray="1 5" stroke-linecap="round" opacity=".7"/>';
   o += '<circle cx="' + cx + '" cy="' + cy + '" r="' + core + '" fill="#000"/><circle cx="' + cx + '" cy="' + cy + '" r="' + (core + 2.5) + '" fill="none" stroke="url(#foton)" stroke-width="3"/>';
   const labelX = 296;
   for (let i = 0; i < n; i++) {
@@ -687,10 +898,10 @@ document.getElementById('escalones').innerHTML = DATA.escalones.map((s, i) => {
     const ax = cx + Math.sqrt(Math.max(r * r - dy * dy, 0));
     const ay = y - 5;
     const now = s.e === 'actual';
-    o += '<line x1="' + ax.toFixed(1) + '" y1="' + ay + '" x2="' + (labelX - 6) + '" y2="' + ay + '" stroke="' + (now ? '#ff5c8a' : '#b9cde2') + '" stroke-width="' + (now ? 1.2 : .8) + '"' + (s.e === 'futuro' && i < n - 1 ? ' stroke-dasharray="2 3"' : '') + '/>';
-    if (now) o += '<circle cx="' + ax.toFixed(1) + '" cy="' + ay + '" r="13" fill="#ff5c8a" opacity=".25"/><circle cx="' + ax.toFixed(1) + '" cy="' + ay + '" r="6.5" fill="#ff5c8a" stroke="#0a2540" stroke-width="2.5"/>';
+    o += '<line x1="' + ax.toFixed(1) + '" y1="' + ay + '" x2="' + (labelX - 6) + '" y2="' + ay + '" stroke="' + (now ? 'var(--pink)' : 'var(--soft)') + '" stroke-width="' + (now ? 1.2 : .8) + '"' + (s.e === 'futuro' && i < n - 1 ? ' stroke-dasharray="2 3"' : '') + '/>';
+    if (now) o += '<circle cx="' + ax.toFixed(1) + '" cy="' + ay + '" r="13" fill="var(--pink)" opacity=".25"/><circle cx="' + ax.toFixed(1) + '" cy="' + ay + '" r="6.5" fill="var(--pink)" stroke="var(--bg)" stroke-width="2.5"/>';
     const txt = (i + 1) + ' ' + (now ? 'Estamos acá' : (s.c || s.t));
-    o += '<text x="' + labelX + '" y="' + y + '" font-size="15" ' + (now ? 'fill="#ff5c8a" font-weight="600"' : s.e === 'futuro' && i < n - 1 ? 'fill="#b9cde2"' : 'fill="#ffffff"') + '>' + esc(txt) + '</text>';
+    o += '<text x="' + labelX + '" y="' + y + '" font-size="15" ' + (now ? 'fill="var(--pink)" font-weight="600"' : s.e === 'futuro' && i < n - 1 ? 'fill="var(--soft)"' : 'fill="var(--ink)"') + '>' + esc(txt) + '</text>';
   }
   document.getElementById('diag-svg').innerHTML = o;
 }
@@ -712,18 +923,18 @@ const drawRel = () => {
   if (!W) return;
   const x = (v) => 6 + (W - 12) * v / relMax;
   const step = W < 520 ? 6 : 3;
-  let o = '<rect x="' + x(0) + '" y="40" width="' + (x(zonaA) - x(0)) + '" height="14" fill="#1c4670"/><rect x="' + x(zonaA) + '" y="40" width="' + (x(zonaB) - x(zonaA)) + '" height="14" fill="#8fd3ff" opacity=".75"/><rect x="' + x(zonaB) + '" y="40" width="' + (x(relMax) - x(zonaB)) + '" height="14" fill="#ff5c8a"/>';
+  let o = '<rect x="' + x(0) + '" y="40" width="' + (x(zonaA) - x(0)) + '" height="14" fill="#c9d8ec"/><rect x="' + x(zonaA) + '" y="40" width="' + (x(zonaB) - x(zonaA)) + '" height="14" fill="var(--sky)" opacity=".75"/><rect x="' + x(zonaB) + '" y="40" width="' + (x(relMax) - x(zonaB)) + '" height="14" fill="var(--pink)"/>';
   for (let v = 0; v <= relMax; v++) {
     const major = v % step === 0;
-    o += '<line x1="' + x(v) + '" y1="54" x2="' + x(v) + '" y2="' + (major ? 72 : 62) + '" stroke="#b9cde2" stroke-width="1"/>';
-    if (major) o += '<text x="' + x(v) + '" y="90" font-size="13" fill="#b9cde2" text-anchor="' + (v === 0 ? 'start' : v === relMax ? 'end' : 'middle') + '">' + v + '</text>';
+    o += '<line x1="' + x(v) + '" y1="54" x2="' + x(v) + '" y2="' + (major ? 72 : 62) + '" stroke="var(--soft)" stroke-width="1"/>';
+    if (major) o += '<text x="' + x(v) + '" y="90" font-size="13" fill="var(--soft)" text-anchor="' + (v === 0 ? 'start' : v === relMax ? 'end' : 'middle') + '">' + v + '</text>';
   }
-  o += '<text x="' + x(0) + '" y="28" font-size="14" fill="#b9cde2">Lejos</text>';
-  if (W >= 420) o += '<text x="' + x(zonaA) + '" y="28" font-size="14" fill="#b9cde2">Acercándose</text>';
+  o += '<text x="' + x(0) + '" y="28" font-size="14" fill="var(--soft)">Lejos</text>';
+  if (W >= 420) o += '<text x="' + x(zonaA) + '" y="28" font-size="14" fill="var(--soft)">Acercándose</text>';
   const px = x(relN);
-  if (Math.abs(px - (x(relMax) - 45)) > 70) o += '<text x="' + x(relMax) + '" y="28" font-size="14" fill="#ff5c8a" font-weight="600" text-anchor="end">En el umbral</text>';
-  else o += '<text x="' + x(relMax) + '" y="112" font-size="14" fill="#ff5c8a" font-weight="600" text-anchor="end">Umbral</text>';
-  o += '<path d="M' + px + ',36 L' + (px - 12) + ',12 L' + (px + 12) + ',12 Z" fill="#ffffff"/><line x1="' + px + '" y1="36" x2="' + px + '" y2="62" stroke="#ffffff" stroke-width="4"/><text x="' + px + '" y="112" font-size="14" font-weight="600" fill="#ffffff" text-anchor="middle">Hoy</text>';
+  if (Math.abs(px - (x(relMax) - 45)) > 70) o += '<text x="' + x(relMax) + '" y="28" font-size="14" fill="var(--pink)" font-weight="600" text-anchor="end">En el umbral</text>';
+  else o += '<text x="' + x(relMax) + '" y="112" font-size="14" fill="var(--pink)" font-weight="600" text-anchor="end">Umbral</text>';
+  o += '<path d="M' + px + ',36 L' + (px - 12) + ',12 L' + (px + 12) + ',12 Z" fill="var(--ink)"/><line x1="' + px + '" y1="36" x2="' + px + '" y2="62" stroke="var(--ink)" stroke-width="4"/><text x="' + px + '" y="112" font-size="14" font-weight="600" fill="var(--ink)" text-anchor="middle">Hoy</text>';
   relSvg.innerHTML = o;
 };
 const roRel = new ResizeObserver(drawRel);
@@ -744,7 +955,7 @@ const drawRegla = () => {
   if (!W) return;
   const pts = DATA.horizonte.map((d, i, a) => ({...d, last: i === a.length - 1}));
   if (W < 640) {
-    regla.innerHTML = '<ul class="rlist">' + pts.slice().reverse().map((d) => '<li class="' + (d.last ? 'last' : '') + '"><svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="' + (d.last ? '#ff5c8a' : '#8fd3ff') + '" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' + (ICON[d.ico] || ICON.reloj) + '</svg><span><b style="font-weight:600">' + esc(d.eq || '') + '</b><br><span class="small">' + esc(d.w) + ' · ' + esc(d.n) + '</span></span><span class="v">' + esc(d.v) + '</span></li>').join('') + '</ul>';
+    regla.innerHTML = '<ul class="rlist">' + pts.slice().reverse().map((d) => '<li class="' + (d.last ? 'last' : '') + '"><svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="' + (d.last ? 'var(--pink)' : 'var(--sky)') + '" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' + (ICON[d.ico] || ICON.reloj) + '</svg><span><b style="font-weight:600">' + esc(d.eq || '') + '</b><br><span class="small">' + esc(d.w) + ' · ' + esc(d.n) + '</span></span><span class="v">' + esc(d.v) + '</span></li>').join('') + '</ul>';
     return;
   }
   const lo = Math.log10(0.05), hi = Math.log10(Math.max(60, ...pts.map((d) => d.h * 1.4)));
@@ -756,16 +967,16 @@ const drawRegla = () => {
     row = px - prevX < 130 ? (row ? 0 : 1) : 0;
     prevX = px;
     const ty = row ? 128 : 72;
-    const col = d.last ? '#ff5c8a' : '#8fd3ff';
+    const col = d.last ? 'var(--pink)' : 'var(--sky)';
     o += '<g transform="translate(' + (px - 20) + ' ' + (ty - 64) + ')" fill="none" stroke="' + col + '" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + (ICON[d.ico] || ICON.reloj) + '</g>';
-    o += '<text x="' + px + '" y="' + ty + '" text-anchor="middle" font-size="21" font-weight="' + (d.last ? 600 : 300) + '" fill="' + (d.last ? '#ff5c8a' : '#ffffff') + '">' + esc(d.v) + '</text>';
-    o += '<text x="' + px + '" y="' + (ty + 20) + '" text-anchor="middle" font-size="14" fill="#b9cde2">' + esc(d.eq || '') + '</text>';
+    o += '<text x="' + px + '" y="' + ty + '" text-anchor="middle" font-size="21" font-weight="' + (d.last ? 600 : 300) + '" fill="' + (d.last ? 'var(--pink)' : 'var(--ink)') + '">' + esc(d.v) + '</text>';
+    o += '<text x="' + px + '" y="' + (ty + 20) + '" text-anchor="middle" font-size="14" fill="var(--soft)">' + esc(d.eq || '') + '</text>';
     o += '<line x1="' + px + '" y1="' + (ty + 30) + '" x2="' + px + '" y2="190" stroke="' + col + '" stroke-width="' + (d.last ? 3 : 1) + '" opacity="' + (d.last ? 1 : .7) + '"><title>' + esc(d.n) + '</title></line>';
-    o += '<text x="' + px + '" y="250" text-anchor="middle" font-size="13" fill="#b9cde2">' + esc(d.w) + '</text>';
+    o += '<text x="' + px + '" y="250" text-anchor="middle" font-size="13" fill="var(--soft)">' + esc(d.w) + '</text>';
   });
-  o += '<line x1="0" y1="190" x2="' + W + '" y2="190" stroke="#b9cde2" stroke-width="1.5"/>';
+  o += '<line x1="0" y1="190" x2="' + W + '" y2="190" stroke="var(--soft)" stroke-width="1.5"/>';
   [[5 / 60, '5 min'], [0.25, '15 min'], [1, '1 h'], [8, '8 h']].forEach(([h, t]) => {
-    o += '<line x1="' + x(h) + '" y1="190" x2="' + x(h) + '" y2="204" stroke="#b9cde2" stroke-width="1"/><text x="' + x(h) + '" y="222" text-anchor="middle" font-size="12" fill="#b9cde2">' + t + '</text>';
+    o += '<line x1="' + x(h) + '" y1="190" x2="' + x(h) + '" y2="204" stroke="var(--soft)" stroke-width="1"/><text x="' + x(h) + '" y="222" text-anchor="middle" font-size="12" fill="var(--soft)">' + t + '</text>';
   });
   regla.innerHTML = '<svg width="' + W + '" height="262" role="img" aria-label="Regla de tiempo: de ' + esc(pts[0].v) + ' en ' + esc(pts[0].w) + ' a ' + esc(pts[pts.length - 1].v) + ' en ' + esc(pts[pts.length - 1].w) + '">' + o + '</svg>';
 };
@@ -804,33 +1015,125 @@ document.getElementById('teo-lista').innerHTML = teo.map(({m, si, no}) => {
 document.getElementById('ctx-lista').innerHTML = DATA.contexto.map((c) => '<article' + (c.reg ? ' class="wide"' : '') + '><h4>' + esc(c.q) + '</h4><p class="cv">' + esc(c.c) + '<span class="tr">' + esc(c.t) + '</span></p><p class="cx">' + esc(c.x) + '</p>' + (c.reg ? '<ul class="creg">' + c.reg.map((g) => '<li><span class="crn">' + esc(g.r) + '</span><span class="crb"><i style="width:' + Math.min(100, g.v) + '%"></i></span><b>' + String(g.v).replace('.', ',') + '%</b><small>' + (safe(g.url) ? '<a href="' + safe(g.url) + '" target="_blank" rel="noopener">' + esc(g.d) + '</a>' : esc(g.d)) + '</small></li>').join('') + '</ul>' : '') + (c.f ? '<p class="cf">' + (safe(c.url) ? '<a href="' + safe(c.url) + '" target="_blank" rel="noopener">' + esc(c.f) + '</a>' : esc(c.f)) + '</p>' : '') + '</article>').join('');
 document.getElementById('fuentes').innerHTML = DATA.fuentes.map((f) => '<li><a href="' + safe(f.url) + '" target="_blank" rel="noopener">' + esc(f.n) + '</a></li>').join('');
 
-/* El motor: el punto da vueltas cada vez más cortas, como el círculo que se acelera */
+/* El motor: carrera de robots (varias IA) que se aceleran hasta perderse en la singularidad */
 {
-  const dot = document.getElementById('ficha'), halo = document.getElementById('ficha-halo');
-  const pasos = [...document.querySelectorAll('#motor .paso')];
-  const calma = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const vueltas = calma ? [14] : [9, 6.8, 5, 3.6];
-  const pausa = calma ? 0 : 1.4;
-  const total = vueltas.reduce((a, b) => a + b, 0) + pausa;
-  let t0 = null, visible = true, raf = 0;
-  const poner = (ang) => {
-    const x = 260 + 120 * Math.sin(ang), y = 175 - 120 * Math.cos(ang);
-    dot.setAttribute('cx', x.toFixed(1)); dot.setAttribute('cy', y.toFixed(1));
-    halo.setAttribute('cx', x.toFixed(1)); halo.setAttribute('cy', y.toFixed(1));
-    const g = ((ang * 180 / Math.PI) % 360 + 360) % 360;
-    pasos.forEach((r) => { const d = Math.abs(((g - Number(r.dataset.a)) + 540) % 360 - 180); r.setAttribute('stroke', d < 28 ? '#ff5c8a' : '#24507a'); });
-  };
-  const cuadro = (ts) => {
-    if (t0 === null) t0 = ts;
-    let t = ((ts - t0) / 1000) % total, ang = 0;
-    for (const v of vueltas) { if (t < v) { ang = 2 * Math.PI * t / v; break; } t -= v; }
-    poner(ang);
-    halo.setAttribute('r', (14 + 3 * Math.sin(ts / 260)).toFixed(1));
-    if (visible) raf = requestAnimationFrame(cuadro);
-  };
-  if (dot && halo) {
-    poner(0);
-    new IntersectionObserver((es) => { visible = es[0].isIntersecting; cancelAnimationFrame(raf); if (visible) raf = requestAnimationFrame(cuadro); }).observe(dot.closest('svg'));
+  const cv = document.getElementById('carrera');
+  if (cv) {
+    const cx = cv.getContext('2d');
+    const calma = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const LENTO = calma ? 1.7 : 1;
+    const HITOS = [
+      {d: 14, t: ['Herramienta'], e: 'ok'},
+      {d: 33, t: ['Trabaja sola', 'por horas'], e: 'ok'},
+      {d: 62, t: ['Ayuda a crear', 'la próxima IA'], e: 'hoy'},
+      {d: 102, t: ['Se mejora', 'sola'], e: 'fut'},
+      {d: 150, t: ['Singularidad'], e: 'fut'}
+    ];
+    const ROB = [
+      {lat: -0.55, c: '#8ec3ef', f: 0, dz: 3.4}, {lat: -0.05, c: '#f6b40e', f: 1.3, dz: 2.6},
+      {lat: 0.45, c: '#ff8a5c', f: 2.6, dz: 3.9}, {lat: 0.15, c: '#e7e3ff', f: 3.9, dz: 5.2}, {lat: -0.35, c: '#7ee0b0', f: 5.1, dz: 4.6}
+    ];
+    const V0 = 8, T = 1.15, K = V0 * T / Math.LN2;
+    const T_FIN = 4.55, T_ESCAPE = 1.1, T_FLASH = 0.5, T_MSJ = 1.0;
+    const TOTAL = T_FIN + T_ESCAPE + T_FLASH + T_MSJ;
+    let W = 0, H = 0, dpr = 1;
+    const tam = () => { dpr = Math.min(2, devicePixelRatio || 1); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; };
+    new ResizeObserver(tam).observe(cv); tam();
+    const fuente = (w, px) => w + ' ' + px + 'px "Bricolage Grotesque", system-ui, sans-serif';
+    const draw = (t) => {
+      cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const u = W / 560;
+      const hy = H * 0.34, vx = W / 2, yb = H * 1.02, C = 6;
+      const P = (d, lat) => { const sc = C / (d + C); return {x: vx + lat * sc * W * 0.44, y: hy + (yb - hy) * sc, s: sc}; };
+      const tt = Math.min(t, T_FIN);
+      const D = K * (Math.pow(2, tt / T) - 1);
+      const vel = V0 * Math.pow(2, tt / T);
+      // cielo
+      let g = cx.createLinearGradient(0, 0, 0, hy); g.addColorStop(0, '#120e2c'); g.addColorStop(1, '#5a3a7a');
+      cx.fillStyle = g; cx.fillRect(0, 0, W, hy + 1);
+      // la singularidad en el punto de fuga
+      const pulso = t > T_FIN ? Math.min(1, (t - T_FIN) / T_ESCAPE) : 0;
+      const rg = cx.createRadialGradient(vx, hy, 0, vx, hy, (70 + 60 * pulso) * u);
+      rg.addColorStop(0, 'rgba(255,214,130,.95)'); rg.addColorStop(.3, 'rgba(255,138,92,.45)'); rg.addColorStop(1, 'rgba(255,138,92,0)');
+      cx.fillStyle = rg; cx.beginPath(); cx.arc(vx, hy, (70 + 60 * pulso) * u, 0, 7); cx.fill();
+      cx.fillStyle = '#0d0a22'; cx.beginPath(); cx.arc(vx, hy, 13 * u, 0, 7); cx.fill();
+      cx.strokeStyle = '#fff1cf'; cx.lineWidth = 2 * u; cx.beginPath(); cx.arc(vx, hy, 14.5 * u, 0, 7); cx.stroke();
+      // líneas de velocidad en el cielo
+      const rapido = Math.min(1, (vel - V0) / (V0 * 12));
+      if (rapido > 0.08) { cx.strokeStyle = 'rgba(255,255,255,' + (0.25 * rapido) + ')'; cx.lineWidth = 1.2 * u; for (let k = 0; k < 16; k++) { const a = k * 0.39 + 0.2; const r0 = 60 * u + ((t * 900 * rapido + k * 37) % (260 * u)); cx.beginPath(); cx.moveTo(vx + Math.cos(a) * r0, hy - Math.abs(Math.sin(a)) * r0 * 0.5); cx.lineTo(vx + Math.cos(a) * (r0 + 40 * u * rapido), hy - Math.abs(Math.sin(a)) * (r0 + 40 * u * rapido) * 0.5); cx.stroke(); } }
+      // suelo
+      g = cx.createLinearGradient(0, hy, 0, H); g.addColorStop(0, '#24304a'); g.addColorStop(1, '#1b5a45');
+      cx.fillStyle = g; cx.fillRect(0, hy, W, H - hy);
+      // pista
+      const a0 = P(0, -1.15), a1 = P(0, 1.15);
+      cx.fillStyle = '#2d2b3f'; cx.beginPath(); cx.moveTo(vx, hy); cx.lineTo(a1.x, a1.y); cx.lineTo(a0.x, a0.y); cx.closePath(); cx.fill();
+      // pianos y líneas que se acercan
+      for (let k = Math.floor(D / 3); k < D / 3 + 70; k++) {
+        const d1 = k * 3 - D, d2 = d1 + 1.5; if (d1 < -0.5) continue;
+        const p1 = P(d1, 1.15), p2 = P(d2, 1.15), q1 = P(d1, 1.32), q2 = P(d2, 1.32);
+        const m1 = P(d1, -1.15), m2 = P(d2, -1.15), n1 = P(d1, -1.32), n2 = P(d2, -1.32);
+        cx.fillStyle = k % 2 ? '#e0542a' : '#f3f1ea';
+        cx.beginPath(); cx.moveTo(p1.x, p1.y); cx.lineTo(p2.x, p2.y); cx.lineTo(q2.x, q2.y); cx.lineTo(q1.x, q1.y); cx.fill();
+        cx.beginPath(); cx.moveTo(m1.x, m1.y); cx.lineTo(m2.x, m2.y); cx.lineTo(n2.x, n2.y); cx.lineTo(n1.x, n1.y); cx.fill();
+        if (k % 2 === 0) { cx.strokeStyle = 'rgba(255,255,255,.45)'; for (const l of [-0.38, 0.38]) { const r1 = P(d1, l), r2 = P(d2, l); cx.lineWidth = Math.max(0.6, 3 * u * r1.s); cx.beginPath(); cx.moveTo(r1.x, r1.y); cx.lineTo(r2.x, r2.y); cx.stroke(); } }
+      }
+      // carteles de los hitos (de lejos a cerca)
+      let actual = 0;
+      HITOS.forEach((h, i) => { if (D >= h.d - 2) actual = i + 1; });
+      [...HITOS].map((h, i) => ({h, i})).reverse().forEach(({h, i}) => {
+        const d = h.d - D; if (d < -1.2) return;
+        const lado = i % 2 ? 1 : -1, p = P(Math.max(d, 0.01), lado * 1.62);
+        const bw = 330 * u * p.s, bh = 138 * u * p.s, by = p.y - 230 * u * p.s;
+        if (bw < 6) return;
+        cx.fillStyle = '#3a3150'; cx.fillRect(p.x - bw * 0.36, by + bh, 5 * u * p.s, p.y - by - bh); cx.fillRect(p.x + bw * 0.33, by + bh, 5 * u * p.s, p.y - by - bh);
+        const hoy = h.e === 'hoy', fut = h.e === 'fut';
+        cx.fillStyle = hoy ? '#e0542a' : fut ? '#17123a' : '#f3f1ea';
+        cx.beginPath(); cx.roundRect(p.x - bw / 2, by, bw, bh, 8 * u * p.s); cx.fill();
+        if (fut) { cx.setLineDash([8 * u * p.s, 6 * u * p.s]); cx.strokeStyle = '#8ec3ef'; cx.lineWidth = 3 * u * p.s; cx.stroke(); cx.setLineDash([]); }
+        const col = hoy ? '#fff' : fut ? '#8ec3ef' : '#1d1838';
+        cx.fillStyle = col; cx.textAlign = 'center'; cx.textBaseline = 'middle';
+        cx.font = fuente(800, 30 * u * p.s); cx.fillText(String(i + 1), p.x - bw * 0.36, by + bh * 0.5);
+        cx.font = fuente(800, 22 * u * p.s);
+        h.t.forEach((ln, k) => cx.fillText(ln, p.x + bw * 0.08, by + bh * (h.t.length === 1 ? 0.5 : 0.33 + k * 0.36)));
+        if (hoy) { cx.font = fuente(800, 15 * u * p.s); cx.fillStyle = '#f6b40e'; cx.beginPath(); cx.roundRect(p.x - 46 * u * p.s, by - 24 * u * p.s, 92 * u * p.s, 22 * u * p.s, 11 * u * p.s); cx.fill(); cx.fillStyle = '#1d1838'; cx.fillText('ESTAMOS ACÁ', p.x, by - 13 * u * p.s); }
+      });
+      // robots (de atrás hacia adelante)
+      const esc = t > T_FIN ? Math.pow((t - T_FIN) / T_ESCAPE, 2) * 260 : 0;
+      ROB.map((r) => ({r, d: r.dz + esc * (1 + r.f * 0.06)})).sort((a, b) => b.d - a.d).forEach(({r, d}) => {
+        if (t > T_FIN + T_ESCAPE) return;
+        const p = P(d, r.lat), z = 74 * u * p.s;
+        if (z < 0.8) return;
+        const fase = t * (6 + vel * 0.9) + r.f, bote = Math.abs(Math.sin(fase)) * z * 0.08;
+        const x = p.x, y = p.y - bote;
+        cx.lineCap = 'round'; cx.strokeStyle = '#1d1838'; cx.lineWidth = z * 0.13;
+        const pie = Math.sin(fase) * z * 0.22;
+        cx.beginPath(); cx.moveTo(x - z * 0.12, y - z * 0.42); cx.lineTo(x - z * 0.14 + pie * 0.4, y - z * 0.02 - Math.max(0, pie) * 0.6); cx.moveTo(x + z * 0.12, y - z * 0.42); cx.lineTo(x + z * 0.14 - pie * 0.4, y - z * 0.02 - Math.max(0, -pie) * 0.6); cx.stroke();
+        cx.beginPath(); cx.moveTo(x - z * 0.3, y - z * 0.78); cx.lineTo(x - z * 0.42, y - z * 0.6 - pie * 0.6); cx.moveTo(x + z * 0.3, y - z * 0.78); cx.lineTo(x + z * 0.42, y - z * 0.6 + pie * 0.6); cx.stroke();
+        cx.fillStyle = r.c; cx.beginPath(); cx.roundRect(x - z * 0.3, y - z * 0.92, z * 0.6, z * 0.52, z * 0.12); cx.fill();
+        cx.beginPath(); cx.roundRect(x - z * 0.22, y - z * 1.26, z * 0.44, z * 0.32, z * 0.12); cx.fill();
+        cx.fillStyle = '#1d1838'; cx.fillRect(x - z * 0.03, y - z * 1.42, z * 0.06, z * 0.16);
+        cx.fillStyle = '#ff8a5c'; cx.beginPath(); cx.arc(x, y - z * 1.44, z * 0.06, 0, 7); cx.fill();
+        if (vel > V0 * 3) { cx.fillStyle = 'rgba(246,180,14,' + Math.min(.5, vel / V0 / 40) + ')'; cx.beginPath(); cx.ellipse(x, y + z * 0.02, z * 0.38, z * 0.07, 0, 0, 7); cx.fill(); }
+      });
+      // destello final
+      if (t > T_FIN + T_ESCAPE && t < T_FIN + T_ESCAPE + T_FLASH) { const a = 1 - (t - T_FIN - T_ESCAPE) / T_FLASH; cx.fillStyle = 'rgba(255,241,207,' + (a * 0.85) + ')'; cx.fillRect(0, 0, W, H); }
+      // marcador
+      cx.textBaseline = 'alphabetic'; cx.textAlign = 'left';
+      const hito = Math.min(5, Math.max(1, actual));
+      cx.fillStyle = 'rgba(18,14,44,.72)'; cx.beginPath(); cx.roundRect(10 * u, 10 * u, 250 * u, 50 * u, 12 * u); cx.fill();
+      cx.fillStyle = '#c9c3e8'; cx.font = fuente(700, 12 * u); cx.fillText('HITO ' + hito + ' DE 5', 22 * u, 29 * u);
+      cx.fillStyle = HITOS[hito - 1].e === 'hoy' ? '#ff8a5c' : '#fff'; cx.font = fuente(800, 17 * u); cx.fillText(HITOS[hito - 1].t.join(' '), 22 * u, 50 * u);
+      if (HITOS[hito - 1].e === 'hoy') { cx.font = fuente(800, 12 * u); const tx = 'ESTAMOS ACÁ', tw = cx.measureText(tx).width; cx.fillStyle = '#f6b40e'; cx.beginPath(); cx.roundRect(22 * u + 110 * u, 17 * u, tw + 14 * u, 17 * u, 8 * u); cx.fill(); cx.fillStyle = '#1d1838'; cx.fillText(tx, 22 * u + 117 * u, 30 * u); }
+      const mult = Math.round(vel / V0);
+      cx.fillStyle = 'rgba(18,14,44,.72)'; cx.beginPath(); cx.roundRect(W - 140 * u, 10 * u, 130 * u, 50 * u, 12 * u); cx.fill();
+      cx.textAlign = 'right'; cx.fillStyle = '#c9c3e8'; cx.font = fuente(700, 12 * u); cx.fillText('VELOCIDAD', W - 22 * u, 29 * u);
+      cx.fillStyle = '#f6b40e'; cx.font = fuente(800, 20 * u); cx.fillText('×' + (t > T_FIN ? '∞' : mult), W - 22 * u, 51 * u);
+      if (t > T_FIN + T_ESCAPE + T_FLASH * 0.4) { cx.textAlign = 'center'; cx.fillStyle = '#fff'; cx.font = fuente(800, 24 * u); cx.fillText('Ya no se los puede seguir', vx, H * 0.62); cx.font = fuente(500, 15 * u); cx.fillStyle = '#c9c3e8'; cx.fillText('Eso es la singularidad', vx, H * 0.62 + 26 * u); }
+    };
+    let t0 = null, vis = false, raf = 0;
+    const cuadro = (ts) => { if (t0 === null) t0 = ts; const t = ((ts - t0) / 1000 / LENTO) % TOTAL; if (W) draw(t); if (vis) raf = requestAnimationFrame(cuadro); };
+    new IntersectionObserver((es) => { vis = es[0].isIntersecting; cancelAnimationFrame(raf); if (vis) { t0 = null; raf = requestAnimationFrame(cuadro); } }).observe(cv);
+    if (W) draw(2.2);
   }
 }
 }
@@ -889,7 +1192,7 @@ const PENSADORES = [
 /* ===== fin del mapa ===== */
 
 const e = (s) => String(s).replace(/[&<>"']/g, (c) => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
-const tono = (x) => x <= -0.35 ? {t: 'Más cerca de la tecnofobia', c: '#ff5c8a'} : x >= 0.35 ? {t: 'Más cerca de la tecnofilia', c: '#8fd3ff'} : {t: 'Ambivalente', c: '#ffffff'};
+const tono = (x) => x <= -0.35 ? {t: 'Más cerca de la tecnofobia', c: 'var(--pink)'} : x >= 0.35 ? {t: 'Más cerca de la tecnofilia', c: 'var(--sky)'} : {t: 'Ambivalente', c: 'var(--ink)'};
 let filtro = 'todas';
 let sel = PENSADORES.findIndex((p) => p.n === 'Arvind Narayanan');
 
@@ -920,7 +1223,7 @@ const drawMap = () => {
   if (!W) return;
   const lista = filtro === 'todas' ? TRADS : TRADS.filter((t) => t.id === filtro);
   if (W < 960) {
-    const cab = '<div class="prhead"><span></span><span class="prax"><b style="color:#ff5c8a">Tecnofobia</b><span>Ambivalencia</span><b style="color:#8fd3ff">Tecnofilia</b></span></div>';
+    const cab = '<div class="prhead"><span></span><span class="prax"><b style="color:var(--pink)">Tecnofobia</b><span>Ambivalencia</span><b style="color:var(--sky)">Tecnofilia</b></span></div>';
     box.innerHTML = '<div class="plist">' + lista.map((t) => '<h3>' + e(t.n) + '</h3>' + cab + PENSADORES.filter((p) => p.t === t.id).sort((a, b) => a.x - b.x).map((p) => {
       const tt = tono(p.x);
       return '<details class="prow"><summary><b>' + e(p.n) + '</b><span class="ptrack" aria-hidden="true"><i style="left:calc(7px + (100% - 14px) * ' + ((p.x + 1) / 2).toFixed(3) + ');background:' + tt.c + '"></i></span></summary><p class="small" style="margin-top:6px">' + e(p.o) + '. ' + e(p.obra) + '</p><p><span class="ptone" style="color:' + tt.c + ';margin:0">' + tt.t + '</span></p><p><b>La idea.</b> ' + e(p.idea) + '</p><p><b>La crítica.</b> ' + e(p.critica) + '</p><p><b>Qué la pondría a prueba.</b> ' + e(p.prueba) + '</p>' + (p.url ? '<p><a class="plink" href="' + e(p.url) + '" target="_blank" rel="noopener">' + e(p.lk || 'Ver la obra') + ' ↗</a></p>' : '') + '</details>';
@@ -931,15 +1234,15 @@ const drawMap = () => {
   const alto = (t) => PENSADORES.filter((p) => p.t === t.id).length > 9 ? 150 : 104;
   const H = top + lista.reduce((a, t) => a + alto(t), 0) + 10;
   const X = (x) => L + (x + 1) / 2 * (W - L - R);
-  let o = '<defs><linearGradient id="eje" x1="0" x2="1"><stop offset="0" stop-color="#ff5c8a"/><stop offset=".5" stop-color="#ffffff" stop-opacity=".7"/><stop offset="1" stop-color="#8fd3ff"/></linearGradient></defs>';
+  let o = '<defs><linearGradient id="eje" x1="0" x2="1"><stop offset="0" stop-color="var(--pink)"/><stop offset=".5" stop-color="var(--ink)" stop-opacity=".7"/><stop offset="1" stop-color="var(--sky)"/></linearGradient></defs>';
   o += '<rect x="' + L + '" y="20" width="' + (W - L - R) + '" height="4" rx="2" fill="url(#eje)"/>';
-  o += '<text x="' + L + '" y="44" font-size="14" fill="#ff5c8a" font-weight="600">Tecnofobia</text><text x="' + X(0) + '" y="44" font-size="14" fill="#ffffff" text-anchor="middle">Ambivalencia</text><text x="' + (W - R) + '" y="44" font-size="14" fill="#8fd3ff" font-weight="600" text-anchor="end">Tecnofilia</text>';
+  o += '<text x="' + L + '" y="44" font-size="14" fill="var(--pink)" font-weight="600">Tecnofobia</text><text x="' + X(0) + '" y="44" font-size="14" fill="var(--ink)" text-anchor="middle">Ambivalencia</text><text x="' + (W - R) + '" y="44" font-size="14" fill="var(--sky)" font-weight="600" text-anchor="end">Tecnofilia</text>';
   let y0 = top, etiquetas = '';
   lista.forEach((t) => {
     const h = alto(t), cy = y0 + h / 2;
-    o += '<line x1="0" y1="' + y0 + '" x2="' + W + '" y2="' + y0 + '" stroke="#24507a"/>';
-    o += '<text x="0" y="' + (cy + 5) + '" font-size="15" font-weight="600" fill="#b9cde2">' + e(t.n) + '</text>';
-    o += '<line x1="' + L + '" y1="' + cy + '" x2="' + (W - R) + '" y2="' + cy + '" stroke="#24507a" stroke-dasharray="2 5"/>';
+    o += '<line x1="0" y1="' + y0 + '" x2="' + W + '" y2="' + y0 + '" stroke="var(--rule)"/>';
+    o += '<text x="0" y="' + (cy + 5) + '" font-size="15" font-weight="600" fill="var(--soft)">' + e(t.n) + '</text>';
+    o += '<line x1="' + L + '" y1="' + cy + '" x2="' + (W - R) + '" y2="' + cy + '" stroke="var(--rule)" stroke-dasharray="2 5"/>';
     const grupo = PENSADORES.map((p, i) => ({p, i})).filter((d) => d.p.t === t.id).sort((a, b) => a.p.x - b.p.x);
     const filas = grupo.length > 9 ? [-16, 28, -44, 56] : [-16, 28];
     grupo.forEach((d, k) => {
@@ -950,11 +1253,11 @@ const drawMap = () => {
       const lejos = Math.abs(ly - cy) > 30;
       o += '<g class="dot" tabindex="0" role="button" data-i="' + d.i + '" aria-label="' + e(d.p.n) + ': ' + e(d.p.obra) + '" aria-pressed="' + on + '">';
       o += '<circle class="hit" cx="' + px + '" cy="' + cy + '" r="18" fill="transparent"/>';
-      if (lejos) o += '<line x1="' + px + '" y1="' + (ly < cy ? cy - 9 : cy + 9) + '" x2="' + px + '" y2="' + (ly < cy ? ly + 4 : ly - 14) + '" stroke="#3a6a96"/>';
-      if (on) o += '<circle cx="' + px + '" cy="' + cy + '" r="14" fill="none" stroke="#ff5c8a" stroke-width="2"/>';
+      if (lejos) o += '<line x1="' + px + '" y1="' + (ly < cy ? cy - 9 : cy + 9) + '" x2="' + px + '" y2="' + (ly < cy ? ly + 4 : ly - 14) + '" stroke="var(--rule)"/>';
+      if (on) o += '<circle cx="' + px + '" cy="' + cy + '" r="14" fill="none" stroke="var(--pink)" stroke-width="2"/>';
       o += '<circle cx="' + px + '" cy="' + cy + '" r="' + (on ? 8 : 6.5) + '" fill="' + tt.c + '"/>';
       o += '</g>';
-      etiquetas += '<text data-i="' + d.i + '" x="' + px + '" y="' + ly + '" font-size="14" text-anchor="middle" fill="' + (on ? '#ffffff' : '#b9cde2') + '" font-weight="' + (on ? 600 : 400) + '" paint-order="stroke" stroke="#061a30" stroke-width="6" style="cursor:pointer">' + e(d.p.n) + '</text>';
+      etiquetas += '<text data-i="' + d.i + '" x="' + px + '" y="' + ly + '" font-size="14" text-anchor="middle" fill="' + (on ? 'var(--ink)' : 'var(--soft)') + '" font-weight="' + (on ? 600 : 400) + '" paint-order="stroke" stroke="var(--bg)" stroke-width="6" style="cursor:pointer">' + e(d.p.n) + '</text>';
     });
     y0 += h;
   });
@@ -969,6 +1272,13 @@ drawChips();
 let anchoP = 0;
 const roP = new ResizeObserver(() => { const w = pmap.clientWidth; if (w === anchoP) return; anchoP = w; drawMap(); drawCard(); });
 roP.observe(pmap);
+}
+</script>
+<script>
+{
+  const e = document.getElementById('escena'), mq = matchMedia('(max-width:700px)');
+  const ajustar = () => { e.setAttribute('viewBox', mq.matches ? '230 80 940 560' : '0 0 1440 640'); e.setAttribute('preserveAspectRatio', mq.matches ? 'xMidYMax meet' : 'xMidYMax slice'); };
+  ajustar(); mq.addEventListener('change', ajustar);
 }
 </script>
 </body>
