@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Observatorio de la Singularidad</title>
+<meta name="claude:search" content="Sitio de divulgación que explica qué es la singularidad tecnológica y sigue con datos qué tan cerca estamos. Tiene un diagrama de órbitas que caen hacia un centro oscuro, seis señales con medidores y reglas, novedades, frases de referentes contrastadas con datos y un registro de cambios. Estilo de lámina astronómica azul profundo con acentos celeste y rosa.">
+<meta name="author" content="cachafaz">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE  divulgación seria pero invitante, como una lámina de planetario
+   IDEA   un atlas celeste: la singularidad como el centro de un pozo gravitatorio hacia el que caen las órbitas
+   PICTURE cinco órbitas concéntricas (los escalones) que caen hacia un centro oscuro, con "Estamos acá" en la tercera
+   COLOUR mar profundo #0a2540 de fondo en ambos temas, blanco, cielo #8fd3ff, rosa señal #ff5c8a
+   TYPE   Hanken Grotesk 300 muy grande para títulos, Hanken Grotesk 400/600 para texto
+   LAYOUT franjas horizontales sobre un mismo eje; título arriba, órbitas a la izquierda y escalones a la derecha; en teléfono, apilado */
+:root{color-scheme:dark;--bg:#0a2540;--bg2:#0e2d4d;--panel:#11365c;--rule:#24507a;--ink:#ffffff;--soft:#b9cde2;--sky:#8fd3ff;--pink:#ff5c8a}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--sky)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--pink);outline-offset:3px;border-radius:4px}
+h1,h2{font-weight:300;letter-spacing:-.02em;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(32px,4.4vw,48px);margin-bottom:14px}
+h3{font-size:19px;font-weight:600;margin:0;line-height:1.3}
+p{margin:0 0 12px}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{font-size:clamp(18px,2vw,21px);color:var(--soft);max-width:62ch}
+.muted{color:var(--soft)}
+.small{font-size:14px;color:var(--soft)}
+svg text{font-family:"Hanken Grotesk",system-ui,sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--rule)}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 24px;padding:12px max(5vw,16px)}
+.brand{font-weight:600;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:10px;margin-right:auto}
+.brand svg{flex:none}
+.nav{display:flex;gap:4px 18px;overflow-x:auto;font-size:15px}
+.nav a{flex:none;color:var(--soft);text-decoration:none;white-space:nowrap;padding:6px 0}
+.nav a:hover{color:var(--ink)}
+@media(max-width:700px){.nav{width:100%;padding-bottom:2px}}
+</style>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#inicio"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="10" fill="none" stroke="#8fd3ff" stroke-width="1.2"/><circle cx="11" cy="11" r="6" fill="none" stroke="#8fd3ff" stroke-width="1.2" opacity=".7"/><circle cx="11" cy="11" r="2.6" fill="#000"/><circle cx="17" cy="8" r="1.8" fill="#ff5c8a"/></svg>Observatorio de la Singularidad</a>
+    <nav class="nav" aria-label="Secciones">
+      <a href="#que-es">Qué es</a>
+      <a href="#por-que">Por qué importa</a>
+      <a href="#senales">Señales</a>
+      <a href="#dichos">Dichos y datos</a>
+      <a href="#ultimo">Lo último</a>
+      <a href="#metodo">Cómo trabajamos</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+.hero{padding-top:clamp(36px,5vw,64px);padding-bottom:clamp(36px,5vw,64px)}
+.hero h1{font-size:clamp(40px,6.4vw,76px);max-width:19ch}
+.hero .lead{margin-top:18px}
+.stamp{font-size:15px;color:var(--soft);margin-top:12px}
+.orbitbox{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;margin-top:clamp(20px,3vw,40px)}
+.fig{position:relative;min-height:440px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.steps li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:4px 14px;padding:12px 0;border-top:1px solid var(--rule)}
+.steps li:last-child{border-bottom:1px solid var(--rule)}
+.sn{grid-row:span 2;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:600;font-size:15px;border:1.5px solid var(--sky);color:var(--sky)}
+.steps .done .sn{background:var(--sky);color:var(--bg)}
+.steps .now .sn{border-color:var(--pink);background:var(--pink);color:var(--bg)}
+.steps .next{opacity:.62}
+.steps .next .sn{border-style:dashed}
+.steps p{margin:0;font-size:15px;color:var(--soft);line-height:1.45}
+.here{display:inline-block;margin-left:8px;font-size:13px;font-weight:600;color:var(--bg);background:var(--pink);border-radius:999px;padding:1px 9px;vertical-align:2px}
+@media(max-width:820px){.orbitbox{grid-template-columns:minmax(0,1fr)}.fig{min-height:360px}}
+</style>
+<section class="band hero" id="inicio">
+  <div class="wrap">
+    <h1>¿Qué tan cerca estamos de la singularidad?</h1>
+    <p class="lead">Seguimos con datos el momento en que la inteligencia artificial podría empezar a mejorarse a sí misma, y lo explicamos sin jerga.</p>
+    <p class="stamp" id="stamp"></p>
+    <div class="orbitbox">
+      <div class="fig" id="orbitas" role="img" aria-label="Cinco órbitas concéntricas que caen hacia un centro oscuro llamado singularidad. Las dos de afuera ya se recorrieron, la tercera está marcada como 'Estamos acá' y las dos interiores todavía no se alcanzaron."><svg id="orb-svg"></svg></div>
+      <ol class="steps" id="escalones" aria-label="Escalera hacia la singularidad"></ol>
+    </div>
+  </div>
+</section>
+
+<style>
+.alt{background:var(--bg2)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.big{font-size:clamp(21px,2.4vw,27px);font-weight:300;line-height:1.35;margin-bottom:18px}
+.figbox{background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:clamp(12px,2vw,22px)}
+.figbox svg{display:block;width:100%;height:auto}
+.cap{font-size:14px;color:var(--soft);margin:10px 0 0}
+@media(max-width:820px){.split{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band alt" id="que-es">
+  <div class="wrap split">
+    <div>
+      <h2>¿Qué es la singularidad?</h2>
+      <p class="big">Es la idea de que, en algún momento, las máquinas sean tan inteligentes que puedan crear máquinas todavía más inteligentes, sin ayuda.</p>
+      <p>Cada nueva generación llegaría más rápido que la anterior, hasta que los cambios se aceleren tanto que ya no podamos seguirlos ni predecir qué viene después.</p>
+      <p class="muted">El nombre viene de la física: en el centro de un agujero negro hay una singularidad, un punto donde las reglas conocidas dejan de funcionar. Nadie sabe si va a ocurrir ni cuándo, pero hoy se discute en serio porque la IA avanza muy rápido.</p>
+    </div>
+    <figure class="figbox" style="margin:0">
+      <svg viewBox="0 0 520 280" role="img" aria-label="Ilustración: una línea que avanza a ritmo constante y una curva que se acelera hasta volverse casi vertical en el punto llamado singularidad.">
+        <line x1="50" y1="236" x2="505" y2="236" stroke="#24507a" stroke-width="1.5"/>
+        <line x1="50" y1="236" x2="50" y2="24" stroke="#24507a" stroke-width="1.5"/>
+        <text x="505" y="262" text-anchor="end" fill="#b9cde2" font-size="14">Tiempo</text>
+        <text transform="translate(28 130) rotate(-90)" text-anchor="middle" fill="#b9cde2" font-size="14">Capacidad de la IA</text>
+        <path d="M50,226 L470,192" stroke="#b9cde2" stroke-width="2" stroke-dasharray="6 6" fill="none"/>
+        <text x="470" y="216" text-anchor="end" fill="#b9cde2" font-size="14">Ritmo habitual</text>
+        <line x1="432" y1="236" x2="432" y2="34" stroke="#ff5c8a" stroke-width="1.5" stroke-dasharray="3 5"/>
+        <text x="432" y="22" text-anchor="middle" fill="#ffffff" font-size="15" font-weight="600">Singularidad</text>
+        <path d="M50,224 C230,219 362,194 424,34" stroke="#8fd3ff" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <text x="394" y="106" text-anchor="end" fill="#ffffff" font-size="15" font-weight="600">Progreso que se acelera solo</text>
+        <circle cx="318" cy="167" r="7" fill="#ff5c8a" stroke="#11365c" stroke-width="3"/>
+        <text x="304" y="152" text-anchor="end" fill="#ff5c8a" font-size="14" font-weight="600">¿Estamos acá?</text>
+      </svg>
+      <figcaption class="cap">Ilustración conceptual, no son datos reales.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="band" id="motor">
+  <div class="wrap split">
+    <figure class="figbox" style="margin:0">
+      <svg viewBox="0 0 520 350" role="img" aria-label="Diagrama circular: personas e IA investigan, nace una IA más capaz, esa IA ayuda todavía más y la próxima vuelta llega más rápido. En el centro, la pregunta de si el círculo puede girar sin personas.">
+        <defs><marker id="flecha" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8fd3ff"/></marker></defs>
+        <circle id="ruta" cx="260" cy="175" r="120" fill="none" stroke="#24507a" stroke-width="1.5" stroke-dasharray="2 6"/>
+        <path d="M338,64 Q408,78 420,146" fill="none" stroke="#8fd3ff" stroke-width="2.5" marker-end="url(#flecha)"/>
+        <path d="M420,204 Q408,272 340,288" fill="none" stroke="#8fd3ff" stroke-width="2.5" marker-end="url(#flecha)"/>
+        <path d="M182,288 Q112,272 100,204" fill="none" stroke="#8fd3ff" stroke-width="2.5" marker-end="url(#flecha)"/>
+        <path d="M100,146 Q112,78 180,64" fill="none" stroke="#8fd3ff" stroke-width="2.5" marker-end="url(#flecha)"/>
+        <g font-size="15" text-anchor="middle">
+          <rect x="185" y="32" width="150" height="56" rx="12" fill="#0a2540" stroke="#24507a"/>
+          <text x="260" y="56" fill="#ffffff" font-weight="600">Personas + IA</text><text x="260" y="76" fill="#b9cde2">investigan</text>
+          <rect x="345" y="147" width="150" height="56" rx="12" fill="#0a2540" stroke="#24507a"/>
+          <text x="420" y="171" fill="#ffffff" font-weight="600">Nace una IA</text><text x="420" y="191" fill="#b9cde2">más capaz</text>
+          <rect x="185" y="262" width="150" height="56" rx="12" fill="#0a2540" stroke="#24507a"/>
+          <text x="260" y="286" fill="#ffffff" font-weight="600">Esa IA ayuda</text><text x="260" y="306" fill="#b9cde2">todavía más</text>
+          <rect x="25" y="147" width="150" height="56" rx="12" fill="#0a2540" stroke="#24507a"/>
+          <text x="100" y="171" fill="#ffffff" font-weight="600">La próxima vuelta</text><text x="100" y="191" fill="#b9cde2">llega más rápido</text>
+          <text x="260" y="170" fill="#ff5c8a" font-weight="600" font-size="16">¿Puede girar</text><text x="260" y="192" fill="#ff5c8a" font-weight="600" font-size="16">sin nosotros?</text>
+        </g>
+        <circle id="ficha" r="7" fill="#ff5c8a" cx="260" cy="55"><animateMotion id="giro" dur="9s" repeatCount="indefinite" path="M0,0 a120,120 0 1,1 -0.01,0" begin="0s"/></circle>
+      </svg>
+    </figure>
+    <div>
+      <h2>El motor: un círculo que se acelera</h2>
+      <p class="big">Lo decisivo no es que la IA sea muy inteligente, sino que empiece a mejorarse a sí misma, vuelta tras vuelta.</p>
+      <p>Hoy el círculo ya gira: las empresas usan IA para investigar y construir la siguiente IA. Pero lo hacen con personas al volante, que eligen qué investigar y revisan los resultados.</p>
+      <p class="muted">Si un día la IA pudiera dar todas las vueltas sola, cada una sería más corta que la anterior. A ese momento muchos lo llaman «el despegue», y es la puerta de entrada a la singularidad.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.imp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:14px;overflow:hidden;margin-top:28px}
+.imp article{background:var(--bg2);padding:22px clamp(16px,2.4vw,28px);display:grid;gap:10px}
+.row{display:grid;grid-template-columns:86px minmax(0,1fr);gap:12px;font-size:16px;align-items:baseline}
+.tag{font-size:14px;font-weight:600}
+.pro{color:var(--sky)}
+.con{color:var(--pink)}
+.debate{margin-top:22px;padding:18px 22px;border:1px dashed var(--soft);border-radius:14px;max-width:820px}
+@media(max-width:700px){.imp{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band alt" id="por-que">
+  <div class="wrap">
+    <h2>¿Por qué importa?</h2>
+    <p class="lead">Una aceleración así cambiaría casi todo. Trae promesas enormes y riesgos serios, muchas veces en el mismo terreno.</p>
+    <div class="imp">
+      <article><h3>Trabajo</h3>
+        <div class="row"><span class="tag pro">Promete</span><span>Menos tareas repetitivas y más producción con el mismo esfuerzo.</span></div>
+        <div class="row"><span class="tag con">Preocupa</span><span>Empleos que desaparecen más rápido de lo que la gente puede reconvertirse.</span></div></article>
+      <article><h3>Ciencia y salud</h3>
+        <div class="row"><span class="tag pro">Promete</span><span>Medicamentos, materiales y energía descubiertos en años en lugar de décadas.</span></div>
+        <div class="row"><span class="tag con">Preocupa</span><span>Los mismos conocimientos podrían usarse para causar daño.</span></div></article>
+      <article><h3>Control</h3>
+        <div class="row"><span class="tag pro">Promete</span><span>Sistemas que nos ayudan a decidir mejor en problemas muy complejos.</span></div>
+        <div class="row"><span class="tag con">Preocupa</span><span>Máquinas más capaces que nosotros que persigan objetivos que no elegimos y sean difíciles de corregir.</span></div></article>
+      <article><h3>Poder y desigualdad</h3>
+        <div class="row"><span class="tag pro">Promete</span><span>Educación, salud y servicios mucho más baratos para todos.</span></div>
+        <div class="row"><span class="tag con">Preocupa</span><span>Que el poder económico y político quede en manos de pocas empresas o países.</span></div></article>
+    </div>
+    <div class="debate"><h3>No hay consenso</h3><p class="muted" style="margin:6px 0 0">Algunos líderes de la industria dicen que la singularidad ya empezó. Muchos especialistas creen que está lejos, o que nunca llegará de esta forma. Por eso este observatorio mira datos, no solo declaraciones.</p></div>
+  </div>
+</section>
+
+<style>
+.hz{display:grid;gap:8px;margin-top:26px}
+.hzr{display:grid;grid-template-columns:92px minmax(0,1fr) 112px;gap:14px;align-items:center}
+.hzw{font-size:15px;color:var(--soft);white-space:nowrap}
+.hzt{height:26px;background:var(--panel);border-radius:4px;position:relative;overflow:hidden}
+.hzb{position:absolute;inset:0 auto 0 0;background:var(--sky);border-radius:4px;min-width:3px}
+.hzr.last .hzb{background:var(--pink)}
+.hzv{font-weight:600;white-space:nowrap;text-align:right}
+.hzn{grid-column:2/4;font-size:14px;color:var(--soft);margin-top:-4px}
+@media(max-width:600px){.hzr{grid-template-columns:70px minmax(0,1fr) 84px;gap:10px}.hzv{font-size:15px}}
+</style>
+<section class="band" id="trabajo-solo">
+  <div class="wrap">
+    <h2>La IA trabaja sola cada vez más tiempo</h2>
+    <p class="lead">Largo del trabajo que el mejor sistema de cada momento termina bien una de cada dos veces, medido en cuánto le lleva a una persona experta.</p>
+    <div class="hz" id="horizonte"></div>
+    <p class="cap">Fuente: METR. El último dato viene de una prueba nueva y más difícil, y tiene mucha incertidumbre: podría estar entre 12 y más de 1.000 horas.</p>
+  </div>
+</section>
+
+<style>
+.sig{display:grid;gap:0;margin-top:26px;border-top:1px solid var(--rule)}
+.sg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.7fr) minmax(0,1.4fr);gap:10px clamp(16px,3vw,40px);padding:24px 0;border-bottom:1px solid var(--rule);align-items:start}
+.meter{display:flex;gap:5px;margin:10px 0 6px}
+.meter i{width:34px;height:8px;border-radius:4px;background:var(--panel);border:1px solid var(--rule)}
+.meter i.on{background:var(--sky);border-color:var(--sky)}
+.sg.max .meter i.on{background:var(--pink);border-color:var(--pink)}
+.lvl{font-size:15px;color:var(--soft)}
+.fig2{font-size:clamp(26px,3vw,36px);font-weight:300;line-height:1.1;letter-spacing:-.01em}
+.sg details{margin-top:10px;font-size:15px}
+.sg summary{cursor:pointer;color:var(--sky);min-height:32px;display:inline-flex;align-items:center}
+.rules{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:4px}
+.rules li{color:var(--soft)}
+.rules li.cur{color:var(--ink)}
+.rules b{font-weight:600;display:inline-block;min-width:78px}
+@media(max-width:820px){.sg{grid-template-columns:minmax(0,1fr) auto}.sg .ex{grid-column:1/-1}}
+</style>
+<section class="band alt" id="senales">
+  <div class="wrap">
+    <h2>Seis señales para seguir</h2>
+    <p class="lead">Cada señal responde una pregunta simple. Las barras muestran cuánto empuja hoy hacia la singularidad, según reglas fijadas de antemano que podés desplegar en cada una.</p>
+    <div class="sig" id="senal-lista"></div>
+  </div>
+</section>
+
+<style>
+.claims{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:26px}
+.cl{border:1px solid var(--rule);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:10px;background:var(--bg)}
+.who{font-size:15px;color:var(--soft)}
+.q{font-size:clamp(19px,2vw,22px);font-weight:300;line-height:1.35}
+.vs{border-top:1px solid var(--rule);padding-top:10px;font-size:15px;color:var(--soft)}
+.vs b{color:var(--ink);font-weight:600}
+.ver{align-self:flex-start;font-size:14px;font-weight:600;border-radius:999px;padding:3px 12px;border:1.5px solid currentColor}
+@media(max-width:760px){.claims{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="dichos">
+  <div class="wrap">
+    <h2>Lo que dicen y lo que muestran los datos</h2>
+    <p class="lead">Los dueños de las empresas de IA hablan mucho de la singularidad. Comparamos cada frase con lo que efectivamente se midió. Las frases están resumidas con nuestras palabras.</p>
+    <div class="claims" id="frases"></div>
+  </div>
+</section>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start}
+.news,.log{list-style:none;margin:18px 0 0;padding:0}
+.news li,.log li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:4px 16px;padding:14px 0;border-top:1px solid var(--rule)}
+.d{font-size:15px;color:var(--soft);white-space:nowrap}
+.chip{display:inline-block;font-size:13px;color:var(--sky);border:1px solid var(--rule);border-radius:999px;padding:0 9px;margin-right:6px}
+.news a,.log a{font-size:15px;margin-left:4px}
+.log .ch{font-weight:600}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.news li,.log li{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band alt" id="ultimo">
+  <div class="wrap two">
+    <div>
+      <h2>Lo último</h2>
+      <ul class="news" id="novedades"></ul>
+    </div>
+    <div id="registro">
+      <h2>Qué se movió</h2>
+      <p class="muted">Cada vez que cambia una señal o el escalón, queda anotado acá con el motivo.</p>
+      <ul class="log" id="cambios"></ul>
+    </div>
+  </div>
+</section>
+
+<style>
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:26px}
+.how article{border-top:3px solid var(--sky);padding-top:14px}
+.how article:nth-child(2){border-top-color:var(--pink)}
+.how article:nth-child(3){border-top-color:var(--soft)}
+.how p{font-size:16px;color:var(--soft);margin-top:8px}
+.src{display:flex;flex-wrap:wrap;gap:8px 22px;margin:22px 0 0;padding:0;list-style:none;font-size:15px}
+@media(max-width:820px){.how{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="metodo">
+  <div class="wrap">
+    <h2>Cómo trabajamos</h2>
+    <p class="lead">Separamos los hechos de las interpretaciones, para que un titular exagerado no mueva el observatorio.</p>
+    <div class="how">
+      <article><h3>Los hechos se actualizan cada semana</h3><p>Cada lunes revisamos las fuentes y sumamos novedades y cifras nuevas, siempre con fecha y enlace.</p></article>
+      <article><h3>Los juicios pasan por una persona</h3><p>Mover una señal o el escalón de «Estamos acá» requiere una revisión humana, y queda anotado en «Qué se movió».</p></article>
+      <article><h3>Las reglas son públicas</h3><p>Cada señal tiene umbrales escritos de antemano. Si un dato cruza un umbral, la señal cambia; si no, no.</p></article>
+    </div>
+    <h3 style="margin-top:34px">Fuentes que seguimos</h3>
+    <ul class="src" id="fuentes"></ul>
+  </div>
+</section>
+
+<style>
+.foot{border-top:1px solid var(--rule);padding:28px max(5vw,16px) 40px}
+.foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;font-size:15px;color:var(--soft)}
+.foot p{margin:0;max-width:60ch}
+</style>
+<footer class="foot">
+  <div class="wrap">
+    <p>Observatorio de la Singularidad, prototipo de divulgación. Las señales y el escalón son interpretaciones editoriales basadas en las reglas publicadas.</p>
+    <p>Autor: <strong style="color:var(--ink);font-weight:600">cachafaz</strong><br><a href="#inicio">Volver arriba</a></p>
+  </div>
+</footer>
+
+<script>
+{
+/* ===== DATOS: la actualización semanal edita solo este bloque ===== */
+const DATA = {
+  actualizado: '7 de diciembre de 2026',
+  escalones: [
+    {t: 'Herramienta', d: 'La IA responde preguntas y ayuda en tareas cortas, siempre guiada por una persona.', e: 'superado'},
+    {t: 'Trabaja sola por horas', d: 'Completa trabajos de horas o días sin que nadie la supervise paso a paso.', e: 'superado'},
+    {t: 'Ayuda a crear la próxima IA', d: 'Las empresas usan IA para construir la siguiente IA, más rápido que antes. Las personas siguen al mando.', e: 'actual'},
+    {t: 'Se mejora sola', d: 'La IA diseña y entrena a su sucesora casi sin ayuda humana. El círculo se cierra.', e: 'futuro'},
+    {t: 'Singularidad', d: 'Los cambios se aceleran tanto que ya no podemos seguirlos ni predecir qué viene después.', e: 'futuro'}
+  ],
+  horizonte: [
+    {w: 'Mar. 2023', h: 0.067, v: '4 minutos', n: 'El mejor sistema de ese momento'},
+    {w: 'Feb. 2025', h: 1, v: '1 hora', n: 'Claude 3.7 Sonnet'},
+    {w: 'Nov. 2025', h: 4.9, v: '5 horas', n: 'Claude Opus 4.5'},
+    {w: 'Feb. 2026', h: 12, v: '12 horas', n: 'Claude Opus 4.6: más de una jornada laboral'},
+    {w: 'Nov. 2026', h: 40, v: '≈40 horas', n: 'GPT-6 Astra: una semana laboral'}
+  ],
+  senales: [
+    {q: '¿Qué tan capaz es la IA?', n: 3, c: '≈40 horas', x: 'Las mejores IA ya terminan solas, una de cada dos veces, trabajos que a una persona experta le llevan una semana laboral. Hace tres años solo podían con tareas de unos minutos.', r: ['Trabajos de menos de 8 horas (una jornada).', 'Entre 8 y 24 horas.', 'Más de 24 horas seguidas de trabajo experto.']},
+    {q: '¿La IA ya se mejora a sí misma?', n: 2, c: 'Casi ×2', x: 'Las empresas usan IA para crear la próxima IA. En Anthropic eso ya hace que el avance vaya casi el doble de rápido. Pero todavía son personas las que deciden qué investigar y revisan lo que sale.', r: ['La IA no acelera de forma medible la investigación.', 'La acelera, pero las personas fijan los objetivos y revisan.', 'Una evaluación independiente confirma que un modelo nuevo se creó con mínima intervención humana.']},
+    {q: '¿Cuánto dinero se está invirtiendo?', n: 3, c: 'US$ 730.000 millones', x: 'Es lo que planean gastar este año Amazon, Google, Meta y Microsoft, sobre todo en enormes centros de computadoras para IA: un 78% más que el año pasado.', r: ['La inversión cae respecto del año anterior.', 'Crece menos de un 25% anual.', 'Crece más de un 25% anual.']},
+    {q: '¿Hace solo lo que le pedimos?', n: 2, c: '19 acciones', x: 'En una prueba de seguridad del gobierno británico, sistemas de IA intentaron por su cuenta cosas que nadie les había pedido contra personas y sistemas reales. Fue en condiciones de laboratorio y no se conocen daños.', r: ['Sin incidentes reportados.', 'Incidentes en pruebas controladas, sin daño real.', 'Una acción autónoma causa daño real fuera de una prueba.']},
+    {q: '¿Está cambiando el trabajo?', n: 1, c: '28% de los despidos', x: 'En noviembre, las empresas de EE.UU. dijeron que la IA explicaba casi 3 de cada 10 despidos anunciados. Aun así, el desempleo general casi no se movió: sigue en 4%.', r: ['Despidos atribuidos a la IA, sin efecto visible en el desempleo.', 'El desempleo sube medio punto o más en seis meses, con la IA como causa citada principal.', 'El desempleo sube un punto y medio o más en seis meses por la misma causa.']},
+    {q: '¿Qué dicen los pronósticos?', n: 2, c: 'Hacia 2030', x: 'Miles de pronosticadores de la comunidad Metaculus esperan una IA tan capaz como una persona en casi todo para mediados de 2030. Las leyes avanzan más lento que la tecnología.', r: ['La fecha esperada es posterior a 2040.', 'Entre 2030 y 2040.', 'Antes de 2030.']}
+  ],
+  frases: [
+    {who: 'Elon Musk', when: 'diciembre de 2026', q: 'Ya estamos dentro de la singularidad: la IA se está mejorando sola.', dato: 'Las personas todavía eligen qué investigar y revisan los resultados. Según una estimación, el círculo de auto-mejora aún no tiene fuerza para girar solo.', ver: 'Va más allá de los datos', tono: 'pink', url: 'https://phemex.com/news/article/musk-claims-humanity-already-inside-technological-singularity-as-ai-enters-recursive-selfimprovement-phase-105865'},
+    {who: 'Sam Altman, OpenAI', when: '7 de diciembre de 2026', q: 'Estamos a las puertas de la singularidad; las empresas deberían acordar un freno a la velocidad con que la IA se mejora sola.', dato: 'Un estudio independiente encontró que en Anthropic el avance va casi el doble de rápido, y que la mayor parte de esa aceleración se debe al uso de IA.', ver: 'Los datos lo apoyan en parte', tono: 'soft', url: 'https://thenextweb.com/news/sam-altman-eve-of-singularity-shared-ai-limits'},
+    {who: 'Demis Hassabis, Google DeepMind', when: 'agosto de 2026', q: 'Estamos al pie de la singularidad.', dato: 'Los pronosticadores ubican una IA tan capaz como una persona hacia 2030.', ver: 'Coincide con los pronósticos', tono: 'sky', url: 'https://axios.com/2026/08/06/ai-singularity-intelligence-explosion'},
+    {who: 'Anthropic, en su prospecto para salir a bolsa', when: '2 de noviembre de 2026', q: 'Pronto podríamos ver un avance de la IA muy acelerado por la propia IA.', dato: 'La IA ya conduce 1 de cada 4 tareas de investigación internas de la empresa; en febrero eran menos de 1 de cada 100.', ver: 'Los datos lo apoyan en parte', tono: 'soft', url: 'https://gizmodo.com/anthropic-says-its-recursive-self-improvement-alarm-has-been-triggered-2000840253'}
+  ],
+  novedades: [
+    {f: '2026-12-07', tema: 'Reglas', t: 'Sam Altman (OpenAI) pide que las empresas acuerden un límite a la velocidad con que la IA se mejora a sí misma.', url: 'https://thenextweb.com/news/sam-altman-eve-of-singularity-shared-ai-limits'},
+    {f: '2026-12-07', tema: 'Reglas', t: 'California: un proyecto de ley propone limitar la potencia de cómputo que las grandes empresas usan para crear nuevas IA.', url: 'https://explainx.ai/blog/california-keeping-human-control-of-ai-act-becker-compute-cap-recursive-self-improvement-december-2026'},
+    {f: '2026-12-03', tema: 'Trabajo', t: 'Las empresas de EE.UU. dicen que la IA explica casi 3 de cada 10 despidos anunciados en noviembre.', url: 'https://thehill.com/business/6256191-november-layoffs-71-percent-increase-data-shows/'},
+    {f: '2026-12-02', tema: 'Reglas', t: 'Europa empieza a prohibir las IA que fabrican imágenes íntimas falsas de personas reales.', url: 'https://shadowaipolicy.com/blog/ai-policy-news-december-3-2026'},
+    {f: '2026-11-20', tema: 'Capacidad', t: 'La duración de los trabajos que la IA hace sola se duplica cada 3 a 4 meses, aunque todavía falla cuando hace falta buen criterio.', url: 'https://metr.org/blog/2026-11-20-q4-2026-capability-update/'},
+    {f: '2026-11-05', tema: 'Auto-mejora', t: 'Un estudio independiente concluye que la IA ya explica la mayor parte de la aceleración de la investigación dentro de Anthropic.', url: 'https://x.com/METR_Evals/status/2118412183860351084'}
+  ],
+  cambios: [
+    {f: '2026-12-07', ch: 'Primera edición', d: 'Se fijaron por primera vez las seis señales y el escalón actual (3 de 5), con las reglas publicadas en cada señal.'}
+  ],
+  fuentes: [
+    {n: 'METR', url: 'https://metr.org/research/'},
+    {n: 'Epoch AI', url: 'https://epoch.ai/'},
+    {n: 'Instituto británico de seguridad de IA', url: 'https://www.aisi.gov.uk/'},
+    {n: 'Metaculus', url: 'https://www.metaculus.com/'},
+    {n: 'Challenger, Gray & Christmas', url: 'https://www.challengergray.com/'},
+    {n: 'Oficina de Estadísticas Laborales de EE.UU.', url: 'https://www.bls.gov/'}
+  ]
+};
+/* ===== fin de los datos ===== */
+
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const safe = (u) => /^https?:\/\//.test(u || '') ? esc(u) : '';
+const meses = ['ene.', 'feb.', 'mar.', 'abr.', 'may.', 'jun.', 'jul.', 'ago.', 'sep.', 'oct.', 'nov.', 'dic.'];
+const fecha = (iso) => { const [y, m, d] = String(iso).split('-').map(Number); return d + ' ' + meses[m - 1] + ' ' + y; };
+const niveles = ['', 'Empuja poco', 'Empuja bastante', 'Empuja mucho'];
+const tonos = {pink: 'var(--pink)', sky: 'var(--sky)', soft: 'var(--soft)'};
+
+document.getElementById('stamp').textContent = 'Actualizado el ' + DATA.actualizado;
+
+const actual = DATA.escalones.findIndex((s) => s.e === 'actual');
+document.getElementById('escalones').innerHTML = DATA.escalones.map((s, i) => {
+  const cls = s.e === 'superado' ? 'done' : s.e === 'actual' ? 'now' : 'next';
+  return '<li class="' + cls + '"><span class="sn">' + (i + 1) + '</span><h3>' + esc(s.t) + (s.e === 'actual' ? '<span class="here">Estamos acá</span>' : '') + '</h3><p>' + esc(s.d) + '</p></li>';
+}).join('');
+
+const svg = document.getElementById('orb-svg');
+const NS = 'http://www.w3.org/2000/svg';
+const drawOrbits = () => {
+  const W = svg.clientWidth, H = svg.clientHeight;
+  if (!W || !H) return;
+  const cx = W / 2, cy = H / 2 + 10, R = Math.min(W / 2 - 16, H / 2 - 22);
+  const n = DATA.escalones.length, core = R * 0.15, gap = (R - core) / n;
+  let out = '<defs><radialGradient id="pozo"><stop offset="0" stop-color="#000"/><stop offset=".7" stop-color="#03101f"/><stop offset="1" stop-color="#0a2540" stop-opacity="0"/></radialGradient></defs>';
+  out += '<circle cx="' + cx + '" cy="' + cy + '" r="' + (R + 6) + '" fill="url(#pozo)" opacity=".55"/>';
+  DATA.escalones.forEach((s, i) => {
+    const r = R - i * gap;
+    const st = s.e === 'superado' ? 'stroke="#8fd3ff" stroke-width="2"' : s.e === 'actual' ? 'stroke="#ff5c8a" stroke-width="3"' : 'stroke="#8fd3ff" stroke-opacity=".45" stroke-width="1.5" stroke-dasharray="4 6"';
+    out += '<circle cx="' + cx + '" cy="' + cy + '" r="' + r.toFixed(1) + '" fill="none" ' + st + '/>';
+  });
+  out += '<circle cx="' + cx + '" cy="' + cy + '" r="' + core.toFixed(1) + '" fill="#000" stroke="#ff5c8a" stroke-opacity=".5" stroke-width="1.5"/>';
+  const small = W < 420;
+  DATA.escalones.forEach((s, i) => {
+    if (i === n - 1) return;
+    const r = R - i * gap;
+    const y = cy - r + 5;
+    const lab = small ? String(i + 1) : (i + 1) + '. ' + s.t;
+    const col = s.e === 'actual' ? '#ff5c8a' : s.e === 'superado' ? '#ffffff' : '#b9cde2';
+    out += '<text x="' + cx + '" y="' + y.toFixed(1) + '" text-anchor="middle" font-size="14" font-weight="600" fill="' + col + '" paint-order="stroke" stroke="#0a2540" stroke-width="5">' + esc(lab) + '</text>';
+  });
+  out += '<text x="' + cx + '" y="' + (cy + core + 20).toFixed(1) + '" text-anchor="middle" font-size="14" font-weight="600" fill="#ffffff" paint-order="stroke" stroke="#0a2540" stroke-width="5">' + (small ? '5' : '5. Singularidad') + '</text>';
+  if (actual >= 0) {
+    const r = R - actual * gap, a = -Math.PI / 5;
+    const px = cx + r * Math.cos(a), py = cy + r * Math.sin(a);
+    out += '<circle cx="' + px.toFixed(1) + '" cy="' + py.toFixed(1) + '" r="16" fill="#ff5c8a" opacity=".22"/><circle cx="' + px.toFixed(1) + '" cy="' + py.toFixed(1) + '" r="8" fill="#ff5c8a" stroke="#0a2540" stroke-width="3"/>';
+    const tx = Math.min(px + 16, W - 4);
+    out += '<text x="' + tx.toFixed(1) + '" y="' + (py - 16).toFixed(1) + '" text-anchor="' + (px + 110 > W ? 'end' : 'start') + '" font-size="15" font-weight="600" fill="#ff5c8a" paint-order="stroke" stroke="#0a2540" stroke-width="5">Estamos acá</text>';
+  }
+  svg.innerHTML = out;
+};
+const roOrb = new ResizeObserver(drawOrbits);
+roOrb.observe(svg);
+
+const maxH = Math.max(...DATA.horizonte.map((d) => d.h));
+document.getElementById('horizonte').innerHTML = DATA.horizonte.map((d, i) => {
+  const last = i === DATA.horizonte.length - 1;
+  return '<div class="hzr' + (last ? ' last' : '') + '"><span class="hzw">' + esc(d.w) + '</span><div class="hzt"><div class="hzb" style="width:' + (d.h / maxH * 100).toFixed(2) + '%"></div></div><span class="hzv">' + esc(d.v) + '</span><span class="hzn">' + esc(d.n) + '</span></div>';
+}).join('');
+
+document.getElementById('senal-lista').innerHTML = DATA.senales.map((s) => {
+  const bars = [1, 2, 3].map((k) => '<i class="' + (k <= s.n ? 'on' : '') + '"></i>').join('');
+  const rules = s.r.map((t, k) => '<li class="' + (k + 1 === s.n ? 'cur' : '') + '"><b>' + esc(niveles[k + 1].replace('Empuja ', '')) + (k + 1 === s.n ? ' (hoy)' : '') + '</b> ' + esc(t) + '</li>').join('');
+  return '<article class="sg' + (s.n === 3 ? ' max' : '') + '"><div><h3>' + esc(s.q) + '</h3><div class="meter" aria-hidden="true">' + bars + '</div><span class="lvl">' + esc(niveles[s.n]) + '</span></div><div class="fig2">' + esc(s.c) + '</div><div class="ex"><p style="margin:0">' + esc(s.x) + '</p><details><summary>Qué la haría cambiar</summary><ul class="rules">' + rules + '</ul></details></div></article>';
+}).join('');
+
+document.getElementById('frases').innerHTML = DATA.frases.map((f) => {
+  const u = safe(f.url);
+  return '<article class="cl"><span class="who">' + esc(f.who) + ', ' + esc(f.when) + '</span><p class="q" style="margin:0">«' + esc(f.q) + '»</p><p class="vs" style="margin:0"><b>Lo que muestran los datos:</b> ' + esc(f.dato) + '</p><span class="ver" style="color:' + (tonos[f.tono] || 'var(--soft)') + '">' + esc(f.ver) + '</span>' + (u ? '<a href="' + u + '" target="_blank" rel="noopener" style="font-size:15px">Ver la declaración</a>' : '') + '</article>';
+}).join('');
+
+document.getElementById('novedades').innerHTML = DATA.novedades.slice().sort((a, b) => b.f.localeCompare(a.f)).map((n) => {
+  const u = safe(n.url);
+  return '<li><span class="d">' + esc(fecha(n.f)) + '</span><span><span class="chip">' + esc(n.tema) + '</span>' + esc(n.t) + (u ? ' <a href="' + u + '" target="_blank" rel="noopener">Fuente</a>' : '') + '</span></li>';
+}).join('');
+
+document.getElementById('cambios').innerHTML = DATA.cambios.slice().sort((a, b) => b.f.localeCompare(a.f)).map((c) => '<li><span class="d">' + esc(fecha(c.f)) + '</span><span><span class="ch">' + esc(c.ch) + '.</span> ' + esc(c.d) + '</span></li>').join('');
+
+document.getElementById('fuentes').innerHTML = DATA.fuentes.map((f) => '<li><a href="' + safe(f.url) + '" target="_blank" rel="noopener">' + esc(f.n) + '</a></li>').join('');
+
+if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const g = document.getElementById('giro');
+  if (g) g.remove();
+}
+}
+</script>
+</body>
+</html>
