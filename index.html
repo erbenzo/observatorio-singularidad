@@ -131,12 +131,25 @@ svg text{font-family:"Source Sans 3",system-ui,sans-serif}
 .stamp{font-size:15px;color:#e3d9fb;margin-top:8px}
 .hhoy{margin:16px 0 0;font-size:clamp(17px,1.7vw,20px);color:#fff;font-weight:600}
 .hhoy b{color:var(--sol)}
+.hhoy small.solo-cel{display:none}
 .hbtns{display:flex;flex-wrap:wrap;gap:12px;margin-top:clamp(12px,2.4vh,22px)}
 .hb{display:inline-flex;align-items:center;min-height:48px;font-weight:700;font-size:17px;border-radius:999px;padding:0 24px;text-decoration:none}
 .hb1{background:var(--sol);color:#1d1838}.hb1:hover{background:#ffc93a}
 .hb2{border:2px solid #fff;color:#fff}.hb2:hover{background:rgba(255,255,255,.12)}
 .escena{display:block;width:100%;height:auto;margin-top:clamp(-360px,-19vw,-40px)}
-@media(max-width:700px){.escena{margin-top:18px}}
+@media(max-width:700px){
+  .escena{margin-top:4px}
+  .hero .htxt{padding-top:74px}
+  .hero h1{font-size:clamp(29px,8.6vw,38px)}
+  .hero .lead{font-size:16px;line-height:1.5;margin-top:10px}
+  .hhoy{font-size:16px;margin-top:10px;line-height:1.4}
+  .stamp{display:none}
+  .hhoy small.solo-cel{display:block;font-size:13px;font-weight:400;color:#e3d9fb;margin-top:2px}
+  .hbtns{gap:8px;margin-top:12px;flex-wrap:nowrap}
+  .hb{min-height:44px;font-size:15px;padding:0 15px;white-space:nowrap}
+  .top{padding-top:12px}
+  .brand{font-size:14px}
+}
 .diag{margin:0;background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:14px 16px}
 .diag svg{display:block;width:100%;height:auto}
 .blk{margin-top:clamp(28px,4vw,44px);padding-top:22px;border-top:1px solid var(--rule)}
@@ -1003,7 +1016,7 @@ const ZONAS = [
 const zona = relN >= zonaB ? 'muy cerca' : relN >= zonaA ? 'acercándose' : 'lejos';
 const NIVEL = ['', 'Poco', 'Bastante', 'Mucho'];
 document.getElementById('rel-n').textContent = relN;
-document.getElementById('hero-hoy').innerHTML = 'La respuesta de hoy: <b>' + relN + ' de ' + relMax + ' puntos</b> en nuestro reloj, en la zona «' + zona + '».';
+document.getElementById('hero-hoy').innerHTML = 'La respuesta de hoy: <b>' + relN + ' de ' + relMax + ' puntos</b> en nuestro reloj, en la zona «' + zona + '».<small class="solo-cel">' + esc(document.getElementById('stamp').textContent) + '</small>';
 document.getElementById('rel-max').textContent = 'de ' + relMax + ' puntos';
 document.getElementById('rel-tab').innerHTML = DATA.senales.map((s) => '<a class="rrow" href="#senales"><span class="rq">' + esc(s.q) + '</span><span class="rdots" aria-hidden="true">' + [1, 2, 3].map((k) => '<i' + (k <= s.n ? ' class="on"' : '') + '></i>').join('') + '</span><span class="rv">' + NIVEL[s.n] + ': ' + s.n + '</span></a>').join('') +
   '<div class="rrow rtot"><span>Total de hoy</span><span></span><span class="rv">' + relN + ' de ' + relMax + '</span></div>';
@@ -1355,7 +1368,7 @@ roP.observe(pmap);
 <script>
 {
   const e = document.getElementById('escena'), mq = matchMedia('(max-width:700px)');
-  const ajustar = () => { e.setAttribute('viewBox', mq.matches ? '560 100 820 520' : '0 100 1440 500'); e.setAttribute('preserveAspectRatio', mq.matches ? 'xMidYMax meet' : 'xMidYMax slice'); };
+  const ajustar = () => { e.setAttribute('viewBox', mq.matches ? '560 128 820 462' : '0 100 1440 500'); e.setAttribute('preserveAspectRatio', mq.matches ? 'xMidYMax meet' : 'xMidYMax slice'); };
   ajustar(); mq.addEventListener('change', ajustar);
 }
 </script>
