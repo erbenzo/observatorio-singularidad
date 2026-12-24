@@ -131,6 +131,7 @@ svg text{font-family:"Source Sans 3",system-ui,sans-serif}
 .stamp{font-size:15px;color:#e3d9fb;margin-top:8px}
 .hhoy{margin:16px 0 0;font-size:clamp(17px,1.7vw,20px);color:#fff;font-weight:600}
 .hhoy b{color:var(--sol)}
+.hhoy .hlink{color:inherit;text-decoration:underline;text-decoration-color:rgba(246,180,14,.6);text-underline-offset:4px}
 .hhoy small.solo-cel{display:none}
 .hbtns{display:flex;flex-wrap:wrap;gap:12px;margin-top:clamp(12px,2.4vh,22px)}
 .hb{display:inline-flex;align-items:center;min-height:48px;font-weight:700;font-size:17px;border-radius:999px;padding:0 24px;text-decoration:none}
@@ -447,7 +448,7 @@ a.rrow:hover .rq{color:var(--sky)}
     <p class="lead">Seguimos con datos qué tan cerca está la inteligencia artificial de poder mejorarse a sí misma, el punto de partida de lo que se llama singularidad. Lo medimos con seis señales y reglas públicas, y lo actualizamos cada semana desde Buenos Aires.</p>
     <p class="hhoy" id="hero-hoy"></p>
     <p class="stamp"><span id="stamp"></span></p>
-    <div class="hbtns"><a class="hb hb1" href="#reloj">Ver el reloj</a><a class="hb hb2" href="#que-es">Qué es la singularidad</a></div>
+    <div class="hbtns"><a class="hb hb1" href="#ultimo">Ver lo último</a><a class="hb hb2" href="#que-es">Qué es la singularidad</a></div>
   </div>
   <svg class="escena" id="escena" style="overflow:visible" viewBox="0 100 1440 500" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
   <defs>
@@ -1016,7 +1017,7 @@ const ZONAS = [
 const zona = relN >= zonaB ? 'muy cerca' : relN >= zonaA ? 'acercándose' : 'lejos';
 const NIVEL = ['', 'Poco', 'Bastante', 'Mucho'];
 document.getElementById('rel-n').textContent = relN;
-document.getElementById('hero-hoy').innerHTML = 'La respuesta de hoy: <b>' + relN + ' de ' + relMax + ' puntos</b> en nuestro reloj, en la zona «' + zona + '».<small class="solo-cel">' + esc(document.getElementById('stamp').textContent) + '</small>';
+document.getElementById('hero-hoy').innerHTML = 'La respuesta de hoy: <a href="#reloj" class="hlink"><b>' + relN + ' de ' + relMax + ' puntos</b> en nuestro reloj</a>, en la zona «' + zona + '».<small class="solo-cel">' + esc(document.getElementById('stamp').textContent) + '</small>';
 document.getElementById('rel-max').textContent = 'de ' + relMax + ' puntos';
 document.getElementById('rel-tab').innerHTML = DATA.senales.map((s) => '<a class="rrow" href="#senales"><span class="rq">' + esc(s.q) + '</span><span class="rdots" aria-hidden="true">' + [1, 2, 3].map((k) => '<i' + (k <= s.n ? ' class="on"' : '') + '></i>').join('') + '</span><span class="rv">' + NIVEL[s.n] + ': ' + s.n + '</span></a>').join('') +
   '<div class="rrow rtot"><span>Total de hoy</span><span></span><span class="rv">' + relN + ' de ' + relMax + '</span></div>';
