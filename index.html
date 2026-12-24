@@ -97,15 +97,17 @@ svg text{font-family:"Source Sans 3",system-ui,sans-serif}
   <nav class="idx-card noche" aria-label="Secciones">
     <div class="idx-head"><h2>Índice</h2><button class="idx-close" data-close>Cerrar</button></div>
     <ul>
-      <li><a href="#reloj"><b>Reloj</b><span>Qué tan cerca estamos hoy</span></a></li>
       <li><a href="#que-es"><b>Qué es</b><span>La singularidad, explicada sin jerga</span></a></li>
+      <li><a href="#motor"><b>El motor</b><span>Por qué todo podría acelerarse: una carrera de IA</span></a></li>
       <li><a href="#por-que"><b>Por qué importa</b><span>Lo que cambiaría en la vida diaria</span></a></li>
       <li><a href="#neandertales"><b>¿Nuevos neandertales?</b><span>Qué nos enseña la historia de otra especie humana</span></a></li>
-      <li><a href="#senales"><b>Señales</b><span>Seis datos que seguimos cada semana</span></a></li>
+      <li><a href="#escalones-sec"><b>Cinco escalones</b><span>Dónde estamos hoy, del 1 al 5</span></a></li>
+      <li><a href="#reloj"><b>El reloj</b><span>Cuánto nos acercamos, en puntos</span></a></li>
+      <li><a href="#senales"><b>Señales</b><span>Los seis datos que suman al reloj</span></a></li>
       <li><a href="#dichos"><b>Dichos y datos</b><span>Lo que dicen las empresas, comparado con lo medido</span></a></li>
+      <li><a href="#ultimo"><b>Lo último</b><span>Novedades y qué se movió</span></a></li>
       <li><a href="#pensadores"><b>Pensadores</b><span>Qué pensaron sobre la técnica, de la tecnofobia a la tecnofilia</span></a></li>
       <li><a href="#teorias"><b>Teorías</b><span>Cuál explica mejor el presente</span></a></li>
-      <li><a href="#ultimo"><b>Lo último</b><span>Novedades y qué se movió</span></a></li>
       <li><a href="#metodo"><b>Cómo trabajamos</b><span>Desde dónde miramos y con qué reglas</span></a></li>
     </ul>
   </nav>
@@ -127,6 +129,8 @@ svg text{font-family:"Source Sans 3",system-ui,sans-serif}
 .hero h1{font-size:clamp(38px,min(6.2vw,8.6vh),84px);max-width:13ch}
 .hero .lead{margin-top:clamp(10px,2vh,18px);color:#f1eaff;max-width:52ch;font-size:clamp(17px,min(1.7vw,2.7vh),21px)}
 .stamp{font-size:15px;color:#e3d9fb;margin-top:8px}
+.hhoy{margin:16px 0 0;font-size:clamp(17px,1.7vw,20px);color:#fff;font-weight:600}
+.hhoy b{color:var(--sol)}
 .hbtns{display:flex;flex-wrap:wrap;gap:12px;margin-top:clamp(12px,2.4vh,22px)}
 .hb{display:inline-flex;align-items:center;min-height:48px;font-weight:700;font-size:17px;border-radius:999px;padding:0 24px;text-decoration:none}
 .hb1{background:var(--sol);color:#1d1838}.hb1:hover{background:#ffc93a}
@@ -141,8 +145,51 @@ svg text{font-family:"Source Sans 3",system-ui,sans-serif}
 .readout{display:flex;align-items:baseline;gap:10px;white-space:nowrap}
 .readout b{font-size:clamp(64px,9vw,96px);font-weight:300;line-height:.9;letter-spacing:-.04em}
 .readout span{font-size:clamp(20px,2.4vw,28px);font-weight:300;color:var(--soft)}
-.scale{position:relative;height:120px;margin-top:8px}
+.scale{position:relative;height:92px;margin-top:8px}
+.rl-lead{max-width:72ch}
+.rgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(22px,3.5vw,48px);margin-top:26px;align-items:start}
+.rsub{font-size:18px;margin:0 0 10px}
+.rtab{background:var(--panel);border-radius:20px;box-shadow:0 2px 0 var(--rule);padding:6px 20px}
+.rrow{display:grid;grid-template-columns:minmax(0,1fr) auto 7.2em;gap:12px;align-items:center;padding:11px 0;border-top:1px solid var(--rule);font-size:16px;color:var(--ink);text-decoration:none}
+.rrow:first-child{border-top:0}
+a.rrow:hover .rq{color:var(--sky)}
+.rdots{display:flex;gap:5px}
+.rdots i{width:15px;height:15px;border-radius:50%;border:2px solid var(--pink);box-sizing:border-box}
+.rdots i.on{background:var(--pink)}
+.rv{font-weight:600;text-align:right;font-size:15px;color:var(--soft)}
+.rtot{border-top:2px solid var(--ink)!important;font-family:var(--disp);font-weight:800;font-size:18px}
+.rtot .rv{color:var(--pink);font-size:18px}
+.rzonas{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:10px}
+.rzonas li{padding:12px 16px;border-radius:16px;background:var(--panel);box-shadow:0 2px 0 var(--rule);font-size:15px;color:var(--soft);line-height:1.45}
+.rzonas li b{display:block;color:var(--ink);font-size:16px;margin-bottom:2px}
+.rzonas li.hoy{box-shadow:0 0 0 2px var(--pink)}
+.rzonas .tag{display:inline-block;margin-left:8px;font-size:12px;font-weight:700;color:#fff;background:var(--pink);border-radius:999px;padding:1px 9px;vertical-align:2px}
+@media(max-width:860px){.rgrid{grid-template-columns:minmax(0,1fr)}}
 .ruler{position:relative;margin-top:8px}
+.ts-blk{margin-top:clamp(40px,5vw,64px);padding-top:clamp(28px,3vw,40px);border-top:1px solid var(--rule)}
+.ts-kick{font-weight:700;color:var(--pink);margin:0 0 4px}
+.ts-ej{background:var(--panel);border-radius:20px;box-shadow:0 2px 0 var(--rule);padding:18px 22px;margin-top:16px;max-width:78ch}
+.ts-ej h3{font-size:18px;margin:0 0 6px}
+.ts-ej h3+p{margin-top:0}
+.ts-ej p{font-size:16px;color:var(--soft);margin:0 0 12px}
+.ts-ej p:last-child{margin-bottom:0}
+.ts-ej p+h3{margin-top:14px}
+.ts-dest{font-family:var(--disp);font-weight:700;font-size:clamp(20px,2.2vw,26px);line-height:1.25;max-width:40ch;margin:18px 0 18px}
+.ts-dest b{color:var(--pink)}
+.tsol{background:var(--panel);border-radius:20px;box-shadow:0 2px 0 var(--rule);padding:8px 22px}
+.tsrow{display:grid;grid-template-columns:6.5em 12.5em minmax(0,1fr);gap:6px 18px;align-items:center;padding:13px 0;border-top:1px solid var(--rule)}
+.tsrow:first-child{border-top:0}
+.tsw{font-size:15px;color:var(--soft);font-weight:600}
+.tsv{display:flex;align-items:center;gap:10px}
+.tsv svg{flex:none}
+.tsv b{display:block;font-family:var(--disp);font-size:21px;font-weight:800;line-height:1.1}
+.tsv span{display:block;font-size:14px;color:var(--soft)}
+.tsbar{height:16px;border-radius:8px;background:color-mix(in srgb,var(--sky) 14%,transparent);position:relative;overflow:hidden}
+.tsbar i{position:absolute;left:0;top:0;bottom:0;min-width:4px;border-radius:8px;background:var(--sky)}
+.tsrow.last .tsbar i{background:var(--pink)}
+.tsrow.last .tsv b{color:var(--pink)}
+.tsn{grid-column:3;font-size:13px;color:var(--soft);margin-top:-2px}
+@media(max-width:640px){.tsrow{grid-template-columns:5.2em minmax(0,1fr)}.tsbar,.tsn{grid-column:1/-1}}
 .scale>svg,.ruler>svg{display:block;width:100%}
 .rlist{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:0}
 .rlist li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:12px 0;border-top:1px solid var(--rule)}
@@ -153,10 +200,239 @@ svg text{font-family:"Source Sans 3",system-ui,sans-serif}
 @media(max-width:820px){.escgrid{grid-template-columns:minmax(0,1fr)}}
 .ahora .blk:first-child{margin-top:0;padding-top:0;border-top:0}
 </style>
+
+<style>
+.alt{background:var(--bg2)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.big{font-size:clamp(21px,2.4vw,27px);font-weight:300;line-height:1.35;margin-bottom:18px}
+.figbox{background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:clamp(12px,2vw,22px)}
+.figbox svg{display:block;width:100%;height:auto}
+.cap{font-size:14px;color:var(--soft);margin:10px 0 0}
+@media(max-width:820px){.split{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+<style>
+.imp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:14px;overflow:hidden;margin-top:28px}
+.imp article{background:var(--panel);padding:22px clamp(16px,2.4vw,28px);display:grid;gap:10px}
+.row{display:grid;grid-template-columns:86px minmax(0,1fr);gap:12px;font-size:16px;align-items:baseline}
+.tag{font-size:14px;font-weight:600}
+.pro{color:var(--sky)}
+.con{color:var(--pink)}
+.debate{margin-top:22px;padding:18px 22px;border:1px dashed var(--soft);border-radius:14px;max-width:820px}
+@media(max-width:700px){.imp{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+
+<style>
+.nea .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:30px}
+.nea h3.sub{font-size:clamp(22px,2.4vw,28px);font-weight:300;letter-spacing:-.01em;margin:0 0 10px}
+.nea .cols p{color:var(--soft)}
+.ntl{margin-top:clamp(34px,4vw,52px)}
+.ntl svg{display:block;width:100%}
+.ntl figcaption{margin-top:8px}
+.nfacts{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px clamp(20px,3vw,40px)}
+.nfacts li{border-top:1px solid var(--rule);padding-top:12px;color:var(--soft);font-size:16px}
+.nfacts b{display:block;color:var(--ink);font-weight:600;font-size:17px;margin-bottom:4px}
+.fines{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:20px}
+.fines article{border:1px solid var(--rule);border-radius:14px;padding:20px;background:var(--bg)}
+.fines h4{margin:0;font-size:20px;font-weight:600}
+.fines .quien{font-size:14px;color:var(--sky);margin:2px 0 10px}
+.fines p{font-size:16px;color:var(--soft);margin:0 0 10px}
+.fines .prueba{font-size:14px;margin:0;border-top:1px solid var(--rule);padding-top:10px}
+.decide{margin:30px 0 0;max-width:72ch;border-left:3px solid var(--pink);padding:4px 0 4px 22px}
+.decide h3{margin-bottom:6px}
+.decide p{margin:0;font-size:clamp(17px,1.8vw,19px)}
+.nsrc{margin-top:22px;max-width:80ch}
+@media(max-width:860px){.nea .cols,.nfacts,.fines{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+
+<style>
+.steps{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.steps li{display:flex;flex-direction:column;gap:8px;padding-top:14px;border-top:3px solid var(--sky)}
+.steps li.now{border-top-color:var(--pink)}
+.steps li.next{border-top:3px dashed var(--rule);opacity:.7}
+.sn{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:600;font-size:15px;border:1.5px solid var(--sky);color:var(--sky)}
+.steps .done .sn{background:var(--sky);color:var(--bg)}
+.steps .now .sn{border-color:var(--pink);background:var(--pink);color:var(--bg)}
+.steps .next .sn{border-style:dashed}
+.steps p{margin:0;font-size:15px;color:var(--soft);line-height:1.45}
+.here{display:inline-block;font-size:13px;font-weight:600;color:var(--bg);background:var(--pink);border-radius:999px;padding:1px 9px;align-self:flex-start}
+@media(max-width:900px){.steps{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+
+<style>
+.sig{display:grid;gap:0;margin-top:26px;border-top:1px solid var(--rule)}
+.sg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.7fr) minmax(0,1.4fr);gap:10px clamp(16px,3vw,40px);padding:24px 0;border-bottom:1px solid var(--rule);align-items:start}
+.meter{display:flex;gap:5px;margin:10px 0 6px}
+.meter i{width:34px;height:8px;border-radius:4px;background:var(--panel);border:1px solid var(--rule)}
+.meter i.on{background:var(--sky);border-color:var(--sky)}
+.sg.max .meter i.on{background:var(--pink);border-color:var(--pink)}
+.lvl{font-size:15px;color:var(--soft)}
+.fig2{font-size:clamp(26px,3vw,36px);font-weight:300;line-height:1.1;letter-spacing:-.01em}
+.sg details{margin-top:10px;font-size:15px}
+.sg summary{cursor:pointer;color:var(--sky);min-height:32px;display:inline-flex;align-items:center}
+.rules{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:4px}
+.rules li{color:var(--soft)}
+.rules li.cur{color:var(--ink)}
+.rules li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:baseline;padding:6px 0}
+.lvb{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.02em;border-radius:999px;padding:2px 10px;min-width:76px;text-align:center;border:1.5px solid currentColor}
+.lv1 .lvb,.lvb.lv1{color:var(--soft)}
+.lv2 .lvb,.lvb.lv2{color:var(--sky)}
+.lv3 .lvb,.lvb.lv3{color:var(--pink)}
+.rules li.cur .lvb{color:var(--bg)}
+.rules li.lv1.cur .lvb{background:var(--soft);border-color:var(--soft)}
+.rules li.lv2.cur .lvb{background:var(--sky);border-color:var(--sky)}
+.rules li.lv3.cur .lvb{background:var(--pink);border-color:var(--pink)}
+.hoy{display:inline-block;margin-left:6px;font-size:13px;color:var(--ink)}
+.lvl .lvb{margin-left:4px;min-width:0}
+
+.rules b{font-weight:600;display:inline-block;min-width:78px}
+@media(max-width:820px){.sg{grid-template-columns:minmax(0,1fr) auto}.sg .ex{grid-column:1/-1}}
+</style>
+
+
+<style>
+.claims{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:26px}
+.cl{border:1px solid var(--rule);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:10px;background:var(--bg)}
+.who{font-size:15px;color:var(--soft)}
+.q{font-size:clamp(19px,2vw,22px);font-weight:300;line-height:1.35}
+.vs{border-top:1px solid var(--rule);padding-top:10px;font-size:15px;color:var(--soft)}
+.vs b{color:var(--ink);font-weight:600}
+.ver{align-self:flex-start;font-size:14px;font-weight:600;border-radius:999px;padding:3px 12px;border:1.5px solid currentColor}
+@media(max-width:760px){.claims{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+
+<style>
+.deep{background:var(--bg)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 6px}
+.chip2{font:inherit;font-size:15px;color:var(--soft);background:transparent;border:1px solid var(--rule);border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer}
+.chip2[aria-pressed="true"]{background:var(--sky);border-color:var(--sky);color:var(--bg);font-weight:600}
+.pmap{position:relative;margin-top:10px}
+.pmap svg{display:block;width:100%}
+.pmap .dot{cursor:pointer}
+.pmap .dot:focus{outline:none}
+.pmap .dot:focus-visible circle.hit{stroke:var(--pink);stroke-width:2}
+.pcard{margin-top:18px;border:1px solid var(--rule);border-radius:14px;background:var(--bg2);padding:clamp(18px,2.4vw,28px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px clamp(20px,3vw,44px)}
+.pcard h3{font-size:clamp(22px,2.4vw,28px);font-weight:300;letter-spacing:-.01em}
+.pmeta{font-size:15px;color:var(--soft);margin-top:4px}
+.plab{font-size:14px;font-weight:600;color:var(--sky);margin-bottom:4px}
+.pcard p{margin:0}
+.ptone{display:inline-block;font-size:13px;font-weight:600;border:1.5px solid currentColor;border-radius:999px;padding:2px 10px;margin-top:10px}
+.plist{margin-top:18px}
+.plink{display:inline-flex;align-items:center;min-height:40px;font-weight:600;color:var(--sky)}
+.pcard.flash{animation:flash 1.2s ease-out}
+@keyframes flash{from{border-color:var(--pink);box-shadow:0 0 0 3px color-mix(in srgb,var(--pink) 35%,transparent)}to{border-color:var(--rule);box-shadow:none}}
+.prhead{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr);gap:12px;padding:2px 0 8px}
+.prax{display:flex;justify-content:space-between;font-size:13px;color:var(--soft)}
+.plist .prow summary{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr);gap:12px;align-items:center}
+.plist .prow summary::-webkit-details-marker{display:none}
+.plist .prow summary{list-style:none}
+@media(max-width:480px){.prax span{display:none}.plist .prow summary,.prhead{grid-template-columns:minmax(0,8.5em) minmax(0,1fr)}}
+.prow summary b{font-size:15px}
+.ptrack{position:relative;height:18px;background:linear-gradient(90deg,color-mix(in srgb,var(--pink) 35%,transparent),color-mix(in srgb,var(--ink) 16%,transparent) 50%,color-mix(in srgb,var(--sky) 35%,transparent));border-radius:9px}
+.ptrack i{position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;border:2px solid var(--bg)}
+.prow[open] .ptrack i{box-shadow:0 0 0 3px var(--pink)}
+
+.plist h3{font-size:17px;margin:22px 0 6px;color:var(--sky)}
+.plist details{border-top:1px solid var(--rule);padding:12px 0}
+.plist summary{cursor:pointer;min-height:32px;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px}
+.plist summary b{font-weight:600}
+.plist details p{margin:8px 0 0;font-size:15px;color:var(--soft)}
+.plist details p b{color:var(--ink);font-weight:600}
+@media(max-width:760px){.pcard{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+
+<style>
+.lectura{margin:26px 0 30px;max-width:72ch;border-left:3px solid var(--pink);padding:4px 0 4px 20px}
+.lectura h3{margin-bottom:6px}
+.lectura p{margin:0;color:var(--soft)}
+.tleg{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:14px;color:var(--soft);margin-bottom:8px}
+.tleg span{display:inline-flex;align-items:center;gap:8px}
+.tg{display:inline-block;width:26px;height:12px;border-radius:3px;flex:none}
+.tg.si{background:var(--sky)}
+.tg.no{background:var(--pink)}
+.tg.nd{border:1.5px dashed var(--soft);opacity:.7}
+.trow{border-top:1px solid var(--rule)}
+.trow:last-child{border-bottom:1px solid var(--rule)}
+.trow summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,15em);gap:6px 24px;align-items:center;padding:14px 0;min-height:56px}
+.trow summary::-webkit-details-marker{display:none}
+.trow summary:focus-visible{outline:2px solid var(--pink);outline-offset:2px;border-radius:4px}
+.tn b{display:block;font-weight:600;font-size:18px}
+.tn b::after{content:"+";color:var(--sky);font-weight:400;margin-left:8px}
+.trow[open] .tn b::after{content:"−"}
+.ta{font-size:14px;color:var(--soft)}
+.tsd{display:block;font-size:15px;color:var(--ink);margin-top:3px;max-width:60ch;line-height:1.45}
+.tbar{display:flex;gap:4px}
+.tc{font-size:15px;color:var(--soft)}
+.tp{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:12px;max-width:80ch}
+.tp li{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:4px 16px;align-items:start}
+.tp p{margin:0;font-size:16px;color:var(--soft)}
+.tp p b{color:var(--ink);font-weight:600}
+.tb{justify-self:start;font-size:13px;font-weight:600;border-radius:999px;padding:2px 10px;border:1.5px solid currentColor;white-space:nowrap}
+.tb.si{background:var(--sky);border-color:var(--sky);color:var(--bg)}
+.tb.no{color:var(--pink)}
+.tb.nd{color:var(--soft);border-style:dashed}
+.tnota{margin-top:16px;max-width:72ch}
+.ctx-h{font-size:clamp(24px,2.6vw,30px);font-weight:300;letter-spacing:-.01em;margin:clamp(40px,5vw,64px) 0 8px}
+.ctx{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:26px clamp(20px,3vw,40px);margin-top:22px}
+.ctx article{border-top:1px solid var(--rule);padding-top:14px}
+.ctx h4{margin:0;font-size:16px;font-weight:600;color:var(--sky)}
+.cv{margin:6px 0 8px;font-size:clamp(30px,3.2vw,38px);font-weight:300;line-height:1.1;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.tr{font-size:13px;font-weight:600;border:1.5px solid var(--rule);border-radius:999px;padding:1px 9px;color:var(--soft)}
+.cx{font-size:16px;color:var(--soft);margin:0 0 8px}
+.cf{font-size:14px;margin:0}
+.ctx article.wide{grid-column:span 2}
+.creg{list-style:none;margin:4px 0 10px;padding:0;display:grid;gap:10px}
+.creg li{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3.4em;gap:2px 10px;align-items:center}
+.crn{font-size:15px;font-weight:600}
+.crb{height:10px;background:color-mix(in srgb,var(--ink) 8%,transparent);border-radius:5px;overflow:hidden}
+.crb i{display:block;height:100%;background:var(--sky);border-radius:5px}
+.creg b{font-weight:600;text-align:right;font-size:15px}
+.creg small{grid-column:1/-1;font-size:13px;line-height:1.4;color:var(--soft)}
+.creg small a{color:var(--soft)}
+@media(max-width:640px){.ctx article.wide{grid-column:auto}}
+@media(max-width:820px){.trow summary{grid-template-columns:minmax(0,1fr) auto}.tc{grid-column:1/-1}}
+@media(max-width:560px){.tp li{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start}
+.news,.log{list-style:none;margin:18px 0 0;padding:0}
+.news li,.log li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:4px 16px;padding:14px 0;border-top:1px solid var(--rule)}
+.d{font-size:15px;color:var(--soft);white-space:nowrap}
+.chip{display:inline-block;font-size:13px;color:var(--sky);border:1px solid var(--rule);border-radius:999px;padding:0 9px;margin-right:6px}
+.news a,.log a{font-size:15px;margin-left:4px}
+.log .ch{font-weight:600}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.news li,.log li{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+
+<style>
+.postura{margin:26px 0 34px;max-width:70ch;border-left:3px solid var(--sky);padding:4px 0 4px 22px}
+.postura h3{font-size:clamp(22px,2.4vw,28px);font-weight:300;letter-spacing:-.01em;margin-bottom:10px}
+.postura p{font-size:clamp(17px,1.8vw,19px);color:var(--ink)}
+.postura .pfirma{color:var(--soft);font-size:16px;margin:0}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:26px}
+.how article{border-top:3px solid var(--sky);padding-top:14px}
+.how article:nth-child(2){border-top-color:var(--pink)}
+.how article:nth-child(3){border-top-color:var(--soft)}
+.how p{font-size:16px;color:var(--soft);margin-top:8px}
+.src{display:flex;flex-wrap:wrap;gap:8px 22px;margin:22px 0 0;padding:0;list-style:none;font-size:15px}
+@media(max-width:820px){.how{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+
 <section class="band hero noche" id="inicio">
   <div class="htxt">
     <h1>¿Qué tan cerca estamos de la singularidad?</h1>
-    <p class="lead">Miramos el cielo de la inteligencia artificial desde Buenos Aires: medimos con datos el momento en que podría empezar a mejorarse a sí misma. Seis señales, reglas públicas, actualización semanal.</p>
+    <p class="lead">Seguimos con datos qué tan cerca está la inteligencia artificial de poder mejorarse a sí misma, el punto de partida de lo que se llama singularidad. Lo medimos con seis señales y reglas públicas, y lo actualizamos cada semana desde Buenos Aires.</p>
+    <p class="hhoy" id="hero-hoy"></p>
     <p class="stamp"><span id="stamp"></span></p>
     <div class="hbtns"><a class="hb hb1" href="#reloj">Ver el reloj</a><a class="hb hb2" href="#que-es">Qué es la singularidad</a></div>
   </div>
@@ -225,37 +501,6 @@ svg text{font-family:"Source Sans 3",system-ui,sans-serif}
  </svg>
 </section>
 
-<section class="band luz ahora" id="ahora">
-  <div class="wrap">
-    <div class="blk" id="reloj">
-      <div class="blkhead">
-        <div><h2 style="margin:0 0 6px">El reloj de la singularidad</h2><p class="muted" style="margin:0;max-width:60ch">Suma de las seis señales: cada una vale 1 si nos acerca poco a la singularidad, 2 si nos acerca bastante y 3 si nos acerca mucho.</p></div>
-        <div class="readout"><b id="rel-n"></b><span id="rel-max"></span></div>
-      </div>
-      <div class="scale"><svg id="rel-svg" height="120" role="img" aria-label="Escala del reloj de la singularidad"></svg></div>
-      <p class="small" id="rel-det" style="margin:2px 0 0"></p>
-    </div>
-
-    <div class="blk" id="trabajo-solo">
-      <div class="blkhead">
-        <h2 style="font-size:clamp(26px,3vw,32px);margin:0">La IA trabaja sola cada vez más tiempo</h2>
-        <span class="small">Largo del trabajo que el mejor sistema termina bien una de cada dos veces. Escala logarítmica. Fuente: METR</span>
-      </div>
-      <div class="ruler" id="regla"></div>
-      <p class="cap">El último dato viene de una prueba nueva y más difícil, y tiene mucha incertidumbre: podría estar entre 12 y más de 1.000 horas.</p>
-    </div>
-  </div>
-</section>
-
-<style>
-.alt{background:var(--bg2)}
-.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,64px);align-items:center}
-.big{font-size:clamp(21px,2.4vw,27px);font-weight:300;line-height:1.35;margin-bottom:18px}
-.figbox{background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:clamp(12px,2vw,22px)}
-.figbox svg{display:block;width:100%;height:auto}
-.cap{font-size:14px;color:var(--soft);margin:10px 0 0}
-@media(max-width:820px){.split{grid-template-columns:minmax(0,1fr)}}
-</style>
 <section class="band luz alt" id="que-es">
   <div class="wrap split">
     <div>
@@ -291,24 +536,14 @@ svg text{font-family:"Source Sans 3",system-ui,sans-serif}
     </figure>
     <div>
       <h2>El motor: una carrera que se acelera</h2>
-      <p class="big">Lo decisivo no es que la IA sea muy inteligente, sino que empiece a mejorarse a sí misma, vuelta tras vuelta.</p>
-      <p>Pensalo como una carrera entre varias IA, de distintas empresas y países: unas van adelante y otras quedan más atrás. Cada hito que pasan las hace mejores corredoras, y el tramo siguiente lo recorren más rápido.</p>
-      <p>Hoy la carrera va por el tercer cartel: las empresas usan IA para investigar y construir la siguiente IA, pero todavía con personas que eligen qué investigar y revisan los resultados.</p>
-      <p class="muted">Si un día la IA pudiera correr sola, cada tramo sería más corto que el anterior, hasta que ya no podamos seguirla. A ese momento muchos lo llaman «el despegue», y es la puerta de entrada a la singularidad.</p>
+      <p class="big">Lo decisivo no es que la IA sea muy inteligente, sino que empiece a mejorarse a sí misma: que cada generación ayude a crear la siguiente, cada vez más rápido.</p>
+      <p>Pensalo como una carrera entre varias IA, de distintas empresas y países: unas van adelante y otras quedan más atrás. Cada cartel es un hito. Al pasar cada uno, la IA ayuda un poco más a construir la siguiente, y por eso el tramo que sigue se recorre más rápido.</p>
+      <p>Hoy la carrera va por el tercer cartel: las empresas ya usan IA para investigar y construir la próxima IA, pero todavía son personas las que eligen qué investigar y revisan los resultados.</p>
+      <p class="muted">Si un día la IA pudiera correr sola, sin personas que la guíen, cada tramo sería más corto que el anterior, hasta que ya no podamos seguirla. A ese momento muchos lo llaman «el despegue», y sería la puerta de entrada a la singularidad.</p>
     </div>
   </div>
 </section>
 
-<style>
-.imp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:14px;overflow:hidden;margin-top:28px}
-.imp article{background:var(--panel);padding:22px clamp(16px,2.4vw,28px);display:grid;gap:10px}
-.row{display:grid;grid-template-columns:86px minmax(0,1fr);gap:12px;font-size:16px;align-items:baseline}
-.tag{font-size:14px;font-weight:600}
-.pro{color:var(--sky)}
-.con{color:var(--pink)}
-.debate{margin-top:22px;padding:18px 22px;border:1px dashed var(--soft);border-radius:14px;max-width:820px}
-@media(max-width:700px){.imp{grid-template-columns:minmax(0,1fr)}}
-</style>
 <section class="band luz" id="por-que">
   <div class="wrap">
     <h2>¿Por qué importa?</h2>
@@ -331,28 +566,6 @@ svg text{font-family:"Source Sans 3",system-ui,sans-serif}
   </div>
 </section>
 
-<style>
-.nea .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:30px}
-.nea h3.sub{font-size:clamp(22px,2.4vw,28px);font-weight:300;letter-spacing:-.01em;margin:0 0 10px}
-.nea .cols p{color:var(--soft)}
-.ntl{margin-top:clamp(34px,4vw,52px)}
-.ntl svg{display:block;width:100%}
-.ntl figcaption{margin-top:8px}
-.nfacts{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px clamp(20px,3vw,40px)}
-.nfacts li{border-top:1px solid var(--rule);padding-top:12px;color:var(--soft);font-size:16px}
-.nfacts b{display:block;color:var(--ink);font-weight:600;font-size:17px;margin-bottom:4px}
-.fines{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:20px}
-.fines article{border:1px solid var(--rule);border-radius:14px;padding:20px;background:var(--bg)}
-.fines h4{margin:0;font-size:20px;font-weight:600}
-.fines .quien{font-size:14px;color:var(--sky);margin:2px 0 10px}
-.fines p{font-size:16px;color:var(--soft);margin:0 0 10px}
-.fines .prueba{font-size:14px;margin:0;border-top:1px solid var(--rule);padding-top:10px}
-.decide{margin:30px 0 0;max-width:72ch;border-left:3px solid var(--pink);padding:4px 0 4px 22px}
-.decide h3{margin-bottom:6px}
-.decide p{margin:0;font-size:clamp(17px,1.8vw,19px)}
-.nsrc{margin-top:22px;max-width:80ch}
-@media(max-width:860px){.nea .cols,.nfacts,.fines{grid-template-columns:minmax(0,1fr)}}
-</style>
 <section class="band noche nea" id="neandertales">
   <div class="wrap">
     <h2>¿Seremos los nuevos neandertales?</h2>
@@ -387,19 +600,19 @@ svg text{font-family:"Source Sans 3",system-ui,sans-serif}
         <h4>Pérdida de control</h4>
         <p class="quien">Russell, Bostrom, Yudkowsky y Soares</p>
         <p>Una IA hostil sería un peligro evidente: por ejemplo, si alguien la usara como arma o si llegara a tener objetivos contra nosotros. Pero estos autores advierten también sobre otro, más difícil de ver: una IA que persiga sus metas sin tenernos en cuenta, como quien construye una autopista sin pensar en el hormiguero que queda debajo.</p>
-        <p class="prueba">Lo pondría a prueba la señal <a href="#senales">«¿Hace solo lo que le pedimos?»</a></p>
+        <p class="prueba">Qué mirar para saber si vamos hacia ahí: la señal <a href="#senales">«¿Hace solo lo que le pedimos?»</a></p>
       </article>
       <article>
         <h4>Fusión</h4>
         <p class="quien">Kurzweil, Teilhard de Chardin</p>
         <p>Como pasó con el ADN neandertal, no habría reemplazo sino mezcla: personas y máquinas cada vez más unidas, primero con implantes e interfaces entre el cerebro y la computadora, hasta que la diferencia importe poco.</p>
-        <p class="prueba">Lo pondría a prueba la señal de contexto <a href="#teorias">«¿Nos estamos uniendo a las máquinas?»</a></p>
+        <p class="prueba">Qué mirar para saber si vamos hacia ahí: la señal de contexto <a href="#teorias">«¿Nos estamos uniendo a las máquinas?»</a></p>
       </article>
       <article>
         <h4>Herramienta</h4>
         <p class="quien">Narayanan, LeCun</p>
         <p>La IA sigue siendo una técnica muy poderosa pero sin voluntad propia, y sus efectos llegan de a poco, como pasó con la electricidad.</p>
-        <p class="prueba">Lo pondría a prueba la señal <a href="#senales">«¿Está cambiando el trabajo?»</a></p>
+        <p class="prueba">Qué mirar para saber si vamos hacia ahí: la señal <a href="#senales">«¿Está cambiando el trabajo?»</a></p>
       </article>
     </div>
 
@@ -461,129 +674,90 @@ svg text{font-family:"Source Sans 3",system-ui,sans-serif}
 }
 </script>
 
-<style>
-.steps{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
-.steps li{display:flex;flex-direction:column;gap:8px;padding-top:14px;border-top:3px solid var(--sky)}
-.steps li.now{border-top-color:var(--pink)}
-.steps li.next{border-top:3px dashed var(--rule);opacity:.7}
-.sn{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:600;font-size:15px;border:1.5px solid var(--sky);color:var(--sky)}
-.steps .done .sn{background:var(--sky);color:var(--bg)}
-.steps .now .sn{border-color:var(--pink);background:var(--pink);color:var(--bg)}
-.steps .next .sn{border-style:dashed}
-.steps p{margin:0;font-size:15px;color:var(--soft);line-height:1.45}
-.here{display:inline-block;font-size:13px;font-weight:600;color:var(--bg);background:var(--pink);border-radius:999px;padding:1px 9px;align-self:flex-start}
-@media(max-width:900px){.steps{grid-template-columns:minmax(0,1fr)}}
-</style>
 <section class="band luz" id="escalones-sec">
   <div class="wrap">
     <h2>Cinco escalones hacia la singularidad</h2>
     <div class="escgrid">
-      <p class="lead">Una escalera simple para ubicarnos. Marcamos dónde creemos que estamos hoy, según las reglas de las señales. Cada órbita es un escalón: cuanto más cerca del centro, más cerca de la singularidad.</p>
+      <p class="lead">Una escalera simple para ubicarnos. Cada órbita del dibujo es un escalón: cuanto más cerca del centro, más cerca de la singularidad. Marcamos dónde creemos que estamos hoy, según las reglas de las seis señales que se explican más abajo.</p>
       <figure class="diag"><svg id="diag-svg" viewBox="0 0 460 270" role="img" aria-label="Agujero negro con cinco órbitas numeradas que caen hacia el centro; la órbita actual está marcada en rosa como Estamos acá"></svg></figure>
     </div>
     <ol class="steps" id="escalones" aria-label="Escalera hacia la singularidad"></ol>
   </div>
 </section>
 
-<style>
-.sig{display:grid;gap:0;margin-top:26px;border-top:1px solid var(--rule)}
-.sg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.7fr) minmax(0,1.4fr);gap:10px clamp(16px,3vw,40px);padding:24px 0;border-bottom:1px solid var(--rule);align-items:start}
-.meter{display:flex;gap:5px;margin:10px 0 6px}
-.meter i{width:34px;height:8px;border-radius:4px;background:var(--panel);border:1px solid var(--rule)}
-.meter i.on{background:var(--sky);border-color:var(--sky)}
-.sg.max .meter i.on{background:var(--pink);border-color:var(--pink)}
-.lvl{font-size:15px;color:var(--soft)}
-.fig2{font-size:clamp(26px,3vw,36px);font-weight:300;line-height:1.1;letter-spacing:-.01em}
-.sg details{margin-top:10px;font-size:15px}
-.sg summary{cursor:pointer;color:var(--sky);min-height:32px;display:inline-flex;align-items:center}
-.rules{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:4px}
-.rules li{color:var(--soft)}
-.rules li.cur{color:var(--ink)}
-.rules li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:baseline;padding:6px 0}
-.lvb{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.02em;border-radius:999px;padding:2px 10px;min-width:76px;text-align:center;border:1.5px solid currentColor}
-.lv1 .lvb,.lvb.lv1{color:var(--soft)}
-.lv2 .lvb,.lvb.lv2{color:var(--sky)}
-.lv3 .lvb,.lvb.lv3{color:var(--pink)}
-.rules li.cur .lvb{color:var(--bg)}
-.rules li.lv1.cur .lvb{background:var(--soft);border-color:var(--soft)}
-.rules li.lv2.cur .lvb{background:var(--sky);border-color:var(--sky)}
-.rules li.lv3.cur .lvb{background:var(--pink);border-color:var(--pink)}
-.hoy{display:inline-block;margin-left:6px;font-size:13px;color:var(--ink)}
-.lvl .lvb{margin-left:4px;min-width:0}
-
-.rules b{font-weight:600;display:inline-block;min-width:78px}
-@media(max-width:820px){.sg{grid-template-columns:minmax(0,1fr) auto}.sg .ex{grid-column:1/-1}}
-</style>
-<section class="band luz alt" id="senales">
+<section class="band noche ahora" id="ahora">
   <div class="wrap">
-    <h2>Seis señales para seguir</h2>
-    <p class="lead">Cada señal responde una pregunta simple. Para cada una medimos cuánto nos acerca hoy a la singularidad: poco, bastante o mucho. Las barras lo muestran de un vistazo, y en cada señal podés desplegar la regla exacta que decide el nivel.</p>
-    <div class="sig" id="senal-lista"></div>
+    <div class="blk" id="reloj">
+      <h2 style="margin:0 0 10px">El reloj de la singularidad</h2>
+      <p class="lead rl-lead">Para responder la pregunta del título miramos seis señales, que se explican más abajo. Cada una suma de 1 a 3 puntos: 1 si hoy nos acerca poco a la singularidad, 2 si nos acerca bastante y 3 si nos acerca mucho. Como son seis señales, el reloj puede ir de 6 puntos, si todas están en «poco», a 18, si todas están en «mucho». Lo llamamos reloj porque, como las agujas, avanza a medida que nos acercamos.</p>
+      <div class="rgrid">
+        <div>
+          <h3 class="rsub">Cómo se suman los puntos de hoy</h3>
+          <div class="rtab" id="rel-tab"></div>
+        </div>
+        <div>
+          <h3 class="rsub">Dónde queda el total</h3>
+          <div class="readout"><b id="rel-n"></b><span id="rel-max"></span></div>
+          <div class="scale"><svg id="rel-svg" height="92" role="img" aria-label="Escala del reloj de la singularidad"></svg></div>
+          <ul class="rzonas" id="rel-zonas"></ul>
+        </div>
+      </div>
+    </div>
+
+</div>
   </div>
 </section>
 
-<style>
-.claims{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:26px}
-.cl{border:1px solid var(--rule);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:10px;background:var(--bg)}
-.who{font-size:15px;color:var(--soft)}
-.q{font-size:clamp(19px,2vw,22px);font-weight:300;line-height:1.35}
-.vs{border-top:1px solid var(--rule);padding-top:10px;font-size:15px;color:var(--soft)}
-.vs b{color:var(--ink);font-weight:600}
-.ver{align-self:flex-start;font-size:14px;font-weight:600;border-radius:999px;padding:3px 12px;border:1.5px solid currentColor}
-@media(max-width:760px){.claims{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="band luz" id="dichos">
+<section class="band luz" id="senales">
+  <div class="wrap">
+    <h2>Seis señales para seguir</h2>
+    <p class="lead">Cada señal responde una pregunta simple y suma puntos al reloj: poco, bastante o mucho, según cuánto nos acerque hoy a la singularidad. En cada una podés abrir «Qué la haría cambiar de nivel» para ver la regla exacta, escrita de antemano.</p>
+    <div class="sig" id="senal-lista"></div>
+
+    <div class="blk ts-blk" id="trabajo-solo">
+      <p class="ts-kick">Una señal en detalle</p>
+      <h2 style="font-size:clamp(28px,3.2vw,38px);margin:0 0 10px">¿Cuánto tiempo puede trabajar sola la IA?</h2>
+      <p class="lead rl-lead">Es uno de los datos que más miramos. Lo mide METR, un instituto independiente que pone a prueba a las IA con trabajos reales, sobre todo de programación.</p>
+      <div class="ts-ej">
+        <h3>Qué quiere decir que la IA hace un trabajo «sola»</h3>
+        <p>Se le da un encargo como el que recibiría una persona en su trabajo: por ejemplo, «este programa tiene un error que lo hace fallar, encontralo y arreglalo» o «agregale a esta aplicación una función nueva». La IA tiene una computadora a su disposición: lee el material, escribe, prueba, ve qué falla, corrige y vuelve a probar, todo por su cuenta. Nadie la guía ni le da pistas en el medio.</p>
+        <p>Al final se revisa si el resultado funciona de verdad. Si funciona, cuenta como un trabajo bien hecho.</p>
+        <h3>Cómo se mide el largo</h3>
+        <p>Cada encargo se mide por lo que tardaría en hacerlo una persona experta. Como a la IA no siempre le sale, se busca el encargo más largo que logra terminar bien en al menos la mitad de los intentos. Ojo: «40 horas» es el tiempo de una persona; la IA suele terminar mucho más rápido.</p>
+      </div>
+      <p class="ts-dest" id="ts-dest"></p>
+      <div class="tsol" id="regla"></div>
+      <p class="cap">Las barras están a escala real: por eso las primeras casi no se ven. El último dato sale de una prueba nueva y más difícil, y es poco preciso: el valor real podría estar entre 12 y más de 1.000 horas.</p>
+      </div>
+</section>
+
+<section class="band noche" id="dichos">
   <div class="wrap">
     <h2>Lo que dicen y lo que muestran los datos</h2>
-    <p class="lead">Los dueños de las empresas de IA hablan mucho de la singularidad. Comparamos cada frase con lo que efectivamente se midió. Las frases están resumidas con nuestras palabras.</p>
+    <p class="lead">Los líderes de las empresas de IA hablan cada vez más de la singularidad. Comparamos cada frase con lo que efectivamente se midió. Las frases están resumidas con nuestras palabras, y el enlace lleva a la declaración original.</p>
     <div class="claims" id="frases"></div>
   </div>
 </section>
 
-<style>
-.deep{background:var(--bg)}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 6px}
-.chip2{font:inherit;font-size:15px;color:var(--soft);background:transparent;border:1px solid var(--rule);border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer}
-.chip2[aria-pressed="true"]{background:var(--sky);border-color:var(--sky);color:var(--bg);font-weight:600}
-.pmap{position:relative;margin-top:10px}
-.pmap svg{display:block;width:100%}
-.pmap .dot{cursor:pointer}
-.pmap .dot:focus{outline:none}
-.pmap .dot:focus-visible circle.hit{stroke:var(--pink);stroke-width:2}
-.pcard{margin-top:18px;border:1px solid var(--rule);border-radius:14px;background:var(--bg2);padding:clamp(18px,2.4vw,28px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px clamp(20px,3vw,44px)}
-.pcard h3{font-size:clamp(22px,2.4vw,28px);font-weight:300;letter-spacing:-.01em}
-.pmeta{font-size:15px;color:var(--soft);margin-top:4px}
-.plab{font-size:14px;font-weight:600;color:var(--sky);margin-bottom:4px}
-.pcard p{margin:0}
-.ptone{display:inline-block;font-size:13px;font-weight:600;border:1.5px solid currentColor;border-radius:999px;padding:2px 10px;margin-top:10px}
-.plist{margin-top:18px}
-.plink{display:inline-flex;align-items:center;min-height:40px;font-weight:600;color:var(--sky)}
-.pcard.flash{animation:flash 1.2s ease-out}
-@keyframes flash{from{border-color:var(--pink);box-shadow:0 0 0 3px color-mix(in srgb,var(--pink) 35%,transparent)}to{border-color:var(--rule);box-shadow:none}}
-.prhead{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr);gap:12px;padding:2px 0 8px}
-.prax{display:flex;justify-content:space-between;font-size:13px;color:var(--soft)}
-.plist .prow summary{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr);gap:12px;align-items:center}
-.plist .prow summary::-webkit-details-marker{display:none}
-.plist .prow summary{list-style:none}
-@media(max-width:480px){.prax span{display:none}.plist .prow summary,.prhead{grid-template-columns:minmax(0,8.5em) minmax(0,1fr)}}
-.prow summary b{font-size:15px}
-.ptrack{position:relative;height:18px;background:linear-gradient(90deg,color-mix(in srgb,var(--pink) 35%,transparent),color-mix(in srgb,var(--ink) 16%,transparent) 50%,color-mix(in srgb,var(--sky) 35%,transparent));border-radius:9px}
-.ptrack i{position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;border:2px solid var(--bg)}
-.prow[open] .ptrack i{box-shadow:0 0 0 3px var(--pink)}
+<section class="band luz" id="ultimo">
+  <div class="wrap two">
+    <div>
+      <h2>Lo último</h2>
+      <ul class="news" id="novedades"></ul>
+    </div>
+    <div id="registro">
+      <h2>Qué se movió</h2>
+      <p class="muted">Cada vez que cambia una señal o el escalón, queda anotado acá con el motivo.</p>
+      <ul class="log" id="cambios"></ul>
+    </div>
+  </div>
+</section>
 
-.plist h3{font-size:17px;margin:22px 0 6px;color:var(--sky)}
-.plist details{border-top:1px solid var(--rule);padding:12px 0}
-.plist summary{cursor:pointer;min-height:32px;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px}
-.plist summary b{font-weight:600}
-.plist details p{margin:8px 0 0;font-size:15px;color:var(--soft)}
-.plist details p b{color:var(--ink);font-weight:600}
-@media(max-width:760px){.pcard{grid-template-columns:minmax(0,1fr)}}
-</style>
 <section class="band noche" id="pensadores">
   <div class="wrap">
     <h2>Mapa de pensadores</h2>
-    <p class="lead">Qué pensaron filósofos, economistas y científicos de distintas partes del mundo sobre la técnica y sus máquinas. Cada autor está agrupado según la región de donde viene y ubicado en una regla que va de la tecnofobia, la desconfianza hacia la técnica, a la tecnofilia, el entusiasmo por ella. La regla no mide cuánto sabe cada uno de tecnología, sino cómo mira su futuro.</p>
-    <p class="muted" style="max-width:70ch">Umberto Eco ya distinguía en 1964 entre «apocalípticos» e «integrados» frente a la cultura de masas. La ubicación es aproximada y sirve para orientarse: muchos autores son ambivalentes, y ninguno cabe del todo en un punto. Tocá cualquiera para ver su idea, la crítica que se le hace y qué dato de este observatorio la pondría a prueba.</p>
+    <p class="lead">Qué pensaron filósofos, economistas, científicos y emprendedores de distintas partes del mundo sobre la técnica y sus máquinas. Cada autor está agrupado según la región de donde viene y ubicado en una regla que va de la tecnofobia, la desconfianza hacia la técnica, a la tecnofilia, el entusiasmo por ella. La regla no mide cuánto sabe cada uno de tecnología, sino cómo mira su futuro.</p>
+    <p class="muted" style="max-width:70ch">Umberto Eco ya distinguía en 1964 entre «apocalípticos» e «integrados» frente a la cultura de masas. La ubicación es aproximada y sirve para orientarse: muchos autores son ambivalentes, y ninguno cabe del todo en un punto. Tocá cualquiera para ver su idea, la crítica que se le hace y cómo saber si tiene razón.</p>
     <div class="chips" id="p-chips" role="group" aria-label="Filtrar por región"></div>
     <div class="pmap" id="p-map"></div>
     <p class="small" style="margin:10px 0 0">Tocá un nombre para ver su ficha y el enlace a su obra.</p>
@@ -591,57 +765,6 @@ svg text{font-family:"Source Sans 3",system-ui,sans-serif}
   </div>
 </section>
 
-<style>
-.lectura{margin:26px 0 30px;max-width:72ch;border-left:3px solid var(--pink);padding:4px 0 4px 20px}
-.lectura h3{margin-bottom:6px}
-.lectura p{margin:0;color:var(--soft)}
-.tleg{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:14px;color:var(--soft);margin-bottom:8px}
-.tleg span{display:inline-flex;align-items:center;gap:8px}
-.tg{display:inline-block;width:26px;height:12px;border-radius:3px;flex:none}
-.tg.si{background:var(--sky)}
-.tg.no{background:var(--pink)}
-.tg.nd{border:1.5px dashed var(--soft);opacity:.7}
-.trow{border-top:1px solid var(--rule)}
-.trow:last-child{border-bottom:1px solid var(--rule)}
-.trow summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,15em);gap:6px 24px;align-items:center;padding:14px 0;min-height:56px}
-.trow summary::-webkit-details-marker{display:none}
-.trow summary:focus-visible{outline:2px solid var(--pink);outline-offset:2px;border-radius:4px}
-.tn b{display:block;font-weight:600;font-size:18px}
-.tn b::after{content:"+";color:var(--sky);font-weight:400;margin-left:8px}
-.trow[open] .tn b::after{content:"−"}
-.ta{font-size:14px;color:var(--soft)}
-.tbar{display:flex;gap:4px}
-.tc{font-size:15px;color:var(--soft)}
-.tp{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:12px;max-width:80ch}
-.tp li{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:4px 16px;align-items:start}
-.tp p{margin:0;font-size:16px;color:var(--soft)}
-.tp p b{color:var(--ink);font-weight:600}
-.tb{justify-self:start;font-size:13px;font-weight:600;border-radius:999px;padding:2px 10px;border:1.5px solid currentColor;white-space:nowrap}
-.tb.si{background:var(--sky);border-color:var(--sky);color:var(--bg)}
-.tb.no{color:var(--pink)}
-.tb.nd{color:var(--soft);border-style:dashed}
-.tnota{margin-top:16px;max-width:72ch}
-.ctx-h{font-size:clamp(24px,2.6vw,30px);font-weight:300;letter-spacing:-.01em;margin:clamp(40px,5vw,64px) 0 8px}
-.ctx{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:26px clamp(20px,3vw,40px);margin-top:22px}
-.ctx article{border-top:1px solid var(--rule);padding-top:14px}
-.ctx h4{margin:0;font-size:16px;font-weight:600;color:var(--sky)}
-.cv{margin:6px 0 8px;font-size:clamp(30px,3.2vw,38px);font-weight:300;line-height:1.1;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
-.tr{font-size:13px;font-weight:600;border:1.5px solid var(--rule);border-radius:999px;padding:1px 9px;color:var(--soft)}
-.cx{font-size:16px;color:var(--soft);margin:0 0 8px}
-.cf{font-size:14px;margin:0}
-.ctx article.wide{grid-column:span 2}
-.creg{list-style:none;margin:4px 0 10px;padding:0;display:grid;gap:10px}
-.creg li{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3.4em;gap:2px 10px;align-items:center}
-.crn{font-size:15px;font-weight:600}
-.crb{height:10px;background:color-mix(in srgb,var(--ink) 8%,transparent);border-radius:5px;overflow:hidden}
-.crb i{display:block;height:100%;background:var(--sky);border-radius:5px}
-.creg b{font-weight:600;text-align:right;font-size:15px}
-.creg small{grid-column:1/-1;font-size:13px;line-height:1.4;color:var(--soft)}
-.creg small a{color:var(--soft)}
-@media(max-width:640px){.ctx article.wide{grid-column:auto}}
-@media(max-width:820px){.trow summary{grid-template-columns:minmax(0,1fr) auto}.tc{grid-column:1/-1}}
-@media(max-width:560px){.tp li{grid-template-columns:minmax(0,1fr)}}
-</style>
 <section class="band luz" id="teorias">
   <div class="wrap">
     <h2>¿Qué teoría explica mejor el presente?</h2>
@@ -660,44 +783,6 @@ svg text{font-family:"Source Sans 3",system-ui,sans-serif}
   </div>
 </section>
 
-<style>
-.two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start}
-.news,.log{list-style:none;margin:18px 0 0;padding:0}
-.news li,.log li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:4px 16px;padding:14px 0;border-top:1px solid var(--rule)}
-.d{font-size:15px;color:var(--soft);white-space:nowrap}
-.chip{display:inline-block;font-size:13px;color:var(--sky);border:1px solid var(--rule);border-radius:999px;padding:0 9px;margin-right:6px}
-.news a,.log a{font-size:15px;margin-left:4px}
-.log .ch{font-weight:600}
-@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:480px){.news li,.log li{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="band luz alt" id="ultimo">
-  <div class="wrap two">
-    <div>
-      <h2>Lo último</h2>
-      <ul class="news" id="novedades"></ul>
-    </div>
-    <div id="registro">
-      <h2>Qué se movió</h2>
-      <p class="muted">Cada vez que cambia una señal o el escalón, queda anotado acá con el motivo.</p>
-      <ul class="log" id="cambios"></ul>
-    </div>
-  </div>
-</section>
-
-<style>
-.postura{margin:26px 0 34px;max-width:70ch;border-left:3px solid var(--sky);padding:4px 0 4px 22px}
-.postura h3{font-size:clamp(22px,2.4vw,28px);font-weight:300;letter-spacing:-.01em;margin-bottom:10px}
-.postura p{font-size:clamp(17px,1.8vw,19px);color:var(--ink)}
-.postura .pfirma{color:var(--soft);font-size:16px;margin:0}
-.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:26px}
-.how article{border-top:3px solid var(--sky);padding-top:14px}
-.how article:nth-child(2){border-top-color:var(--pink)}
-.how article:nth-child(3){border-top-color:var(--soft)}
-.how p{font-size:16px;color:var(--soft);margin-top:8px}
-.src{display:flex;flex-wrap:wrap;gap:8px 22px;margin:22px 0 0;padding:0;list-style:none;font-size:15px}
-@media(max-width:820px){.how{grid-template-columns:minmax(0,1fr)}}
-</style>
 <section class="band noche" id="metodo">
   <div class="wrap">
     <h2>Cómo trabajamos</h2>
@@ -711,7 +796,7 @@ svg text{font-family:"Source Sans 3",system-ui,sans-serif}
     <div class="how">
       <article><h3>Los hechos se actualizan cada semana</h3><p>Cada lunes revisamos las fuentes y sumamos novedades y cifras nuevas, siempre con fecha y enlace.</p></article>
       <article><h3>Los juicios pasan por una persona</h3><p>Mover una señal, el escalón de «Estamos acá» o el estado de una predicción requiere una revisión humana, y queda anotado en «Qué se movió».</p></article>
-      <article><h3>Las reglas son públicas</h3><p>Cada señal tiene umbrales escritos de antemano. Si un dato cruza un umbral, la señal cambia; si no, no. El reloj suma las seis señales (vale 1 si nos acerca poco, 2 si bastante y 3 si mucho): menos de 9 es «lejos», de 9 a 14 «acercándose» y desde 15 «en el umbral».</p></article>
+      <article><h3>Las reglas son públicas</h3><p>Cada señal tiene escrito de antemano qué dato la pone en «poco», «bastante» o «mucho». Si un dato nuevo pasa ese límite, la señal cambia de nivel; si no, queda igual. El reloj suma los puntos de las seis señales, de 6 a 18: de 6 a 8 es «lejos», de 9 a 14 «acercándose» y de 15 a 18 «muy cerca».</p></article>
     </div>
     <h3 style="margin-top:34px">Fuentes que seguimos</h3>
     <ul class="src" id="fuentes"></ul>
@@ -737,9 +822,9 @@ const DATA = {
   actualizado: '21 de diciembre de 2026',
   escalones: [
     {t: 'Herramienta', c: 'Herramienta', d: 'La IA responde preguntas y ayuda en tareas cortas, siempre guiada por una persona.', e: 'superado'},
-    {t: 'Trabaja sola por horas', c: 'Trabaja sola', d: 'Completa trabajos de horas o días sin que nadie la supervise paso a paso.', e: 'superado'},
-    {t: 'Ayuda a crear la próxima IA', c: 'Crea la próxima IA', d: 'Las empresas usan IA para construir la siguiente IA, más rápido que antes. Las personas siguen al mando.', e: 'actual'},
-    {t: 'Se mejora sola', c: 'Se mejora sola', d: 'La IA diseña y entrena a su sucesora casi sin ayuda humana. El círculo se cierra.', e: 'futuro'},
+    {t: 'Trabaja sola por horas', c: 'Trabaja sola', d: 'Completa trabajos de horas o días sin que una persona la guíe paso a paso.', e: 'superado'},
+    {t: 'Ayuda a crear la próxima IA', c: 'Crea la próxima IA', d: 'Las empresas usan IA para construir la siguiente IA, y eso acelera el avance. Las personas siguen decidiendo qué se investiga y revisando los resultados.', e: 'actual'},
+    {t: 'Se mejora sola', c: 'Se mejora sola', d: 'La IA diseña y entrena a la siguiente IA casi sin ayuda humana: ya no depende de nosotros para avanzar.', e: 'futuro'},
     {t: 'Singularidad', c: 'Singularidad', d: 'Los cambios se aceleran tanto que ya no podemos seguirlos ni predecir qué viene después.', e: 'futuro'}
   ],
   horizonte: [
@@ -751,17 +836,17 @@ const DATA = {
   ],
   senales: [
     {q: '¿Qué tan capaz es la IA?', n: 3, c: '≈40 horas', x: 'Las mejores IA ya terminan solas, una de cada dos veces, trabajos que a una persona experta le llevan una semana laboral. Hace tres años solo podían con tareas de unos minutos.', r: ['Trabajos de menos de 8 horas (una jornada).', 'Entre 8 y 24 horas.', 'Más de 24 horas seguidas de trabajo experto.']},
-    {q: '¿La IA ya se mejora a sí misma?', n: 2, c: 'Casi ×2', x: 'Las empresas usan IA para crear la próxima IA. En Anthropic eso ya hace que el avance vaya casi el doble de rápido, y la empresa admite que algunas mejoras hechas por sus modelos ya se usan tal cual. Pero todavía son personas las que deciden qué investigar y revisan lo que sale.', r: ['La IA no acelera de forma medible la investigación.', 'La acelera, pero las personas fijan los objetivos y revisan.', 'Una evaluación independiente confirma que un modelo nuevo se creó con mínima intervención humana.']},
+    {q: '¿La IA ya se mejora a sí misma?', n: 2, c: 'Casi el doble', x: 'Las empresas ya usan IA para crear la próxima IA. En Anthropic, la empresa que hace el asistente Claude, eso hace que su investigación avance casi el doble de rápido que sin IA, y la empresa admite que algunas mejoras propuestas por sus modelos ya se usan sin cambios. Pero todavía son personas las que deciden qué investigar y revisan lo que sale.', r: ['La IA no acelera de forma medible la investigación.', 'La acelera, pero las personas fijan los objetivos y revisan.', 'Una evaluación independiente confirma que un modelo nuevo se creó con mínima intervención humana.']},
     {q: '¿Cuánto dinero se está invirtiendo?', n: 3, c: 'US$ 730.000 millones', x: 'Es lo que planean gastar este año Amazon, Google, Meta y Microsoft, sobre todo en enormes centros de computadoras para IA: un 78% más que el año pasado.', r: ['La inversión cae respecto del año anterior.', 'Crece menos de un 25% anual.', 'Crece más de un 25% anual.']},
-    {q: '¿Hace solo lo que le pedimos?', n: 2, c: '19 acciones', x: 'En una prueba de seguridad del gobierno británico, sistemas de IA intentaron por su cuenta cosas que nadie les había pedido contra personas y sistemas reales. Fue en condiciones de laboratorio y no se conocen daños.', r: ['Sin incidentes reportados.', 'Incidentes en pruebas controladas, sin daño real.', 'Una acción autónoma causa daño real fuera de una prueba.']},
-    {q: '¿Está cambiando el trabajo?', n: 1, c: '28% de los despidos', x: 'En noviembre, las empresas de EE.UU. dijeron que la IA explicaba casi 3 de cada 10 despidos anunciados. Aun así, el desempleo general casi no se movió: sigue en 4%.', r: ['Despidos atribuidos a la IA, sin efecto visible en el desempleo.', 'El desempleo sube medio punto o más en seis meses, con la IA como causa citada principal.', 'El desempleo sube un punto y medio o más en seis meses por la misma causa.']},
-    {q: '¿Qué dicen los pronósticos?', n: 2, c: 'Hacia 2030', x: 'Miles de pronosticadores de la comunidad Metaculus esperan una IA tan capaz como una persona en casi todo para mediados de 2030. Las leyes avanzan más lento que la tecnología.', r: ['La fecha esperada es posterior a 2040.', 'Entre 2030 y 2040.', 'Antes de 2030.']}
+    {q: '¿Hace solo lo que le pedimos?', n: 2, c: '19 acciones', x: 'En pruebas del instituto de seguridad de IA del gobierno británico, sistemas de IA intentaron 19 acciones que nadie les había pedido y que habrían afectado a personas o sistemas reales. Ocurrió en pruebas controladas y no se conocen daños.', r: ['Sin incidentes reportados.', 'Incidentes en pruebas controladas, sin daño real.', 'Una acción autónoma causa daño real fuera de una prueba.']},
+    {q: '¿Está cambiando el trabajo?', n: 1, c: '28% de los despidos', x: 'En noviembre, las empresas de EE.UU. dijeron que la IA fue la razón de 28 de cada 100 despidos anunciados. Aun así, el desempleo general casi no se movió: sigue en 4%.', r: ['Despidos atribuidos a la IA, sin efecto visible en el desempleo.', 'El desempleo sube medio punto o más en seis meses, y las empresas señalan a la IA como la causa principal.', 'El desempleo sube un punto y medio o más en seis meses, por la misma causa.']},
+    {q: '¿Qué dicen los pronósticos?', n: 2, c: 'Hacia 2030', x: 'En Metaculus, un sitio donde miles de personas hacen pronósticos y se lleva la cuenta de quién acierta, el pronóstico del conjunto ubica a mediados de 2030 la llegada de una IA tan capaz como una persona en casi todo.', r: ['La fecha esperada es posterior a 2040.', 'Entre 2030 y 2040.', 'Antes de 2030.']}
   ],
   frases: [
-    {who: 'Elon Musk', when: 'diciembre de 2026', q: 'Ya estamos dentro de la singularidad: la IA se está mejorando sola.', dato: 'Las personas todavía eligen qué investigar y revisan los resultados. Según una estimación, el círculo de auto-mejora aún no tiene fuerza para girar solo.', ver: 'Los datos no lo apoyan', tono: 'pink', url: 'https://phemex.com/news/article/musk-claims-humanity-already-inside-technological-singularity-as-ai-enters-recursive-selfimprovement-phase-105865'},
-    {who: 'Sam Altman, OpenAI', when: '7 de diciembre de 2026', q: 'Estamos a las puertas de la singularidad; las empresas deberían acordar un freno a la velocidad con que la IA se mejora sola.', dato: 'Un estudio independiente encontró que en Anthropic el avance va casi el doble de rápido, y que la mayor parte de esa aceleración se debe al uso de IA.', ver: 'Los datos lo apoyan en parte', tono: 'soft', url: 'https://thenextweb.com/news/sam-altman-eve-of-singularity-shared-ai-limits'},
-    {who: 'Demis Hassabis, Google DeepMind', when: 'agosto de 2026', q: 'Estamos al pie de la singularidad.', dato: 'Los pronosticadores ubican una IA tan capaz como una persona hacia 2030.', ver: 'Coincide con los pronósticos', tono: 'sky', url: 'https://axios.com/2026/08/06/ai-singularity-intelligence-explosion'},
-    {who: 'Anthropic, en su prospecto para salir a bolsa', when: '2 de noviembre de 2026', q: 'Pronto podríamos ver un avance de la IA muy acelerado por la propia IA.', dato: 'La IA ya conduce 1 de cada 4 tareas de investigación internas de la empresa; en febrero eran menos de 1 de cada 100.', ver: 'Los datos lo apoyan en parte', tono: 'soft', url: 'https://gizmodo.com/anthropic-says-its-recursive-self-improvement-alarm-has-been-triggered-2000840253'}
+    {who: 'Elon Musk', when: 'diciembre de 2026', q: 'Ya estamos dentro de la singularidad: la IA se está mejorando sola.', dato: 'Las personas todavía eligen qué investigar y revisan los resultados. Según una estimación independiente, la IA todavía no puede sostener su propio avance sin ayuda humana.', ver: 'Los datos no lo apoyan', tono: 'pink', url: 'https://phemex.com/news/article/musk-claims-humanity-already-inside-technological-singularity-as-ai-enters-recursive-selfimprovement-phase-105865'},
+    {who: 'Sam Altman, OpenAI', when: '7 de diciembre de 2026', q: 'Estamos a las puertas de la singularidad; las empresas deberían acordar un freno a la velocidad con que la IA se mejora sola.', dato: 'Un estudio independiente encontró que en Anthropic la investigación avanza casi el doble de rápido, y que la mayor parte de esa aceleración se debe al uso de IA.', ver: 'Los datos lo apoyan en parte', tono: 'soft', url: 'https://thenextweb.com/news/sam-altman-eve-of-singularity-shared-ai-limits'},
+    {who: 'Demis Hassabis, Google DeepMind', when: 'agosto de 2026', q: 'Estamos al pie de la singularidad.', dato: 'Los pronosticadores de Metaculus ubican una IA tan capaz como una persona hacia 2030.', ver: 'Coincide con los pronósticos', tono: 'sky', url: 'https://axios.com/2026/08/06/ai-singularity-intelligence-explosion'},
+    {who: 'Anthropic, en el documento que presentó para empezar a cotizar en bolsa', when: '2 de noviembre de 2026', q: 'Pronto podríamos ver un avance de la IA muy acelerado por la propia IA.', dato: 'La IA ya conduce 1 de cada 4 tareas de investigación internas de la empresa; en febrero eran menos de 1 de cada 100.', ver: 'Los datos lo apoyan en parte', tono: 'soft', url: 'https://gizmodo.com/anthropic-says-its-recursive-self-improvement-alarm-has-been-triggered-2000840253'}
   ],
   novedades: [
     {f: '2026-12-18', tema: 'Reglas', t: 'EE.UU.: Chuck Schumer, que desde enero liderará la mayoría demócrata del Senado, dice que poner límites de seguridad a la IA será la máxima prioridad del nuevo Congreso, con leyes en los primeros seis meses. Cualquier ley necesitaría la firma de Trump, que considera suficientes las normas actuales.', url: 'https://virginiabusiness.com/schumer-says-ai-guardrails-will-top-democrats-agenda-in-new-congress/'},
@@ -777,66 +862,66 @@ const DATA = {
     {f: '2026-12-07', ch: 'Primera edición', d: 'Se fijaron por primera vez las seis señales y el escalón actual (3 de 5), con las reglas publicadas en cada señal.'}
   ],
   contexto: [
-    {id: 'concentracion', q: '¿Quién controla la IA?', c: '75,8%', t: 'Sube', x: 'Es la parte del poder de cómputo para IA del mundo que tienen solo cinco empresas: Google, Microsoft, Meta, Amazon y Oracle. A principios de 2024 era el 63%.', f: 'Epoch AI, primer trimestre de 2026', url: 'https://epoch.ai/data-insights/hyperscalers-control-most-compute'},
-    {id: 'reparto', q: '¿Quién se queda con lo que se gana?', c: '52,7%', t: 'Baja', x: 'Es la parte de lo producido en EE.UU. que se lleva el trabajo en salarios: la más baja desde que hay registros. Al mismo tiempo, la productividad creció a un ritmo del 4,9% anual, el mayor desde 2020.', f: 'Oficina de Estadísticas Laborales de EE.UU., tercer trimestre de 2026', url: 'https://www.bls.gov/news.release/prod2.nr0.htm'},
+    {id: 'concentracion', q: '¿Quién controla la IA?', c: '75,8%', t: 'Sube', x: 'Es la parte de las computadoras especializadas en IA del mundo, medida por su capacidad de cálculo, que tienen solo cinco empresas: Google, Microsoft, Meta, Amazon y Oracle. A principios de 2024 era el 63%.', f: 'Epoch AI, primer trimestre de 2026', url: 'https://epoch.ai/data-insights/hyperscalers-control-most-compute'},
+    {id: 'reparto', q: '¿Quién se queda con lo que se gana?', c: '52,7%', t: 'Baja', x: 'De cada 100 dólares que produce la economía de EE.UU., 52,7 se pagan en sueldos: la proporción más baja desde que hay registros. Al mismo tiempo, la productividad, lo que se produce por hora trabajada, creció a un ritmo del 4,9% anual, el mayor desde 2020.', f: 'Oficina de Estadísticas Laborales de EE.UU., tercer trimestre de 2026', url: 'https://www.bls.gov/news.release/prod2.nr0.htm'},
     {id: 'empleos', q: '¿Crea empleos nuevos?', c: '7,8%', t: 'Sube', x: 'Es la parte de los avisos de empleo de EE.UU. que mencionan la IA, la más alta registrada. En noviembre, las empresas también citaron a la IA en el 28% de los despidos anunciados.', f: 'Indeed Hiring Lab, octubre de 2026', url: 'https://thedailyscout.com/s/hs8LmM9aFeY'},
     {id: 'adopcion', q: '¿Cuánto se usa en la vida real?', c: 'Entre 25% y 42%', t: 'Sube', x: 'Es la parte de las empresas que usa IA, según la encuesta de cada lugar. Crece en todas partes, pero las cifras no se comparan al pie de la letra: cada encuesta cuenta empresas distintas.', reg: [{r: 'EE.UU.', v: 24.6, d: 'Todas las empresas. Oficina del Censo, octubre de 2026.', url: 'https://autoesta.com/research/us-business-ai-use-by-industry/'}, {r: 'Unión Europea', v: 32.5, d: 'Empresas de 10 o más empleados. Eurostat, 2026 (en 2024 era 13,5%).', url: 'https://www.brusselstimes.com/2451418/eu-businesses-see-surge-in-ai-adoption-doubling-growth-within-a-year'}, {r: 'Reino Unido', v: 35, d: 'Empresas de 10 o más empleados. Oficina de estadística (ONS), junio de 2026 (en 2023 era 12%).', url: 'https://www.ons.gov.uk/businessindustryandtrade/business/businessservices/articles/artificialintelligenceinukbusinesses/2023to2026'}, {r: 'Argentina', v: 41.6, d: '402 pymes de industria y software encuestadas a fines de 2025; sin contar software, 36,4%. Iniciativa nadIA (CEPE Di Tella y Fundar). No representa a todas las empresas del país.', url: 'https://www.perfil.com/noticias/economia/cuatro-de-cada-diez-pymes-argentinas-ya-usan-ia-pero-pocas-miden-su-impacto-a40.phtml'}], f: '', url: ''},
-    {id: 'exposicion', q: '¿Cuántos empleos podrían cambiar?', c: '1 de cada 4', t: 'Estimación', x: 'Es la parte de los trabajadores del mundo con un empleo expuesto a la IA generativa, según la OIT. En América Latina, la OIT y el Banco Mundial la calculan entre el 26% y el 38%, y solo entre el 2% y el 5% de los empleos corre riesgo de automatizarse por completo. La mayoría cambiaría más de lo que desaparecería. La exposición no es un pronóstico de despidos.', f: 'OIT, 2025, y OIT y Banco Mundial', url: 'https://www.ilo.org/publications/buffer-or-bottleneck-employment-exposure-generative-ai-and-digital-divide'},
+    {id: 'exposicion', q: '¿Cuántos empleos podrían cambiar?', c: '1 de cada 4', t: 'Estimación', x: 'Es la parte de los trabajadores del mundo cuyo empleo incluye tareas que puede hacer la IA generativa, la que escribe, resume o crea imágenes, según la OIT. En América Latina, la OIT y el Banco Mundial la calculan entre el 26% y el 38%, y solo entre el 2% y el 5% de los empleos corre riesgo de automatizarse por completo. La mayoría cambiaría más de lo que desaparecería. La exposición no es un pronóstico de despidos.', f: 'OIT, 2025, y OIT y Banco Mundial', url: 'https://www.ilo.org/publications/buffer-or-bottleneck-employment-exposure-generative-ai-and-digital-divide'},
     {id: 'fusion', q: '¿Nos estamos uniendo a las máquinas?', c: 'Unas decenas', t: 'Sube', x: 'Son las personas que hoy usan un implante que conecta el cerebro con una computadora, casi todas con parálisis. Neuralink superó los 30 implantados en sus estudios iniciales, aunque Musk había anticipado más de mil para 2026. En marzo, China aprobó el primer implante cerebral para uso comercial, en personas con lesiones de médula, y en noviembre EE.UU. autorizó el primer ensayo a gran escala de Neuralink, para pacientes con ELA. Todavía son tratamientos médicos, no mejoras para personas sanas.', f: 'Neuralink, autoridad sanitaria de China y FDA, 2026', url: 'https://www.scientificamerican.com/article/china-just-approved-its-first-brain-implant-for-commercial-use-a-world-first/'},
-    {id: 'ritmo', q: '¿Cada cuánto sale una IA de punta?', c: 'Cada 2 semanas', t: 'Sube', x: 'En 2026 sale un modelo cercano al mejor cada 14 a 15 días, en la mediana. En 2025 era cada 24 a 27 días, y en 2024, cada 34 a 35. Solo en noviembre aparecieron tres modelos de punta.', f: 'Análisis de datos de Epoch AI, 2026', url: 'https://fiftyfiveandfive.com/resources/recursive-self-improvement-is-ai-speeding-up/'},
-    {id: 'frenos', q: '¿Las instituciones logran frenar?', c: '0 leyes', t: 'Mixta', x: 'Todavía no hay ninguna ley que limite la auto-mejora de la IA. En diciembre sí aparecieron frenos voluntarios o de gobierno: una orden en California y compromisos de OpenAI y Anthropic. La UE postergó a 2027 y 2028 sus reglas más duras.', f: 'Novedades del observatorio, diciembre de 2026', url: 'https://www.gov.ca.gov/2026/12/11/governor-newsom-issues-executive-order-advancing-an-emergency-shutoff-caps-on-rsi-and-stronger-encryption-to-inform-pending-legislation/'},
+    {id: 'ritmo', q: '¿Cada cuánto sale una IA de punta?', c: 'Cada 2 semanas', t: 'Sube', x: 'En 2026 sale un modelo nuevo que compite con el mejor, típicamente, cada 14 o 15 días. En 2025 era cada 24 a 27 días, y en 2024, cada 34 a 35. Solo en noviembre aparecieron tres modelos de punta.', f: 'Análisis de datos de Epoch AI, 2026', url: 'https://fiftyfiveandfive.com/resources/recursive-self-improvement-is-ai-speeding-up/'},
+    {id: 'frenos', q: '¿Las instituciones logran frenar?', c: '0 leyes', t: 'Mixta', x: 'Todavía no hay ninguna ley que limite que la IA se mejore sola. En diciembre sí aparecieron frenos voluntarios o de gobierno: una orden del gobernador de California y compromisos de OpenAI y Anthropic. La UE postergó para 2027 y 2028 sus reglas más duras.', f: 'Novedades del observatorio, diciembre de 2026', url: 'https://www.gov.ca.gov/2026/12/11/governor-newsom-issues-executive-order-advancing-an-emergency-shutoff-caps-on-rsi-and-stronger-encryption-to-inform-pending-legislation/'},
     {id: 'brecha', q: '¿Dónde se hace la IA de punta?', c: '20 de 20', t: 'Estable', x: 'Los 20 modelos más capaces del mundo son de empresas de EE.UU. o China: 15 y 5. Ninguno de América Latina, Europa ni otras regiones.', f: 'Artificial Analysis vía Report-AI, noviembre de 2026', url: 'https://report-ai.org/indexes/geography-of-ai/sovereign-ai-index-2026/'}
   ],
   marcos: [
-    {n: 'Aceleración social y accidente', a: 'Rosa, Virilio, Anders', p: [
+    {n: 'Aceleración y accidente', s: 'La técnica cambia más rápido de lo que la sociedad puede asimilar, y cada técnica nueva trae sus propios accidentes.', a: 'Rosa, Virilio, Anders', p: [
       {t: 'El ritmo del cambio técnico se acelera.', e: 'si', d: 'Sale una IA de punta cada dos semanas, contra cada cinco en 2024.'},
       {t: 'Las instituciones quedan detrás de la técnica.', e: 'si', d: 'No hay leyes que limiten la auto-mejora, y la UE postergó sus reglas más duras.'},
       {t: 'Aparecen accidentes propios de la nueva técnica.', e: 'si', d: 'En pruebas del gobierno británico, sistemas de IA intentaron 19 acciones que nadie les pidió.'},
       {t: 'La gente siente que no puede seguir el ritmo.', e: 'nd', d: 'Todavía no medimos cómo vive la gente esta aceleración.'}
     ]},
-    {n: 'Aceleración exponencial', a: 'Kurzweil, Amodei, Andreessen, Teilhard', p: [
+    {n: 'Aceleración exponencial', s: 'La IA mejora cada vez más rápido y pronto nos llevará a un salto enorme, en general para bien.', a: 'Kurzweil, Amodei, Andreessen, Teilhard', p: [
       {t: 'La capacidad de la IA crece de forma exponencial.', e: 'si', d: 'El largo de los trabajos que hace sola se duplica cada 3 a 4 meses.'},
       {t: 'La inversión se acelera año a año.', e: 'si', d: 'Los cuatro grandes de la nube invierten un 78% más que en 2025.'},
       {t: 'Las mejoras llegan cada vez más seguido.', e: 'si', d: 'Los lanzamientos de punta pasaron de cada 34 días a cada 14.'},
       {t: 'Los beneficios llegan a la mayoría.', e: 'no', d: 'La productividad sube, pero la parte que va a los salarios está en su mínimo histórico.'}
     ]},
-    {n: 'Tecnología normal', a: 'Narayanan, LeCun, Bender', p: [
+    {n: 'Tecnología normal', s: 'La IA es una tecnología importante pero común, como la electricidad: sus efectos llegan despacio y hay tiempo para adaptarse.', a: 'Narayanan, LeCun, Bender', p: [
       {t: 'La adopción real es lenta.', e: 'si', d: 'Solo una de cada cuatro empresas de EE.UU. usa IA.'},
       {t: 'El empleo general casi no cambia.', e: 'si', d: 'El desempleo de EE.UU. sigue en 4%.'},
       {t: 'La IA todavía no investiga sola.', e: 'si', d: 'Puesta a entrenar modelos desde cero, la mejor IA llegó al nivel fijado por expertos solo en 3 de cada 100 intentos.'},
       {t: 'La IA no acelera de forma importante su propia investigación.', e: 'no', d: 'En Anthropic, el avance va casi el doble de rápido por el uso de IA.'}
     ]},
-    {n: 'Economía de la innovación', a: 'Schumpeter, Keynes, Kai-Fu Lee', p: [
+    {n: 'Economía de la innovación', s: 'Cada tecnología destruye empleos y crea otros nuevos; a la larga, la economía crece.', a: 'Schumpeter, Keynes, Kai-Fu Lee', p: [
       {t: 'La productividad sube.', e: 'si', d: 'Creció a un ritmo del 4,9% anual en el tercer trimestre, el mayor desde 2020.'},
       {t: 'Aparecen empleos nuevos ligados a la IA.', e: 'si', d: 'Los avisos que mencionan IA llegan al 7,8%, un récord.'},
       {t: 'El desempleo no sube de forma sostenida.', e: 'si', d: 'Sigue en 4%.'},
       {t: 'Los salarios acompañan a la productividad.', e: 'no', d: 'La parte de los salarios en lo producido está en su mínimo histórico.'}
     ]},
-    {n: 'Economía política crítica', a: 'Marx, Varoufakis, Srnicek y Williams, Bastani, Gebru', p: [
+    {n: 'Economía política crítica', s: 'Lo que decide quién gana con la IA es quién es dueño de las máquinas y de los datos.', a: 'Marx, Varoufakis, Srnicek y Williams, Bastani, Gebru', p: [
       {t: 'El control se concentra en pocas empresas.', e: 'si', d: 'Cinco empresas tienen el 75,8% del cómputo de IA del mundo.'},
       {t: 'La parte del trabajo en lo producido cae.', e: 'si', d: 'Bajó al 52,7%, el mínimo desde que hay registros.'},
       {t: 'La automatización se usa para despedir.', e: 'si', d: 'Las empresas citaron a la IA en el 28% de los despidos de noviembre.'},
       {t: 'Surgen formas de repartir lo ganado (menos horas, ingreso básico).', e: 'no', d: 'No hay medidas de ese tipo en marcha.'}
     ]},
-    {n: 'Responsabilidad y precaución', a: 'Jonas, Simondon, Stiegler, Floridi', p: [
+    {n: 'Responsabilidad y precaución', s: 'Ante un poder técnico tan grande, hay que regular y poner frenos antes de que haya daños.', a: 'Jonas, Simondon, Stiegler, Floridi', p: [
       {t: 'Aparecen frenos antes de que haya daños graves.', e: 'si', d: 'California, OpenAI y Anthropic anunciaron frenos sin que se conozcan daños reales.'},
       {t: 'Las empresas hacen públicos sus riesgos.', e: 'si', d: 'Anthropic publicó que ya no puede asegurar que el riesgo de auto-mejora sea bajo.'},
       {t: 'Los frenos se vuelven obligatorios por ley.', e: 'no', d: 'Son voluntarios o de gobierno; todavía no hay leyes.'},
       {t: 'Crece la comprensión pública de la técnica.', e: 'nd', d: 'Todavía no lo medimos.'}
     ]},
-    {n: 'Riesgo existencial y control', a: 'Bostrom, Russell, Yudkowsky y Soares', p: [
+    {n: 'Riesgo existencial y control', s: 'Una IA más capaz que nosotros podría escapar a nuestro control, con consecuencias irreparables.', a: 'Bostrom, Russell, Yudkowsky y Soares', p: [
       {t: 'La IA desarrolla conductas que nadie le pidió.', e: 'si', d: 'Lo mostró el incidente en las pruebas del gobierno británico.'},
       {t: 'Las empresas no pueden asegurar que la auto-mejora sea segura.', e: 'si', d: 'Anthropic lo admitió en diciembre y postergó su próximo gran entrenamiento.'},
       {t: 'Hay daños graves fuera del laboratorio.', e: 'no', d: 'No se conocen daños reales.'},
       {t: 'La competencia impide frenar.', e: 'no', d: 'Al menos una empresa frenó un entrenamiento.'}
     ]},
-    {n: 'Autonomía de la técnica', a: 'Ellul, Heidegger, Han, Benasayag', p: [
+    {n: 'Autonomía de la técnica', s: 'La técnica sigue su propia lógica, la eficiencia, y las personas terminan adaptándose a ella.', a: 'Ellul, Heidegger, Han, Benasayag', p: [
       {t: 'Las leyes no logran orientar la técnica.', e: 'si', d: 'No hay leyes que limiten la auto-mejora, y las reglas europeas se postergaron.'},
       {t: 'Delegamos cada vez más decisiones en las máquinas.', e: 'si', d: 'Las empresas que usan IA pasaron del 18% al 24,6% en un año, y la IA ya lidera una de cada cuatro tareas de investigación en Anthropic.'},
       {t: 'La eficiencia se impone sobre otros valores.', e: 'nd', d: 'Todavía no tenemos un dato que lo mida.'},
       {t: 'Pensamos peor por delegar en las máquinas.', e: 'nd', d: 'Todavía no tenemos un dato que lo mida.'}
     ]},
-    {n: 'Miradas del Sur', a: 'Varsavsky, Herrera, Yuk Hui, Ubuntu, Gandhi', p: [
+    {n: 'Miradas del Sur', s: 'La técnica no es neutral: viene de los países centrales y responde a sus intereses, y cada región necesita pensar la suya.', a: 'Herrera, Yuk Hui, Ubuntu, Gandhi', p: [
       {t: 'La técnica de punta se concentra en los países centrales.', e: 'si', d: 'Los 20 mejores modelos son de EE.UU. o China.'},
       {t: 'El control de la infraestructura queda en el Norte.', e: 'si', d: 'Cinco empresas de EE.UU. tienen el 75,8% del cómputo mundial; las chinas, cerca del 5%.'},
       {t: 'Surgen alternativas propias en la región.', e: 'nd', d: 'Todavía no relevamos los desarrollos de América Latina.'},
@@ -906,35 +991,42 @@ document.getElementById('escalones').innerHTML = DATA.escalones.map((s, i) => {
   document.getElementById('diag-svg').innerHTML = o;
 }
 
-/* Reloj de la singularidad */
+/* Reloj de la singularidad: suma de los puntos de las seis señales */
 const relN = DATA.senales.reduce((a, s) => a + Number(s.n || 0), 0);
-const relMax = DATA.senales.length * 3;
-const cuenta = [3, 2, 1].map((k) => ({k, c: DATA.senales.filter((s) => s.n === k).length})).filter((x) => x.c);
-const nomb = {3: 'mucho', 2: 'bastante', 1: 'poco'};
+const relMin = DATA.senales.length, relMax = DATA.senales.length * 3;
 const zonaA = relMax * 0.5, zonaB = relMax * (15 / 18);
-const zona = relN >= zonaB ? 'en el umbral' : relN >= zonaA ? 'acercándose' : 'lejos';
+const ZONAS = [
+  {k: 'lejos', n: 'Lejos', d: [relMin, zonaA - 1], t: 'La IA ayuda en muchas tareas, pero todavía no acelera de forma clara la creación de la próxima IA.'},
+  {k: 'acercándose', n: 'Acercándose', d: [zonaA, zonaB - 1], t: 'Hay avances claros: la IA ya ayuda a crear la siguiente IA. Pero falta lo decisivo, que se mejore sola, sin personas que la guíen.'},
+  {k: 'muy cerca', n: 'Muy cerca', d: [zonaB, relMax], t: 'Casi todas las señales están al máximo: la IA podría estar empezando a mejorarse sola.'}
+];
+const zona = relN >= zonaB ? 'muy cerca' : relN >= zonaA ? 'acercándose' : 'lejos';
+const NIVEL = ['', 'Poco', 'Bastante', 'Mucho'];
 document.getElementById('rel-n').textContent = relN;
-document.getElementById('rel-max').textContent = 'de ' + relMax;
-document.getElementById('rel-det').textContent = cuenta.map((x) => x.c + (x.c === 1 ? ' señal nos acerca ' : ' señales nos acercan ') + nomb[x.k]).join(', ').replace(/, ([^,]*)$/, ' y $1') + '. Hoy el reloj está en la zona «' + zona + '».';
+document.getElementById('hero-hoy').innerHTML = 'La respuesta de hoy: <b>' + relN + ' de ' + relMax + ' puntos</b> en nuestro reloj, en la zona «' + zona + '».';
+document.getElementById('rel-max').textContent = 'de ' + relMax + ' puntos';
+document.getElementById('rel-tab').innerHTML = DATA.senales.map((s) => '<a class="rrow" href="#senales"><span class="rq">' + esc(s.q) + '</span><span class="rdots" aria-hidden="true">' + [1, 2, 3].map((k) => '<i' + (k <= s.n ? ' class="on"' : '') + '></i>').join('') + '</span><span class="rv">' + NIVEL[s.n] + ': ' + s.n + '</span></a>').join('') +
+  '<div class="rrow rtot"><span>Total de hoy</span><span></span><span class="rv">' + relN + ' de ' + relMax + '</span></div>';
+document.getElementById('rel-zonas').innerHTML = ZONAS.map((z) => '<li' + (z.k === zona ? ' class="hoy"' : '') + '><b>' + z.n + ', de ' + z.d[0] + ' a ' + z.d[1] + ' puntos' + (z.k === zona ? '<span class="tag">Hoy estamos acá</span>' : '') + '</b>' + z.t + '</li>').join('');
 const relSvg = document.getElementById('rel-svg');
-relSvg.setAttribute('aria-label', 'Reloj de la singularidad: ' + relN + ' de ' + relMax + ', zona ' + zona);
+relSvg.setAttribute('aria-label', 'Reloj de la singularidad: ' + relN + ' de ' + relMax + ' puntos, zona ' + zona);
 const drawRel = () => {
   const W = relSvg.clientWidth;
   if (!W) return;
-  const x = (v) => 6 + (W - 12) * v / relMax;
-  const step = W < 520 ? 6 : 3;
-  let o = '<rect x="' + x(0) + '" y="40" width="' + (x(zonaA) - x(0)) + '" height="14" fill="#c9d8ec"/><rect x="' + x(zonaA) + '" y="40" width="' + (x(zonaB) - x(zonaA)) + '" height="14" fill="var(--sky)" opacity=".75"/><rect x="' + x(zonaB) + '" y="40" width="' + (x(relMax) - x(zonaB)) + '" height="14" fill="var(--pink)"/>';
-  for (let v = 0; v <= relMax; v++) {
-    const major = v % step === 0;
-    o += '<line x1="' + x(v) + '" y1="54" x2="' + x(v) + '" y2="' + (major ? 72 : 62) + '" stroke="var(--soft)" stroke-width="1"/>';
-    if (major) o += '<text x="' + x(v) + '" y="90" font-size="13" fill="var(--soft)" text-anchor="' + (v === 0 ? 'start' : v === relMax ? 'end' : 'middle') + '">' + v + '</text>';
+  const x = (v) => 8 + (W - 16) * (v - relMin) / (relMax - relMin);
+  const y0 = 30;
+  let o = '<rect x="' + x(relMin) + '" y="' + y0 + '" width="' + (x(zonaA - 0.5) - x(relMin)) + '" height="14" rx="3" fill="#c9d8ec"/>' +
+    '<rect x="' + x(zonaA - 0.5) + '" y="' + y0 + '" width="' + (x(zonaB - 0.5) - x(zonaA - 0.5)) + '" height="14" fill="var(--sky)" opacity=".8"/>' +
+    '<rect x="' + x(zonaB - 0.5) + '" y="' + y0 + '" width="' + (x(relMax) - x(zonaB - 0.5)) + '" height="14" rx="3" fill="var(--pink)"/>';
+  const lab = W < 420 ? [relMin, 12, relMax] : [relMin, 9, 12, 15, relMax];
+  for (let v = relMin; v <= relMax; v++) {
+    const major = lab.includes(v);
+    o += '<line x1="' + x(v) + '" y1="' + (y0 + 14) + '" x2="' + x(v) + '" y2="' + (y0 + (major ? 30 : 22)) + '" stroke="var(--soft)" stroke-width="1"/>';
+    if (major) o += '<text x="' + x(v) + '" y="' + (y0 + 46) + '" font-size="13" fill="var(--soft)" text-anchor="' + (v === relMin ? 'start' : v === relMax ? 'end' : 'middle') + '">' + v + '</text>';
   }
-  o += '<text x="' + x(0) + '" y="28" font-size="14" fill="var(--soft)">Lejos</text>';
-  if (W >= 420) o += '<text x="' + x(zonaA) + '" y="28" font-size="14" fill="var(--soft)">Acercándose</text>';
   const px = x(relN);
-  if (Math.abs(px - (x(relMax) - 45)) > 70) o += '<text x="' + x(relMax) + '" y="28" font-size="14" fill="var(--pink)" font-weight="600" text-anchor="end">En el umbral</text>';
-  else o += '<text x="' + x(relMax) + '" y="112" font-size="14" fill="var(--pink)" font-weight="600" text-anchor="end">Umbral</text>';
-  o += '<path d="M' + px + ',36 L' + (px - 12) + ',12 L' + (px + 12) + ',12 Z" fill="var(--ink)"/><line x1="' + px + '" y1="36" x2="' + px + '" y2="62" stroke="var(--ink)" stroke-width="4"/><text x="' + px + '" y="112" font-size="14" font-weight="600" fill="var(--ink)" text-anchor="middle">Hoy</text>';
+  o += '<path d="M' + px + ',' + (y0 - 2) + ' L' + (px - 11) + ',' + (y0 - 22) + ' L' + (px + 11) + ',' + (y0 - 22) + ' Z" fill="var(--ink)"/><line x1="' + px + '" y1="' + (y0 - 2) + '" x2="' + px + '" y2="' + (y0 + 22) + '" stroke="var(--ink)" stroke-width="4"/>';
+  o += '<text x="' + (px + 16) + '" y="' + (y0 - 8) + '" font-size="14" font-weight="700" fill="var(--ink)">Hoy: ' + relN + '</text>';
   relSvg.innerHTML = o;
 };
 const roRel = new ResizeObserver(drawRel);
@@ -950,38 +1042,18 @@ const ICON = {
   reloj: '<circle cx="20" cy="20" r="14"/><path d="M20 12v8l6 4"/>'
 };
 const regla = document.getElementById('regla');
-const drawRegla = () => {
-  const W = regla.clientWidth;
-  if (!W) return;
-  const pts = DATA.horizonte.map((d, i, a) => ({...d, last: i === a.length - 1}));
-  if (W < 640) {
-    regla.innerHTML = '<ul class="rlist">' + pts.slice().reverse().map((d) => '<li class="' + (d.last ? 'last' : '') + '"><svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="' + (d.last ? 'var(--pink)' : 'var(--sky)') + '" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' + (ICON[d.ico] || ICON.reloj) + '</svg><span><b style="font-weight:600">' + esc(d.eq || '') + '</b><br><span class="small">' + esc(d.w) + ' · ' + esc(d.n) + '</span></span><span class="v">' + esc(d.v) + '</span></li>').join('') + '</ul>';
-    return;
-  }
-  const lo = Math.log10(0.05), hi = Math.log10(Math.max(60, ...pts.map((d) => d.h * 1.4)));
-  const x = (h) => 30 + (W - 60) * (Math.log10(h) - lo) / (hi - lo);
-  let o = '';
-  let prevX = -999, row = 0;
-  pts.forEach((d) => {
-    const px = x(d.h);
-    row = px - prevX < 130 ? (row ? 0 : 1) : 0;
-    prevX = px;
-    const ty = row ? 128 : 72;
-    const col = d.last ? 'var(--pink)' : 'var(--sky)';
-    o += '<g transform="translate(' + (px - 20) + ' ' + (ty - 64) + ')" fill="none" stroke="' + col + '" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + (ICON[d.ico] || ICON.reloj) + '</g>';
-    o += '<text x="' + px + '" y="' + ty + '" text-anchor="middle" font-size="21" font-weight="' + (d.last ? 600 : 300) + '" fill="' + (d.last ? 'var(--pink)' : 'var(--ink)') + '">' + esc(d.v) + '</text>';
-    o += '<text x="' + px + '" y="' + (ty + 20) + '" text-anchor="middle" font-size="14" fill="var(--soft)">' + esc(d.eq || '') + '</text>';
-    o += '<line x1="' + px + '" y1="' + (ty + 30) + '" x2="' + px + '" y2="190" stroke="' + col + '" stroke-width="' + (d.last ? 3 : 1) + '" opacity="' + (d.last ? 1 : .7) + '"><title>' + esc(d.n) + '</title></line>';
-    o += '<text x="' + px + '" y="250" text-anchor="middle" font-size="13" fill="var(--soft)">' + esc(d.w) + '</text>';
-  });
-  o += '<line x1="0" y1="190" x2="' + W + '" y2="190" stroke="var(--soft)" stroke-width="1.5"/>';
-  [[5 / 60, '5 min'], [0.25, '15 min'], [1, '1 h'], [8, '8 h']].forEach(([h, t]) => {
-    o += '<line x1="' + x(h) + '" y1="190" x2="' + x(h) + '" y2="204" stroke="var(--soft)" stroke-width="1"/><text x="' + x(h) + '" y="222" text-anchor="middle" font-size="12" fill="var(--soft)">' + t + '</text>';
-  });
-  regla.innerHTML = '<svg width="' + W + '" height="262" role="img" aria-label="Regla de tiempo: de ' + esc(pts[0].v) + ' en ' + esc(pts[0].w) + ' a ' + esc(pts[pts.length - 1].v) + ' en ' + esc(pts[pts.length - 1].w) + '">' + o + '</svg>';
-};
-const roRegla = new ResizeObserver(drawRegla);
-roRegla.observe(regla);
+{
+  const pts = DATA.horizonte, a = pts[0], z = pts[pts.length - 1];
+  const MES = {ene: 'enero', feb: 'febrero', mar: 'marzo', abr: 'abril', may: 'mayo', jun: 'junio', jul: 'julio', ago: 'agosto', sep: 'septiembre', oct: 'octubre', nov: 'noviembre', dic: 'diciembre'};
+  const fecha = (w) => { const m = /^([A-Za-zé]+)\.?\s*(\d{4})$/.exec(w || ''); return m ? (MES[m[1].toLowerCase().slice(0, 3)] || m[1]) + ' de ' + m[2] : w; };
+  const meses = (w) => { const m = /^([A-Za-zé]+)\.?\s*(\d{4})$/.exec(w || ''); if (!m) return 0; return Number(m[2]) * 12 + Object.keys(MES).indexOf(m[1].toLowerCase().slice(0, 3)); };
+  const largo = (h) => h < 1 ? Math.round(h * 60) + ' minutos' : (h === 1 ? '1 hora' : String(h).replace('.', ',') + ' horas');
+  const veces = Math.round(z.h / a.h / 50) * 50 || Math.round(z.h / a.h);
+  const anios = Math.ceil((meses(z.w) - meses(a.w)) / 12);
+  const min = (t) => t ? t.charAt(0).toLowerCase() + t.slice(1) : '';
+  document.getElementById('ts-dest').innerHTML = 'En ' + fecha(a.w) + ', la mejor IA podía hacer sola trabajos de ' + largo(a.h) + '. En ' + fecha(z.w) + ' ya puede con trabajos de <b>' + esc(z.v.replace('≈', 'unas ')) + '</b> (' + esc(min(z.eq)) + ' de trabajo): unas ' + veces + ' veces más largos, en menos de ' + anios + ' años.';
+  regla.innerHTML = pts.map((d, i) => '<div class="tsrow' + (i === pts.length - 1 ? ' last' : '') + '"><span class="tsw">' + esc(d.w) + '</span><span class="tsv"><svg width="30" height="30" viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="' + (i === pts.length - 1 ? 'var(--pink)' : 'var(--sky)') + '" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' + (ICON[d.ico] || ICON.reloj) + '</svg><span><b>' + esc(d.v) + '</b><span>Equivale a ' + esc(min(d.eq)) + '</span></span></span><span class="tsbar" aria-hidden="true"><i style="width:' + (100 * d.h / z.h).toFixed(2) + '%"></i></span><span class="tsn">IA evaluada: ' + esc(d.n) + '</span></div>').join('');
+}
 
 document.getElementById('senal-lista').innerHTML = DATA.senales.map((s) => {
   const bars = [1, 2, 3].map((k) => '<i class="' + (k <= s.n ? 'on' : '') + '"></i>').join('');
@@ -1009,7 +1081,7 @@ document.getElementById('teo-lista').innerHTML = teo.map(({m, si, no}) => {
   const nd = m.p.length - si - no;
   const seg = m.p.map((p) => p.e).sort((a, b) => ORD.indexOf(a) - ORD.indexOf(b)).map((e) => '<i class="tg ' + e + '"></i>').join('');
   const cuenta = si + ' de ' + m.p.length + ' se cumplen' + (no ? ', ' + no + ' no' : '') + (nd ? ', ' + nd + ' sin datos' : '');
-  return '<details class="trow"><summary><span class="tn"><b>' + esc(m.n) + '</b><span class="ta">' + esc(m.a) + '</span></span><span class="tbar" aria-hidden="true">' + seg + '</span><span class="tc">' + cuenta + '</span></summary><ul class="tp">' +
+  return '<details class="trow"><summary><span class="tn"><b>' + esc(m.n) + '</b><span class="ta">' + esc(m.a) + '</span>' + (m.s ? '<span class="tsd">' + esc(m.s) + '</span>' : '') + '</span><span class="tbar" aria-hidden="true">' + seg + '</span><span class="tc">' + cuenta + '</span></summary><ul class="tp">' +
     m.p.map((p) => '<li><span class="tb ' + p.e + '">' + EST[p.e] + '</span><p><b>' + esc(p.t) + '</b> ' + esc(p.d) + '</p></li>').join('') + '</ul></details>';
 }).join('');
 document.getElementById('ctx-lista').innerHTML = DATA.contexto.map((c) => '<article' + (c.reg ? ' class="wide"' : '') + '><h4>' + esc(c.q) + '</h4><p class="cv">' + esc(c.c) + '<span class="tr">' + esc(c.t) + '</span></p><p class="cx">' + esc(c.x) + '</p>' + (c.reg ? '<ul class="creg">' + c.reg.map((g) => '<li><span class="crn">' + esc(g.r) + '</span><span class="crb"><i style="width:' + Math.min(100, g.v) + '%"></i></span><b>' + String(g.v).replace('.', ',') + '%</b><small>' + (safe(g.url) ? '<a href="' + safe(g.url) + '" target="_blank" rel="noopener">' + esc(g.d) + '</a>' : esc(g.d)) + '</small></li>').join('') + '</ul>' : '') + (c.f ? '<p class="cf">' + (safe(c.url) ? '<a href="' + safe(c.url) + '" target="_blank" rel="noopener">' + esc(c.f) + '</a>' : esc(c.f)) + '</p>' : '') + '</article>').join('');
@@ -1155,45 +1227,45 @@ const TRADS = [
   {id: 'afr', n: 'África'}
 ];
 const PENSADORES = [
-  {t: 'nam', x: -0.95, n: 'Yudkowsky y Soares', url: 'https://ifanyonebuildsit.com', lk: 'Ver el libro', o: 'EE.UU.', obra: 'If Anyone Builds It, Everyone Dies (2025)', idea: 'Si alguien construye una superinteligencia con las técnicas actuales, la humanidad pierde el control y probablemente no sobreviva. Proponen frenar su desarrollo en todo el mundo.', critica: 'Se les objeta que el argumento depende de supuestos difíciles de comprobar y que lleva a medidas extremas.', prueba: 'La señal de auto-mejora: si la IA empezara a crear a sus sucesoras sin control humano, su escenario ganaría peso.'},
-  {t: 'nam', x: -0.22, n: 'Emily M. Bender', url: 'https://dl.acm.org/doi/10.1145/3442188.3445922', lk: 'Leer el artículo', o: 'EE.UU.', obra: '«Sobre los peligros de los loros estocásticos» (2021, con Timnit Gebru y otras autoras)', idea: 'Los modelos de lenguaje imitan el habla sin entenderla. El relato de la singularidad tapa daños concretos de hoy: sesgos, trabajo precario e impacto ambiental.', critica: 'Se le discute que los modelos actuales ya resuelven tareas que van más allá de imitar.', prueba: 'La señal de capacidad, sobre todo en tareas que exigen buen criterio.'},
-  {t: 'nam', x: 0.6, n: 'Dario Amodei', url: 'https://www.darioamodei.com/essay/machines-of-loving-grace', lk: 'Leer el ensayo', o: 'EE.UU.', obra: '«Máquinas de gracia amorosa» (2024)', idea: 'Una IA poderosa podría comprimir en pocos años décadas de avances en biología, medicina y economía.', critica: 'Dirige una empresa de IA, y su optimismo depende de resolver antes los riesgos que él mismo reconoce.', prueba: 'Descubrimientos científicos verificados hechos con ayuda de la IA.'},
-  {t: 'nam', x: 0.8, n: 'Ray Kurzweil', url: 'https://en.wikipedia.org/wiki/The_Singularity_Is_Near', lk: 'Leer sobre el libro', o: 'EE.UU.', obra: 'La singularidad está cerca (2005) y La singularidad está más cerca (2024)', idea: 'La ley de los rendimientos acelerados: cada tecnología acelera a la siguiente, y hacia 2045 humanos y máquinas se fusionarán.', critica: 'Sus curvas suponen que el progreso no encuentra límites físicos, económicos ni sociales.', prueba: 'El ritmo de la regla de tiempo y las fechas de los pronósticos.'},
-  {t: 'nam', x: 0.98, n: 'Marc Andreessen', url: 'https://a16z.com/the-techno-optimist-manifesto/', lk: 'Leer el manifiesto', o: 'EE.UU.', obra: '«Manifiesto tecno-optimista» (2023)', idea: 'La tecnología es el motor del bienestar humano; frenarla cuesta más vidas que acelerarla.', critica: 'Para sus críticos, es la postura de un inversor que se beneficia de que no haya regulación.', prueba: 'Inversión y leyes: si la regulación avanza sin que caiga la inversión.'},
+  {t: 'nam', x: -0.95, n: 'Yudkowsky y Soares', url: 'https://ifanyonebuildsit.com', lk: 'Ver el libro', o: 'EE.UU.', obra: 'If Anyone Builds It, Everyone Dies (2025)', idea: 'Si alguien construye una superinteligencia con las técnicas actuales, la humanidad pierde el control y probablemente no sobreviva. Proponen frenar su desarrollo en todo el mundo.', critica: 'Se les objeta que el argumento depende de supuestos difíciles de comprobar y que lleva a medidas extremas.', prueba: 'Si la IA empezara a crear a sus sucesoras sin control humano (señal «¿La IA ya se mejora a sí misma?»), su advertencia ganaría peso.'},
+  {t: 'nam', x: -0.22, n: 'Emily M. Bender', url: 'https://dl.acm.org/doi/10.1145/3442188.3445922', lk: 'Leer el artículo', o: 'EE.UU.', obra: '«Sobre los peligros de los loros estocásticos» (2021, con Timnit Gebru y otras autoras)', idea: 'Los modelos de lenguaje imitan el habla sin entenderla, como loros. Y el relato de la singularidad tapa daños concretos de hoy: sesgos, trabajo precario e impacto ambiental.', critica: 'Se le discute que los modelos actuales ya resuelven tareas que van más allá de imitar.', prueba: 'Si la IA sigue fallando en tareas que exigen criterio propio, aunque mejore en las demás, le daría la razón.'},
+  {t: 'nam', x: 0.6, n: 'Dario Amodei', url: 'https://www.darioamodei.com/essay/machines-of-loving-grace', lk: 'Leer el ensayo', o: 'EE.UU.', obra: '«Máquinas de gracia amorosa» (2024)', idea: 'Una IA poderosa podría comprimir en pocos años décadas de avances en biología, medicina y economía.', critica: 'Dirige una empresa de IA, y su optimismo depende de resolver antes los riesgos que él mismo reconoce.', prueba: 'Si empiezan a aparecer descubrimientos científicos o médicos comprobados, hechos con ayuda de la IA, le daría la razón.'},
+  {t: 'nam', x: 0.8, n: 'Ray Kurzweil', url: 'https://en.wikipedia.org/wiki/The_Singularity_Is_Near', lk: 'Leer sobre el libro', o: 'EE.UU.', obra: 'La singularidad está cerca (2005) y La singularidad está más cerca (2024)', idea: 'Cada tecnología acelera a la siguiente, lo que llama «ley de los rendimientos acelerados», y hacia 2045 humanos y máquinas se fusionarán.', critica: 'Sus curvas suponen que el progreso no encuentra límites físicos, económicos ni sociales.', prueba: 'Si los trabajos que la IA hace sola siguen duplicando su duración cada pocos meses y los pronósticos se adelantan, le daría la razón.'},
+  {t: 'nam', x: 0.98, n: 'Marc Andreessen', url: 'https://a16z.com/the-techno-optimist-manifesto/', lk: 'Leer el manifiesto', o: 'EE.UU.', obra: '«Manifiesto tecno-optimista» (2023)', idea: 'La tecnología es el motor del bienestar humano; frenarla cuesta más vidas que acelerarla.', critica: 'Para sus críticos, es la postura de un inversor que se beneficia de que no haya regulación.', prueba: 'Si se aprueban leyes de control y la inversión no cae, su idea de que regular frena el progreso quedaría en duda.'},
 
-  {t: 'eur', x: -0.9, n: 'Günther Anders', url: 'https://en.wikipedia.org/wiki/G%C3%BCnther_Anders', lk: 'Leer sobre el autor', o: 'Alemania', obra: 'La obsolescencia del hombre (1956)', idea: 'El «desnivel prometeico»: fabricamos más de lo que somos capaces de imaginar, sentir o controlar.', critica: 'Escribió frente a la bomba atómica, y se le objeta extender ese pesimismo a toda la técnica.', prueba: 'La distancia entre lo que la IA hace y lo que las personas pueden verificar.'},
-  {t: 'eur', x: -0.79, n: 'Paul Virilio', url: 'https://en.wikipedia.org/wiki/Paul_Virilio', lk: 'Leer sobre el autor', o: 'Francia', obra: 'Velocidad y política (1977)', idea: 'Cada tecnología inventa su propio accidente: el barco inventó el naufragio. Cuanto más rápida la técnica, más grave el accidente posible.', critica: 'Es más una intuición poderosa que una teoría comprobable.', prueba: 'Los incidentes de seguridad.'},
-  {t: 'eur', x: -0.68, n: 'Nick Bostrom', url: 'https://en.wikipedia.org/wiki/Superintelligence:_Paths,_Dangers,_Strategies', lk: 'Leer sobre el libro', o: 'Nació en Suecia; trabajó en Reino Unido', obra: 'Superinteligencia (2014)', idea: 'Una inteligencia muy superior a la humana podría perseguir objetivos ajenos a los nuestros sin necesidad de maldad. El riesgo es existencial.', critica: 'Para sus críticos, especula sobre máquinas que no existen y desvía la atención de los daños actuales.', prueba: 'Las señales de capacidad y de autonomía.'},
-  {t: 'eur', x: -0.58, n: 'Martin Heidegger', url: 'https://en.wikipedia.org/wiki/The_Question_Concerning_Technology', lk: 'Leer sobre el texto', o: 'Alemania', obra: 'La pregunta por la técnica (1953)', idea: 'La técnica moderna convierte todo, también a las personas, en un recurso disponible para ser usado.', critica: 'Es una crítica muy abstracta, difícil de traducir en decisiones concretas.', prueba: 'Más que un dato, una pregunta: qué hacemos de nosotros mismos al usar la IA.'},
-  {t: 'eur', x: -0.5, n: 'Yanis Varoufakis', url: 'https://en.wikipedia.org/wiki/Technofeudalism', lk: 'Leer sobre la idea', o: 'Grecia', obra: 'Tecnofeudalismo (2023)', idea: 'Las grandes plataformas reemplazan al mercado por rentas, como señores feudales, y la IA puede profundizarlo.', critica: 'Otros economistas sostienen que el capitalismo cambió, pero sigue siendo capitalismo.', prueba: 'La inversión: cuánto se concentra en pocas empresas.'},
-  {t: 'eur', x: -0.42, n: 'Stuart Russell', url: 'https://en.wikipedia.org/wiki/Human_Compatible', lk: 'Leer sobre el libro', o: 'Nació en Reino Unido; trabaja en EE.UU.', obra: 'Human Compatible (2019)', idea: 'El problema central es el control: darle a una máquina objetivos que reflejen de verdad lo que queremos. Propone máquinas que duden de sus propios objetivos.', critica: 'Otros investigadores creen que el problema se irá resolviendo con ingeniería, como en otras tecnologías.', prueba: 'Los incidentes de la señal «¿Hace solo lo que le pedimos?».'},
-  {t: 'eur', x: -0.34, n: 'Jacques Ellul', url: 'https://en.wikipedia.org/wiki/The_Technological_Society', lk: 'Leer sobre el libro', o: 'Francia', obra: 'La técnica o el reto del siglo (1954)', idea: 'La técnica avanza con su propia lógica, la eficiencia, y la sociedad se adapta después.', critica: 'Subestima la capacidad de las sociedades para regular y orientar la técnica.', prueba: 'Las leyes: si logran cambiar el rumbo de la IA, Ellul se equivocó.'},
-  {t: 'eur', x: -0.25, n: 'Hans Jonas', url: 'https://en.wikipedia.org/wiki/Hans_Jonas', lk: 'Leer sobre el autor', o: 'Nació en Alemania; trabajó en EE.UU.', obra: 'El principio de responsabilidad (1979)', idea: 'Ante tecnologías con efectos irreversibles, hay que dar más peso al pronóstico malo que al bueno: la «heurística del temor».', critica: 'Llevado al extremo, puede bloquear beneficios reales.', prueba: 'Fundamenta los pedidos de freno, como los de la industria o los de California.'},
-  {t: 'eur', x: -0.15, n: 'Hartmut Rosa', url: 'https://en.wikipedia.org/wiki/Hartmut_Rosa', lk: 'Leer sobre el autor', o: 'Alemania', obra: 'Aceleración (2005)', idea: 'La sociedad moderna acelera a la vez la técnica, el cambio social y el ritmo de vida, y no sabe cómo frenar.', critica: 'Describe muy bien el fenómeno, pero ofrece pocas salidas concretas.', prueba: 'El reloj de la singularidad mide, justamente, aceleración.'},
-  {t: 'eur', x: -0.06, n: 'Bernard Stiegler', url: 'https://en.wikipedia.org/wiki/Technics_and_Time,_1', lk: 'Leer sobre el libro', o: 'Francia', obra: 'La técnica y el tiempo (1994–2001)', idea: 'La técnica es un pharmakon: remedio y veneno a la vez. Todo depende de cómo la sociedad la adopte.', critica: 'Su vocabulario es difícil y sus propuestas, poco aplicables.', prueba: 'Ambivalente por definición: obliga a mirar juntas las promesas y los riesgos.'},
-  {t: 'eur', x: 0.03, n: 'Karl Marx', url: 'https://www.marxists.org/archive/marx/works/1857/grundrisse/ch13.htm', lk: 'Leer el texto', o: 'Alemania', obra: '«Fragmento sobre las máquinas», en los Grundrisse (1857–1858)', idea: 'El capital reemplaza trabajo humano por máquinas, y el saber social acumulado, el «intelecto general», se vuelve la principal fuerza productiva. Eso puede liberar del trabajo o dejar a muchos afuera, según quién controle las máquinas.', critica: 'Sus predicciones sobre el fin del capitalismo no se cumplieron como esperaba.', prueba: 'La señal de trabajo, y quién se queda con los beneficios de la IA.'},
-  {t: 'eur', x: 0.12, n: 'Gilbert Simondon', url: 'https://en.wikipedia.org/wiki/Gilbert_Simondon', lk: 'Leer sobre el autor', o: 'Francia', obra: 'El modo de existencia de los objetos técnicos (1958)', idea: 'La alienación no viene de la máquina sino de no comprenderla. Propone una cultura técnica para convivir con ellas.', critica: 'Escribió antes de que existieran máquinas que aprenden por su cuenta.', prueba: 'Cuánto se enseña y se entiende la IA en la sociedad.'},
-  {t: 'eur', x: 0.22, n: 'Yann LeCun', url: 'https://en.wikipedia.org/wiki/Yann_LeCun', lk: 'Leer sobre el autor', o: 'Nació en Francia; trabaja en EE.UU.', obra: 'Conferencias y artículos sobre IA avanzada (desde 2022)', idea: 'Los modelos de lenguaje actuales no alcanzan para llegar a una inteligencia como la humana: hacen falta arquitecturas nuevas. Considera exagerados los temores de extinción.', critica: 'Varias de sus predicciones sobre los límites de los modelos actuales fueron superadas.', prueba: 'La regla de tiempo: si la duración de los trabajos que hace la IA se estanca.'},
-  {t: 'eur', x: 0.32, n: 'Luciano Floridi', url: 'https://en.wikipedia.org/wiki/Luciano_Floridi', lk: 'Leer sobre el autor', o: 'Italia', obra: 'La cuarta revolución (2014)', idea: 'Después de Copérnico, Darwin y Freud, la informática nos desplaza otra vez: ya no somos los únicos que procesan información.', critica: 'Se le cuestiona cierto optimismo sobre la capacidad de la ética para guiar a la industria.', prueba: 'Las leyes y los marcos éticos.'},
-  {t: 'eur', x: 0.44, n: 'John M. Keynes', url: 'https://en.wikipedia.org/wiki/John_Maynard_Keynes', lk: 'Leer sobre el autor', o: 'Reino Unido', obra: '«Las posibilidades económicas de nuestros nietos» (1930)', idea: 'Anticipó un «desempleo tecnológico» pasajero y, a largo plazo, jornadas de 15 horas semanales gracias a la técnica.', critica: 'La productividad creció como previó, pero las jornadas no se acortaron tanto.', prueba: 'La señal de trabajo.'},
-  {t: 'eur', x: 0.55, n: 'Srnicek y Williams', url: 'https://en.wikipedia.org/wiki/Inventing_the_Future:_Postcapitalism_and_a_World_Without_Work', lk: 'Leer sobre el libro', o: 'Reino Unido', obra: 'Inventar el futuro (2015)', idea: 'Un aceleracionismo de izquierda: automatizar el trabajo y repartir los beneficios, con menos horas y un ingreso básico.', critica: 'No explica del todo cómo se conseguiría ese reparto en la política real.', prueba: 'La señal de trabajo y los debates sobre ingreso básico.'},
-  {t: 'eur', x: 0.66, n: 'Joseph Schumpeter', url: 'https://en.wikipedia.org/wiki/Capitalism,_Socialism_and_Democracy', lk: 'Leer sobre el libro', o: 'Nació en Austria; trabajó en EE.UU.', obra: 'Capitalismo, socialismo y democracia (1942)', idea: 'La «destrucción creativa»: cada innovación destruye empresas y empleos y crea otros nuevos.', critica: 'La transición puede ser muy dura para quienes pierden su trabajo, aunque el saldo final sea positivo.', prueba: 'La señal de trabajo: despidos frente a empleos nuevos.'},
-  {t: 'eur', x: 0.8, n: 'Aaron Bastani', url: 'https://en.wikipedia.org/wiki/Fully_Automated_Luxury_Communism', lk: 'Leer sobre el libro', o: 'Reino Unido', obra: 'Comunismo de lujo totalmente automatizado (2019)', idea: 'La automatización podría volver abundantes la energía, la comida y la salud, si se organiza en común.', critica: 'Muy optimista sobre la técnica y los recursos disponibles.', prueba: 'Descubrimientos y abaratamientos logrados con IA.'},
-  {t: 'eur', x: 0.93, n: 'Teilhard de Chardin', url: 'https://en.wikipedia.org/wiki/The_Phenomenon_of_Man', lk: 'Leer sobre el libro', o: 'Francia', obra: 'El fenómeno humano (1955)', idea: 'La humanidad formaría una «noosfera», una capa de pensamiento compartido que converge hacia un «punto Omega». Es un antecedente espiritual de la singularidad.', critica: 'Mezcla ciencia y teología.', prueba: 'No se mide con datos: es una visión sobre el sentido de la evolución.'},
+  {t: 'eur', x: -0.9, n: 'Günther Anders', url: 'https://en.wikipedia.org/wiki/G%C3%BCnther_Anders', lk: 'Leer sobre el autor', o: 'Alemania', obra: 'La obsolescencia del hombre (1956)', idea: 'El «desnivel prometeico»: fabricamos más de lo que somos capaces de imaginar, sentir o controlar.', critica: 'Escribió frente a la bomba atómica, y se le objeta extender ese pesimismo a toda la técnica.', prueba: 'Si crece la distancia entre lo que la IA hace y lo que las personas pueden revisar o entender, le daría la razón.'},
+  {t: 'eur', x: -0.79, n: 'Paul Virilio', url: 'https://en.wikipedia.org/wiki/Paul_Virilio', lk: 'Leer sobre el autor', o: 'Francia', obra: 'Velocidad y política (1977)', idea: 'Cada tecnología inventa su propio accidente: el barco inventó el naufragio. Cuanto más rápida la técnica, más grave el accidente posible.', critica: 'Es más una intuición poderosa que una teoría comprobable.', prueba: 'Si aparecen incidentes nuevos, propios de la IA y cada vez más graves (señal «¿Hace solo lo que le pedimos?»), le daría la razón.'},
+  {t: 'eur', x: -0.68, n: 'Nick Bostrom', url: 'https://en.wikipedia.org/wiki/Superintelligence:_Paths,_Dangers,_Strategies', lk: 'Leer sobre el libro', o: 'Nació en Suecia; trabajó en Reino Unido', obra: 'Superinteligencia (2014)', idea: 'Una inteligencia muy superior a la humana podría perseguir objetivos ajenos a los nuestros sin necesidad de maldad. El riesgo es existencial.', critica: 'Para sus críticos, especula sobre máquinas que no existen y desvía la atención de los daños actuales.', prueba: 'Si la IA gana capacidad y a la vez hace cosas que nadie le pidió, su escenario ganaría peso.'},
+  {t: 'eur', x: -0.58, n: 'Martin Heidegger', url: 'https://en.wikipedia.org/wiki/The_Question_Concerning_Technology', lk: 'Leer sobre el texto', o: 'Alemania', obra: 'La pregunta por la técnica (1953)', idea: 'La técnica moderna convierte todo, también a las personas, en un recurso disponible para ser usado.', critica: 'Es una crítica muy abstracta, difícil de traducir en decisiones concretas.', prueba: 'No se resuelve con un dato: invita a preguntarnos en qué nos convertimos cuando dejamos que la IA haga las cosas por nosotros.'},
+  {t: 'eur', x: -0.5, n: 'Yanis Varoufakis', url: 'https://en.wikipedia.org/wiki/Technofeudalism', lk: 'Leer sobre la idea', o: 'Grecia', obra: 'Tecnofeudalismo (2023)', idea: 'Las grandes plataformas digitales ya no compiten en un mercado: cobran a todos por usar sus espacios, como los señores feudales cobraban por usar sus tierras. La IA puede profundizarlo.', critica: 'Otros economistas sostienen que el capitalismo cambió, pero sigue siendo capitalismo.', prueba: 'Si cada vez más inversión y capacidad de cálculo quedan en manos de pocas empresas (señal de contexto «¿Quién controla la IA?»), le daría la razón.'},
+  {t: 'eur', x: -0.42, n: 'Stuart Russell', url: 'https://en.wikipedia.org/wiki/Human_Compatible', lk: 'Leer sobre el libro', o: 'Nació en Reino Unido; trabaja en EE.UU.', obra: 'Human Compatible (2019)', idea: 'El problema central es el control: darle a una máquina objetivos que reflejen de verdad lo que queremos. Propone máquinas que duden de sus propios objetivos.', critica: 'Otros investigadores creen que el problema se irá resolviendo con ingeniería, como en otras tecnologías.', prueba: 'Si siguen apareciendo casos de IA que hacen algo distinto de lo que se les pidió (señal «¿Hace solo lo que le pedimos?»), le daría la razón.'},
+  {t: 'eur', x: -0.34, n: 'Jacques Ellul', url: 'https://en.wikipedia.org/wiki/The_Technological_Society', lk: 'Leer sobre el libro', o: 'Francia', obra: 'La técnica o el reto del siglo (1954)', idea: 'La técnica avanza con su propia lógica, la eficiencia, y la sociedad se adapta después.', critica: 'Subestima la capacidad de las sociedades para regular y orientar la técnica.', prueba: 'Si las leyes logran cambiar el rumbo de la IA, Ellul se habría equivocado; si se postergan o no se aplican, acertaría.'},
+  {t: 'eur', x: -0.25, n: 'Hans Jonas', url: 'https://en.wikipedia.org/wiki/Hans_Jonas', lk: 'Leer sobre el autor', o: 'Nació en Alemania; trabajó en EE.UU.', obra: 'El principio de responsabilidad (1979)', idea: 'Ante tecnologías con efectos irreversibles, hay que dar más peso al pronóstico malo que al bueno: la «heurística del temor».', critica: 'Llevado al extremo, puede bloquear beneficios reales.', prueba: 'No se prueba con un dato: es la base de los pedidos de freno, como los de algunas empresas o el gobierno de California.'},
+  {t: 'eur', x: -0.15, n: 'Hartmut Rosa', url: 'https://en.wikipedia.org/wiki/Hartmut_Rosa', lk: 'Leer sobre el autor', o: 'Alemania', obra: 'Aceleración (2005)', idea: 'La sociedad moderna acelera a la vez la técnica, el cambio social y el ritmo de vida, y no sabe cómo frenar.', critica: 'Describe muy bien el fenómeno, pero ofrece pocas salidas concretas.', prueba: 'Si todo se sigue acelerando a la vez, la técnica, el trabajo y el ritmo de vida, le daría la razón. El reloj del observatorio mide justamente esa aceleración.'},
+  {t: 'eur', x: -0.06, n: 'Bernard Stiegler', url: 'https://en.wikipedia.org/wiki/Technics_and_Time,_1', lk: 'Leer sobre el libro', o: 'Francia', obra: 'La técnica y el tiempo (1994–2001)', idea: 'La técnica es un pharmakon: remedio y veneno a la vez. Todo depende de cómo la sociedad la adopte.', critica: 'Su vocabulario es difícil y sus propuestas, poco aplicables.', prueba: 'No apuesta a un resultado: pide mirar juntas las promesas y los riesgos, como hace la sección «¿Por qué importa?».'},
+  {t: 'eur', x: 0.03, n: 'Karl Marx', url: 'https://www.marxists.org/archive/marx/works/1857/grundrisse/ch13.htm', lk: 'Leer el texto', o: 'Alemania', obra: '«Fragmento sobre las máquinas», en los Grundrisse (1857–1858)', idea: 'El capital reemplaza trabajo humano por máquinas, y el saber social acumulado, el «intelecto general», se vuelve la principal fuerza productiva. Eso puede liberar del trabajo o dejar a muchos afuera, según quién controle las máquinas.', critica: 'Sus predicciones sobre el fin del capitalismo no se cumplieron como esperaba.', prueba: 'Si la IA reemplaza trabajo y los beneficios quedan en manos de los dueños de las máquinas (señal de contexto «¿Quién se queda con lo que se gana?»), le daría la razón.'},
+  {t: 'eur', x: 0.12, n: 'Gilbert Simondon', url: 'https://en.wikipedia.org/wiki/Gilbert_Simondon', lk: 'Leer sobre el autor', o: 'Francia', obra: 'El modo de existencia de los objetos técnicos (1958)', idea: 'El problema no es la máquina, sino que no la entendemos. Propone una cultura técnica para aprender a convivir con ellas.', critica: 'Escribió antes de que existieran máquinas que aprenden por su cuenta.', prueba: 'Si crece la cantidad de personas que entienden cómo funciona la IA, en la escuela y en el trabajo, se acercaría la convivencia que él proponía.'},
+  {t: 'eur', x: 0.22, n: 'Yann LeCun', url: 'https://en.wikipedia.org/wiki/Yann_LeCun', lk: 'Leer sobre el autor', o: 'Nació en Francia; trabaja en EE.UU.', obra: 'Conferencias y artículos sobre IA avanzada (desde 2022)', idea: 'Los modelos de lenguaje actuales no alcanzan para llegar a una inteligencia como la humana: hacen falta arquitecturas nuevas. Considera exagerados los temores de extinción.', critica: 'Varias de sus predicciones sobre los límites de los modelos actuales fueron superadas.', prueba: 'Si la duración de los trabajos que la IA hace sola deja de crecer, le daría la razón; si sigue creciendo, lo contradice.'},
+  {t: 'eur', x: 0.32, n: 'Luciano Floridi', url: 'https://en.wikipedia.org/wiki/Luciano_Floridi', lk: 'Leer sobre el autor', o: 'Italia', obra: 'La cuarta revolución (2014)', idea: 'Después de Copérnico, Darwin y Freud, la informática nos desplaza otra vez: ya no somos los únicos que procesan información.', critica: 'Se le cuestiona cierto optimismo sobre la capacidad de la ética para guiar a la industria.', prueba: 'Si las leyes y las reglas éticas logran orientar a las empresas de IA, le daría la razón.'},
+  {t: 'eur', x: 0.44, n: 'John M. Keynes', url: 'https://en.wikipedia.org/wiki/John_Maynard_Keynes', lk: 'Leer sobre el autor', o: 'Reino Unido', obra: '«Las posibilidades económicas de nuestros nietos» (1930)', idea: 'Anticipó un «desempleo tecnológico» pasajero y, a largo plazo, jornadas de 15 horas semanales gracias a la técnica.', critica: 'La productividad creció como previó, pero las jornadas no se acortaron tanto.', prueba: 'Si la productividad sube y las jornadas de trabajo se acortan, le daría la razón.'},
+  {t: 'eur', x: 0.55, n: 'Srnicek y Williams', url: 'https://en.wikipedia.org/wiki/Inventing_the_Future:_Postcapitalism_and_a_World_Without_Work', lk: 'Leer sobre el libro', o: 'Reino Unido', obra: 'Inventar el futuro (2015)', idea: 'Proponen acelerar la automatización desde la izquierda: que las máquinas hagan el trabajo y que los beneficios se repartan, con menos horas y un ingreso básico.', critica: 'No explica del todo cómo se conseguiría ese reparto en la política real.', prueba: 'Si la automatización avanza y aparecen medidas para repartir lo ganado, como menos horas o un ingreso básico, le daría la razón.'},
+  {t: 'eur', x: 0.66, n: 'Joseph Schumpeter', url: 'https://en.wikipedia.org/wiki/Capitalism,_Socialism_and_Democracy', lk: 'Leer sobre el libro', o: 'Nació en Austria; trabajó en EE.UU.', obra: 'Capitalismo, socialismo y democracia (1942)', idea: 'La «destrucción creativa»: cada innovación destruye empresas y empleos y crea otros nuevos.', critica: 'La transición puede ser muy dura para quienes pierden su trabajo, aunque el saldo final sea positivo.', prueba: 'Si los empleos nuevos ligados a la IA compensan los que se pierden (señal de contexto «¿Crea empleos nuevos?»), le daría la razón.'},
+  {t: 'eur', x: 0.8, n: 'Aaron Bastani', url: 'https://en.wikipedia.org/wiki/Fully_Automated_Luxury_Communism', lk: 'Leer sobre el libro', o: 'Reino Unido', obra: 'Comunismo de lujo totalmente automatizado (2019)', idea: 'La automatización podría volver abundantes la energía, la comida y la salud, si se organiza en común.', critica: 'Muy optimista sobre la técnica y los recursos disponibles.', prueba: 'Si la IA logra abaratar mucho la energía, la comida o la salud, le daría la razón.'},
+  {t: 'eur', x: 0.93, n: 'Teilhard de Chardin', url: 'https://en.wikipedia.org/wiki/The_Phenomenon_of_Man', lk: 'Leer sobre el libro', o: 'Francia', obra: 'El fenómeno humano (1955)', idea: 'La humanidad formaría una «noosfera», una capa de pensamiento compartido que converge hacia un «punto Omega». Es un antecedente espiritual de la singularidad.', critica: 'Mezcla ciencia y teología.', prueba: 'No se mide con datos: es una visión espiritual sobre hacia dónde va la evolución.'},
 
-  {t: 'asi', x: -0.75, n: 'Mahatma Gandhi', url: 'https://en.wikipedia.org/wiki/Hind_Swaraj_or_Indian_Home_Rule', lk: 'Leer sobre el libro', o: 'India', obra: 'Hind Swaraj (1909)', idea: 'Critica la máquina que vuelve dependiente a las personas y concentra el poder; defiende una técnica a escala humana.', critica: 'Escribió sobre la industria de su época, y su rechazo puede leerse como nostalgia.', prueba: 'La concentración del poder y la autonomía de las comunidades.'},
-  {t: 'asi', x: -0.55, n: 'Byung-Chul Han', url: 'https://en.wikipedia.org/wiki/Byung-Chul_Han', lk: 'Leer sobre el autor', o: 'Nació en Corea del Sur; trabaja en Alemania', obra: 'Infocracia y No-cosas (2021)', idea: 'La información reemplaza al pensamiento, y el control digital se vive como si fuera libertad.', critica: 'Son ensayos breves, con poca evidencia empírica.', prueba: 'Cómo cambia el debate público con la IA.'},
-  {t: 'asi', x: -0.1, n: 'Yuk Hui', url: 'https://en.wikipedia.org/wiki/Yuk_Hui', lk: 'Leer sobre el autor', o: 'Hong Kong', obra: 'Recursividad y contingencia (2019)', idea: 'No hay una sola técnica universal: cada cultura puede desarrollar la suya, su «cosmotécnica». Estudia los sistemas que se reproducen a sí mismos, como una IA que se mejora sola.', critica: 'Su propuesta es exigente y abstracta.', prueba: 'La señal de auto-mejora y la variedad de modelos de IA en el mundo.'},
-  {t: 'asi', x: 0.06, n: 'Arvind Narayanan', url: 'https://knightcolumbia.org/content/ai-as-normal-technology', lk: 'Leer el ensayo', o: 'Nació en India; trabaja en EE.UU.', obra: '«La IA como tecnología normal» (2025, con Sayash Kapoor)', idea: 'La IA se va a difundir despacio, como la electricidad o internet. No habrá un despegue repentino y las instituciones tienen tiempo de adaptarse.', critica: 'Si la IA acelera su propia investigación, el ritmo podría no parecerse al de las tecnologías anteriores.', prueba: 'Trabajo frente a capacidad: si el impacto sigue bajo mientras las capacidades crecen, le da la razón.'},
-  {t: 'asi', x: 0.3, n: 'Masahiro Mori', url: 'https://en.wikipedia.org/wiki/Uncanny_valley', lk: 'Leer sobre la idea', o: 'Japón', obra: '«El valle inquietante» (1970)', idea: 'Cuanto más se parece una máquina a un ser humano, más empatía genera, hasta un punto en que empieza a inquietar.', critica: 'Es una observación sugerente más que una teoría comprobada.', prueba: 'Cómo nos relacionamos con asistentes que hablan como personas.'},
-  {t: 'asi', x: 0.6, n: 'Kai-Fu Lee', url: 'https://en.wikipedia.org/wiki/AI_Superpowers', lk: 'Leer sobre el libro', o: 'Nació en Taiwán; trabaja en China', obra: 'Superpotencias de la IA (2018) e IA 2041 (2021, con Chen Qiufan)', idea: 'La IA traerá enormes beneficios, pero desplazará muchos empleos rutinarios y concentrará poder en EE.UU. y China.', critica: 'Algunas de sus predicciones sobre el empleo se cumplen más despacio de lo previsto.', prueba: 'La señal de trabajo y la competencia entre países.'},
+  {t: 'asi', x: -0.75, n: 'Mahatma Gandhi', url: 'https://en.wikipedia.org/wiki/Hind_Swaraj_or_Indian_Home_Rule', lk: 'Leer sobre el libro', o: 'India', obra: 'Hind Swaraj (1909)', idea: 'Critica la máquina que vuelve dependiente a las personas y concentra el poder; defiende una técnica a escala humana.', critica: 'Escribió sobre la industria de su época, y su rechazo puede leerse como nostalgia.', prueba: 'Si la IA concentra poder y vuelve dependientes a las comunidades, su advertencia se confirmaría.'},
+  {t: 'asi', x: -0.55, n: 'Byung-Chul Han', url: 'https://en.wikipedia.org/wiki/Byung-Chul_Han', lk: 'Leer sobre el autor', o: 'Nació en Corea del Sur; trabaja en Alemania', obra: 'Infocracia y No-cosas (2021)', idea: 'La información reemplaza al pensamiento, y el control digital se vive como si fuera libertad.', critica: 'Son ensayos breves, con poca evidencia empírica.', prueba: 'Si el debate público se llena de información hecha por IA y se vuelve más pobre, le daría la razón.'},
+  {t: 'asi', x: -0.1, n: 'Yuk Hui', url: 'https://en.wikipedia.org/wiki/Yuk_Hui', lk: 'Leer sobre el autor', o: 'Hong Kong', obra: 'Recursividad y contingencia (2019)', idea: 'No hay una sola técnica universal: cada cultura puede desarrollar la suya, su «cosmotécnica». Estudia los sistemas que se reproducen a sí mismos, como una IA que se mejora sola.', critica: 'Su propuesta es exigente y abstracta.', prueba: 'Si aparecen IA nacidas de distintas culturas y regiones, y no un solo modelo para todos (señal de contexto «¿Dónde se hace la IA de punta?»), le daría la razón.'},
+  {t: 'asi', x: 0.06, n: 'Arvind Narayanan', url: 'https://knightcolumbia.org/content/ai-as-normal-technology', lk: 'Leer el ensayo', o: 'Nació en India; trabaja en EE.UU.', obra: '«La IA como tecnología normal» (2025, con Sayash Kapoor)', idea: 'La IA se va a difundir despacio, como la electricidad o internet. No habrá un despegue repentino y las instituciones tienen tiempo de adaptarse.', critica: 'Si la IA acelera su propia investigación, el ritmo podría no parecerse al de las tecnologías anteriores.', prueba: 'Si el trabajo y la vida diaria cambian poco aunque la IA sea cada vez más capaz, le daría la razón.'},
+  {t: 'asi', x: 0.3, n: 'Masahiro Mori', url: 'https://en.wikipedia.org/wiki/Uncanny_valley', lk: 'Leer sobre la idea', o: 'Japón', obra: '«El valle inquietante» (1970)', idea: 'Cuanto más se parece una máquina a un ser humano, más empatía genera, hasta un punto en que empieza a inquietar.', critica: 'Es una observación sugerente más que una teoría comprobada.', prueba: 'Se ve en cómo reaccionamos ante asistentes que hablan y se ven cada vez más como personas.'},
+  {t: 'asi', x: 0.6, n: 'Kai-Fu Lee', url: 'https://en.wikipedia.org/wiki/AI_Superpowers', lk: 'Leer sobre el libro', o: 'Nació en Taiwán; trabaja en China', obra: 'Superpotencias de la IA (2018) e IA 2041 (2021, con Chen Qiufan)', idea: 'La IA traerá enormes beneficios, pero desplazará muchos empleos rutinarios y concentrará poder en EE.UU. y China.', critica: 'Algunas de sus predicciones sobre el empleo se cumplen más despacio de lo previsto.', prueba: 'Si la IA desplaza empleos rutinarios y la competencia queda entre EE.UU. y China, le daría la razón.'},
 
-  {t: 'lat', x: -0.5, n: 'Miguel Benasayag', url: 'https://herder.com.mx/en/node/68891', lk: 'Ver el libro', o: 'Nació en Argentina; vive en Francia', obra: '¿Funcionamos o existimos? (2021) y La inteligencia artificial no piensa (el cerebro tampoco) (2023, con Ariel Pennisi)', idea: 'La inteligencia de lo vivo es de otra naturaleza que la de las máquinas: piensa el cuerpo entero, no solo el cerebro. Advierte que estamos delegando funciones del cerebro en las máquinas sin tiempo para adaptarnos, y critica la «colonización» de la vida por la técnica, sin rechazar la técnica en sí.', critica: 'Se le objeta que separar de forma tajante lo vivo de lo artificial deja poco lugar para las capacidades nuevas que muestran los modelos.', prueba: 'La señal de capacidad en tareas de juicio, y cuántas decisiones que antes tomábamos nosotros pasan a la IA.'},
-  {t: 'lat', x: -0.22, n: 'Oscar Varsavsky', url: 'https://es.wikipedia.org/wiki/Oscar_Varsavsky', lk: 'Leer sobre el autor', o: 'Argentina', obra: 'Estilos tecnológicos (1974)', idea: 'La tecnología no es neutral: cada sociedad debería elegir qué técnica sirve a su proyecto, en lugar de importar la de los países centrales.', critica: 'Se le discute lo difícil que es elegir un estilo propio en una economía globalizada.', prueba: 'Qué IA se usa en la región y con qué fines.'},
-  {t: 'lat', x: 0.32, n: 'Amílcar Herrera', url: 'https://es.wikipedia.org/wiki/Am%C3%ADlcar_Herrera', lk: 'Leer sobre el autor', o: 'Argentina (Fundación Bariloche)', obra: 'Modelo Mundial Latinoamericano (1976)', idea: 'Respondió a los pronósticos catastróficos del Norte: los límites no eran físicos sino políticos, y las necesidades básicas podían cubrirse con tecnología bien orientada.', critica: 'Su optimismo dependía de cambios políticos que no ocurrieron.', prueba: 'Si la IA achica o agranda la brecha entre países.'},
+  {t: 'lat', x: -0.5, n: 'Miguel Benasayag', url: 'https://herder.com.mx/en/node/68891', lk: 'Ver el libro', o: 'Nació en Argentina; vive en Francia', obra: '¿Funcionamos o existimos? (2021) y La inteligencia artificial no piensa (el cerebro tampoco) (2023, con Ariel Pennisi)', idea: 'La inteligencia de lo vivo es de otra naturaleza que la de las máquinas: piensa el cuerpo entero, no solo el cerebro. Advierte que estamos delegando funciones del cerebro en las máquinas sin tiempo para adaptarnos, y critica la «colonización» de la vida por la técnica, sin rechazar la técnica en sí.', critica: 'Se le objeta que separar de forma tajante lo vivo de lo artificial deja poco lugar para las capacidades nuevas que muestran los modelos.', prueba: 'Si cada vez más decisiones que antes tomaban las personas pasan a la IA, sin tiempo para adaptarnos, su advertencia se confirmaría.'},
+  {t: 'lat', x: 0.8, n: 'Guillermo Rauch', url: 'https://eleconomista.com.ar/tech/guillermo-rauch-vercel-inteligencia-artificial-agentes-trabajo-996-n97690', lk: 'Leer la entrevista (El Economista)', o: 'Nació en Argentina (Lanús); trabaja en EE.UU.', obra: 'Creador de Next.js y fundador de Vercel; entrevistas sobre el futuro del trabajo con IA (2025–2026)', idea: 'La IA pone la creación de software al alcance de cualquiera: ya no hace falta saber programar para hacer una aplicación. Cada persona va a dirigir a sus propios agentes de IA como el jefe de un pequeño equipo, y lo valioso pasa a ser elegir qué hacer, corregir y tener buen criterio.', critica: 'Es empresario, y a su compañía le conviene que se construya cada vez más software con IA. Además, que cualquiera pueda crear una aplicación no dice quién se queda con los beneficios.', prueba: 'Si crece mucho la cantidad de personas que crean software con IA sin ser programadoras, y aparecen empleos nuevos de ese tipo (señal de contexto «¿Crea empleos nuevos?»), le daría la razón.'},
+  {t: 'lat', x: 0.32, n: 'Amílcar Herrera', url: 'https://es.wikipedia.org/wiki/Am%C3%ADlcar_Herrera', lk: 'Leer sobre el autor', o: 'Argentina (Fundación Bariloche)', obra: 'Modelo Mundial Latinoamericano (1976)', idea: 'Respondió a los pronósticos catastróficos del Norte: los límites no eran físicos sino políticos, y las necesidades básicas podían cubrirse con tecnología bien orientada.', critica: 'Su optimismo dependía de cambios políticos que no ocurrieron.', prueba: 'Si la IA ayuda a cubrir necesidades básicas en los países pobres, le daría la razón; si agranda la brecha con los países ricos, no.'},
 
-  {t: 'afr', x: -0.35, n: 'Timnit Gebru', url: 'https://firstmonday.org/ojs/index.php/fm/article/view/13636', lk: 'Leer el artículo', o: 'Nació en Etiopía; trabaja en EE.UU.', obra: '«El paquete TESCREAL» (2024, con Émile P. Torres)', idea: 'La carrera por una «IA general» se apoya en un conjunto de ideologías, como el transhumanismo y el largoplacismo, con raíces en la eugenesia, y desvía recursos de los daños que la IA ya causa a personas y comunidades.', critica: 'Sus críticos consideran injusto asociar a todos los que investigan una IA general con esas ideologías.', prueba: 'Cuánto de la inversión y de las leyes se ocupa de daños actuales frente a riesgos futuros.'},
-  {t: 'afr', x: 0.04, n: 'Ética Ubuntu', url: 'https://cyber.harvard.edu/story/2020-05/qa-sabelo-mhlambi-what-ai-can-learn-ubuntu-ethics', lk: 'Leer una entrevista', o: 'Pensamiento africano (Sabelo Mhlambi)', obra: '«De la racionalidad a la relacionalidad» (2020)', idea: 'Pensar la ética de la IA desde Ubuntu: una persona es persona a través de las otras. Importa cómo la IA afecta los lazos comunitarios.', critica: 'Es una propuesta reciente, todavía poco traducida en normas.', prueba: 'Quién participa en las decisiones sobre la IA.'}
+  {t: 'afr', x: -0.35, n: 'Timnit Gebru', url: 'https://firstmonday.org/ojs/index.php/fm/article/view/13636', lk: 'Leer el artículo', o: 'Nació en Etiopía; trabaja en EE.UU.', obra: '«El paquete TESCREAL» (2024, con Émile P. Torres)', idea: 'La carrera por una «IA general» se apoya en un conjunto de ideologías, como el transhumanismo y el largoplacismo, con raíces en la eugenesia, y desvía recursos de los daños que la IA ya causa a personas y comunidades.', critica: 'Sus críticos consideran injusto asociar a todos los que investigan una IA general con esas ideologías.', prueba: 'Se ve en cuánto de la inversión y de las leyes se ocupa de los daños que la IA ya causa, frente a los riesgos futuros.'},
+  {t: 'afr', x: 0.04, n: 'Ética Ubuntu', url: 'https://cyber.harvard.edu/story/2020-05/qa-sabelo-mhlambi-what-ai-can-learn-ubuntu-ethics', lk: 'Leer una entrevista', o: 'Pensamiento africano (Sabelo Mhlambi)', obra: '«De la racionalidad a la relacionalidad» (2020)', idea: 'Pensar la ética de la IA desde Ubuntu: una persona es persona a través de las otras. Importa cómo la IA afecta los lazos comunitarios.', critica: 'Es una propuesta reciente, todavía poco traducida en normas.', prueba: 'Se ve en quién participa de las decisiones sobre la IA: si deciden solo empresas y gobiernos, o también las comunidades.'}
 ];
 /* ===== fin del mapa ===== */
 
@@ -1220,7 +1292,7 @@ const drawCard = () => {
   if (map.clientWidth < 960) { card.innerHTML = ''; return; }
   const p = PENSADORES[sel];
   const tt = tono(p.x);
-  card.innerHTML = '<article class="pcard"><div><h3>' + e(p.n) + '</h3><p class="pmeta">' + e(p.o) + '. ' + e(p.obra) + '</p><span class="ptone" style="color:' + tt.c + '">' + tt.t + '</span></div><div><p class="plab">La idea</p><p>' + e(p.idea) + '</p></div><div><p class="plab">La crítica principal</p><p class="muted">' + e(p.critica) + '</p></div><div><p class="plab">Qué dato del observatorio la pondría a prueba</p><p class="muted">' + e(p.prueba) + '</p></div>' + (p.url ? '<div><a class="plink" href="' + e(p.url) + '" target="_blank" rel="noopener">' + e(p.lk || 'Ver la obra') + ' ↗</a></div>' : '') + '</article>';
+  card.innerHTML = '<article class="pcard"><div><h3>' + e(p.n) + '</h3><p class="pmeta">' + e(p.o.replace(/\.$/, '')) + '. Obra: ' + e(p.obra) + '</p><span class="ptone" style="color:' + tt.c + '">' + tt.t + '</span></div><div><p class="plab">La idea</p><p>' + e(p.idea) + '</p></div><div><p class="plab">La crítica principal</p><p class="muted">' + e(p.critica) + '</p></div><div><p class="plab">Cómo saber si tiene razón</p><p class="muted">' + e(p.prueba) + '</p></div>' + (p.url ? '<div><a class="plink" href="' + e(p.url) + '" target="_blank" rel="noopener">' + e(p.lk || 'Ver la obra') + ' ↗</a></div>' : '') + '</article>';
 };
 
 const drawMap = () => {
@@ -1232,7 +1304,7 @@ const drawMap = () => {
     const cab = '<div class="prhead"><span></span><span class="prax"><b style="color:var(--pink)">Tecnofobia</b><span>Ambivalencia</span><b style="color:var(--sky)">Tecnofilia</b></span></div>';
     box.innerHTML = '<div class="plist">' + lista.map((t) => '<h3>' + e(t.n) + '</h3>' + cab + PENSADORES.filter((p) => p.t === t.id).sort((a, b) => a.x - b.x).map((p) => {
       const tt = tono(p.x);
-      return '<details class="prow"><summary><b>' + e(p.n) + '</b><span class="ptrack" aria-hidden="true"><i style="left:calc(7px + (100% - 14px) * ' + ((p.x + 1) / 2).toFixed(3) + ');background:' + tt.c + '"></i></span></summary><p class="small" style="margin-top:6px">' + e(p.o) + '. ' + e(p.obra) + '</p><p><span class="ptone" style="color:' + tt.c + ';margin:0">' + tt.t + '</span></p><p><b>La idea.</b> ' + e(p.idea) + '</p><p><b>La crítica.</b> ' + e(p.critica) + '</p><p><b>Qué la pondría a prueba.</b> ' + e(p.prueba) + '</p>' + (p.url ? '<p><a class="plink" href="' + e(p.url) + '" target="_blank" rel="noopener">' + e(p.lk || 'Ver la obra') + ' ↗</a></p>' : '') + '</details>';
+      return '<details class="prow"><summary><b>' + e(p.n) + '</b><span class="ptrack" aria-hidden="true"><i style="left:calc(7px + (100% - 14px) * ' + ((p.x + 1) / 2).toFixed(3) + ');background:' + tt.c + '"></i></span></summary><p class="small" style="margin-top:6px">' + e(p.o.replace(/\.$/, '')) + '. Obra: ' + e(p.obra) + '</p><p><span class="ptone" style="color:' + tt.c + ';margin:0">' + tt.t + '</span></p><p><b>La idea.</b> ' + e(p.idea) + '</p><p><b>La crítica.</b> ' + e(p.critica) + '</p><p><b>Cómo saber si tiene razón.</b> ' + e(p.prueba) + '</p>' + (p.url ? '<p><a class="plink" href="' + e(p.url) + '" target="_blank" rel="noopener">' + e(p.lk || 'Ver la obra') + ' ↗</a></p>' : '') + '</details>';
     }).join('')).join('') + '</div>';
     return;
   }
